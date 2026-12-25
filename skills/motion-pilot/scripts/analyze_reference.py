@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Study a reference video: contact sheet + pacing (cuts) + dominant palette + audio stats.
-Usage: analyze_reference.py VIDEO [VIDEO...] [--out DIR] [--frames 12] [--trim-end 3.2]
+"""Study a reference video: how it opens, what happens beat by beat, pacing, dominant palette, audio stats.
+Usage: analyze_reference.py VIDEO [VIDEO...] [--out DIR] [--frames 12] [--max-beats 24] [--trim-end 3.2]
 --trim-end ignores the last N seconds (TikTok/IG outro cards) for cuts/palette/audio.
-Writes DIR/<name>_sheet.jpg and DIR/analysis.json. Audio tempo is a ROUGH estimate (octave errors);
+Writes DIR/<name>_opening.jpg (eight frames of the first 2 s: what makes a viewer stay), DIR/<name>_beats.jpg (one settled
+frame after every change event: read it as the story), DIR/<name>_sheet.jpg (frames at even spacing), DIR/<name>_study.md
+(the study card with the measured half filled in; the other half is yours, see references/process/references.md; an
+existing card is never overwritten) and DIR/analysis.json. Audio tempo is a ROUGH estimate (octave errors);
 loudness / onset density / brightness are reliable. `cuts` counts hard scene cuts only; `pacing` counts every change event
 (cuts, morphs and big moves on one ground) and lists the holds, which is the better measure of rhythm."""
 import argparse, glob, json, os, re, subprocess, sys, tempfile
@@ -30,6 +33,66 @@ def sheet(ims, vertical, label):
         im = im.copy(); im.thumbnail((cw,ch)); cv.paste(im,((k%cols)*cw,(k//cols)*ch))
     d = ImageDraw.Draw(cv); d.rectangle([0,0,150,16],fill=(0,0,0)); d.text((3,2),label,fill=(255,200,0))
     return cv
+
+def labelled(f, times, vertical, cols):
+    """Frames at the given times, each stamped with its own time, so a beat can be quoted as `t=4.2s`."""
+    ims = []
+    for x in times:
+        im = motionlib.frame_at(f, x, 200 if vertical else 360)
+        if im is None: continue
+        d = ImageDraw.Draw(im); d.rectangle([0,0,46,14],fill=(0,0,0)); d.text((3,1),f'{x:.2f}s',fill=(255,200,0)); ims.append(im)
+    if not ims: return None
+    cw,ch = ims[0].size; cols = min(cols,len(ims)); rows = (len(ims)+cols-1)//cols; g = 4
+    cv = Image.new('RGB',(cols*(cw+g)-g,rows*(ch+g)-g),(25,25,30))
+    for k,im in enumerate(ims): cv.paste(im,((k%cols)*(cw+g),(k//cols)*(ch+g)))
+    return cv
+
+def beat_times(events, end, most=24, settle=0.35):
+    """Frame 0, then one frame just after each change event (before the next one), then the last frame.
+    With too many events the strongest are kept, in time order."""
+    ev = sorted(sorted(events, key=lambda p: -p[1])[:most]); out = [0.0]
+    for i,(t,_) in enumerate(ev):
+        nxt = ev[i+1][0] if i+1 < len(ev) else end
+        x = min(t+settle, t+(nxt-t)*.7, end-.05)
+        if x-out[-1] >= .2: out.append(round(x,2))
+    if end-.05-out[-1] >= .3: out.append(round(end-.05,2))
+    return out
+
+CARD = """# Study: {name}
+Fill every line. How to read each one: references/process/references.md. Measured lines come from the file; the rest is your judgement.
+
+## Measured
+- {w} x {h}, {dur:.1f} s. Change events {n} ({per10} per 10 s), longest hold {hold} s, hard cuts {cuts}.
+- Palette by share: {pal}
+- Sound: {snd}
+
+## Why it holds people
+- In one breath (what a viewer would tell a friend):
+- Shape they already know, and what breaks it:
+- Question it opens, and when (`{name}_opening.jpg`):
+- Where it is answered, and what makes that the biggest moment:
+- Beats, joined by "but" or "therefore" (`{name}_beats.jpg`):
+- Stage in each beat (what carries the picture: full frame, a phone, a desk, bare type) and how many beats each one gets:
+- What it leaves out:
+
+## How it moves
+- How things arrive, leave and hand over:
+- What the sound does at the turn:
+
+## Take and leave
+- Three principles, each in one line that names nothing from this film:
+  1.
+  2.
+  3.
+- For this brand, each becomes:
+- Stays theirs (images, lines, characters, layouts we will not use):
+"""
+
+def card(name, r):
+    a = r['audio']; pc = r['pacing']
+    return CARD.format(name=name, w=r['size'][0], h=r['size'][1], dur=r['duration'], n=pc['change_events'], per10=pc['changes_per_10s'],
+        hold=pc['longest_hold_s'], cuts=r['cuts'], pal=', '.join(f"{c['hex']} {int(round(c['share']*100))}%" for c in r['palette'][:5]),
+        snd=f"{a['lufs']} LUFS, range {a['lra']} LU, {a['onsets_per_s']} onsets/s, brightness {a['centroid_hz']} Hz" if a else 'none, or too short to measure')
 
 def palette(ims, k=6):
     tiles = [im.resize((48,48)) for im in ims]
@@ -62,16 +125,21 @@ def audio(f, end):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('videos',nargs='+'); ap.add_argument('--out',default='analysis')
-    ap.add_argument('--frames',type=int,default=12); ap.add_argument('--trim-end',type=float,default=0.0)
+    ap.add_argument('--frames',type=int,default=12); ap.add_argument('--trim-end',type=float,default=0.0); ap.add_argument('--max-beats',type=int,default=24)
     a = ap.parse_args(); os.makedirs(a.out,exist_ok=True); res = {}
     for f in a.videos:
         w,h,dur = probe(f); end = max(2.0, dur-a.trim_end); name = os.path.splitext(os.path.basename(f))[0]
         with tempfile.TemporaryDirectory() as tmp:
             ims = frames(f,end,a.frames,tmp)
         sheet(ims, h>w*1.2, f'{name[:18]} {dur:.0f}s').save(f'{a.out}/{name}_sheet.jpg',quality=82)
-        c = cuts(f,end)
+        c = cuts(f,end); pace,(_,_,ev) = motionlib.pacing(f,end); vert = h>w*1.2
+        op = labelled(f,[i*.25 for i in range(8) if i*.25 < end],vert,8); bt = beat_times(ev,end,a.max_beats); be = labelled(f,bt,vert,9 if vert else 5)
+        if op: op.save(f'{a.out}/{name}_opening.jpg',quality=85)
+        if be: be.save(f'{a.out}/{name}_beats.jpg',quality=85)
         res[name] = {'size':[w,h],'duration':round(dur,1),'cuts':len(c),'avg_shot_s':round(end/(len(c)+1),2),
-                     'cuts_per_10s':round(len(c)/end*10,1),'pacing':motionlib.pacing(f,end)[0],'palette':palette(ims),'audio':audio(f,end)}
+                     'cuts_per_10s':round(len(c)/end*10,1),'pacing':pace,'beats_s':bt,'palette':palette(ims),'audio':audio(f,end)}
+        study = f'{a.out}/{name}_study.md'
+        if not os.path.exists(study): open(study,'w',encoding='utf-8').write(card(name,res[name]))
         pc = res[name]['pacing']; print(name, 'cuts', len(c), '| change events', pc['change_events'], f"({pc['changes_per_10s']}/10s)", '| longest hold', pc['longest_hold_s'], 's', flush=True)
     json.dump(res,open(f'{a.out}/analysis.json','w'),indent=1)
 if __name__=='__main__': main()

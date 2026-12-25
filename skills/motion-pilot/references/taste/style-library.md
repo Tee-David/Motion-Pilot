@@ -1,6 +1,7 @@
 # Style library: 33 references, studied
 The reference library behind the house taste: *clean, product-forward, confident, mostly brand-colour or white/black canvases, UI-as-hero, kinetic type, cursor-driven demos, soft shadows, gentle blur-swaps.* The contact sheets are not shipped in the public repository; make your own for any reference with `scripts/analyze_reference.py`, and keep them beside your library. The studio's own preloaders (R30 to R33) are included as `taste/library/wdc-preloaders.jpg`. Measured numbers come from `scripts/analyze_reference.py` (outro cards trimmed). **Cuts are a lower bound** because morphs on one ground do not register as cuts; for R26 onwards the **change events** figure (every cut, morph and big move) is the better measure of rhythm. **Tempo estimates are rough**; loudness, onset density and brightness are reliable.
 ## How to use this library
+0. This library records mostly how films look and move. When one is offered as the direction for a piece, or a new film comes in, study its concept too with `process/references.md`, and keep new entries in the person's `motion-notes/references.md`.
 1. Ask what mood the client wants, or propose 2-3 families from the table below (show the matching sheets).
 2. Take the family's engine template + `styles.json` preset, then adapt: palette from the client's brand, type from `fetch_font.py`, copy from the brief.
 3. Borrow *moves*, never copy a reference's brand, layout or footage. These are inspiration, not assets.
@@ -19,6 +20,22 @@ The reference library behind the house taste: *clean, product-forward, confident
 | Page curtain | R32, R33 | The construction, short, between pages; sheet or halves | (web) | `genres/web-motion.md` |
 | 3D studio | R09 | Real 3D, light shafts, depth of field | (out of engine scope) | ask for 3D assets or use three.js/Blender |
 | Educational grid / Before-After / Making-of | R07, R15, R16, R24, R08, R10 | Formats rather than looks | any | any |
+
+## What some of them teach about holding attention
+Read from the contact sheets and notes below, so these are judgements and not measurements. Use the principle, not the picture.
+
+| Reference | What keeps you there | Principle |
+|---|---|---|
+| R01 | A listing buried in notes and labels is put in order one word at a time | Open with a mess the viewer wants tidied, and tidy it in front of them |
+| R06, R19 | A person before the work: a name, a face, where they are from | Let people meet someone before they are shown anything |
+| R12 | "Your body is changing." comes before any product | Open with a line about the viewer that needs explaining |
+| R15 | Before and after share the frame, so the eye keeps checking one against the other | Let the viewer make the comparison themselves |
+| R17 | "Need to go somewhere?" is asked before the name appears | Ask the viewer's own question, then be the answer |
+| R21 | A rider travels; the viewer waits for the arrival | Put something on its way, and end when it gets there |
+| R26 | Every object turns into the next one | Make each shot the cause of the next |
+| R27 | A sun, a seed, a flower: each looks finished until it changes | Let every step look like the answer until the last |
+
+R04 and R10 open on "Introducing": borrow how they move, not how they begin.
 
 ## The 25, one by one
 ### R01  A property platform, 'Fragmented. Structured. Credible.' (studio work in progress)

@@ -6,6 +6,8 @@ One idea the viewer understands by the end. The spine is one concrete example wo
 
 Start where the viewer already is: a person, a place or a situation they know, and the question they would ask about it. The abstract device (a diagram, a model, a flow) enters inside that situation as the thing that answers the question, and the film returns to the person at the end with the answer. A film that opens on the diagram alone is a diagram, not an explainer.
 
+Say the question out loud before the first diagram, and let the viewer guess wrong. The likely wrong answer, shown and then broken ("so the money goes to the seller, but…"), is the best tension an explainer has. Withhold the answer, never the meaning: at any second the viewer knows what they are looking at and what they are waiting to find out.
+
 ## Devices that explain
 
 - **The object is the explanation.** Build a thing whose working is the idea: a machine, a model, a map, drawn so it reads as what it is. The camera tours it: cutaways, an exploded view, a dive into the part that matters.

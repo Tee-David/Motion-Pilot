@@ -12,6 +12,7 @@
 Write `REVIEW.md` in the project and put its short form in the reply:
 
 - **Files**: each file with its format, theme, duration and size.
+- **What the references taught**: each principle and the time it can be seen.
 - **The calls you made**: the storyline you built and, if you chose, the other two in one line each.
 - **Measured and looked at**: what QC and review measured (frames, duration, loudness, true peak, loop seam, first frame) and what you only looked at. The sound was measured, not heard.
 - **To confirm**: every claim, number and name on screen; every recreated screen labelled as such; any licence (music, fonts, footage).
@@ -26,4 +27,8 @@ Write `REVIEW.md` in the project and put its short form in the reply:
 
 ## Keep the decisions
 
-Settled wording, numbers, colours and rejected ideas go in a `HANDOFF.md` in the project, and any lesson that should change how the next piece is made goes in `taste/lessons.md` in the lesson format. A brand's second film should start from everything its first one taught.
+Settled wording, numbers, colours and rejected ideas go in a `HANDOFF.md` in the project. Principles from references, corrections and brand profiles go in the person's `motion-notes/` (`process/references.md` §6), never inside this skill's own folder, which an update replaces. A brand's second film should start from everything its first one taught.
+
+## When it has been posted
+
+If the person shares how it performed, read the drop as the job that failed: people gone at once, Stop; gone within a few seconds, Stay; drifting in the middle, Feel, or cut; finished but not shared, Send. Change one thing, post again, and write what happened in the notes. Compare it with the same account's last few posts, never with a promise.

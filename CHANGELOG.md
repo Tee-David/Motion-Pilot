@@ -2,6 +2,22 @@
 
 All notable changes to Motion Pilot are documented here. The project follows Semantic Versioning.
 
+## [1.1.0] - Unreleased
+
+### Added
+
+- `references/process/references.md`: studying a reference for why it holds people before how it moves, turning it into three principles, proving each reached the work, working in rounds, and keeping the lesson
+- Story in the right dose: a table of how much each kind of piece needs, from none (hero loops, preloaders) through one question and its answer (logo reveals) to the full shape (20 s and over)
+- In storylines, the spec and the storyboard: the one-breath retelling, the question and when it is answered, beats joined by "but" and "therefore", set-ups and payoffs, and a count of stages
+- A first review pass that asks whether anyone would stay, four defects (D12 to D15) and more client requests translated into changes
+- `analyze_reference.py` writes the opening two seconds, a beat sheet (one settled frame after every change event) and a half-filled study card
+- Seven lessons from corrected work, and what nine library references teach about holding attention
+
+### Changed
+
+- Your references, lessons and brand profiles now live in `motion-notes/` in your own project. Before this they were kept inside the skill's folder, where reinstalling or updating the skill deleted them. Copy any you added there before you update.
+- The skill agrees which files will be posted and finishes one master first, instead of rendering every format and theme by default
+
 ## [1.0.0] - 2026-10-26
 
 ### Added

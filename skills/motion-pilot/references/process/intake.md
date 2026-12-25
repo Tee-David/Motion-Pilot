@@ -15,21 +15,24 @@ Within the first message, judge two things and adapt:
 
 Do this quietly, so the questions are sharp and few.
 
+- **What earlier pieces taught.** Read `motion-notes/` in their workspace if it exists (`process/references.md` §6): references studied, corrections, what was approved.
 - **Their website**, if there is one: `python scripts/brand_probe.py URL --out probe --pages /about,/services` returns real colours ranked by on-screen area, fonts, headlines, logo files and screenshots. Look at the screenshots: light or dark, dense or airy, photographic or flat, serious or playful.
 - **Anything attached.** Logos (SVG first), brand guides (law for colour and type, advice for the rest), flyers, posts, decks and past videos, which say more about mood than any website.
-- **Their references.** Run `python scripts/analyze_reference.py ref.mp4 --out refs` on each: a contact sheet, the pace (change events per 10 s), the holds, the palette by share, loudness. Write down the grammar you will borrow and mark what you measured apart from what you guessed.
+- **Their references.** Study every one with `process/references.md` before you pitch anything: first the concept (why it stops people, what question it holds, how it pays off), then the motion. Leave with three principles, in words that name nothing from the film.
 
 ## 3. The first reply: one short message
 
 Open with what you understood in one or two lines, then ask. Keep it to one message the person can answer in a minute, with options they can tap where the host offers a question tool. Ask at most five things, in order of value, and skip any the research already answered:
 
 1. **Where it will play, and for how long.** Instagram or TikTok (tall, 9:16), YouTube or a website (wide, 16:9), a square post, a website's background video, a loading animation on a site, a presentation. 6, 15, 30 or 60 seconds.
-2. **How it should feel.** Calm and premium, confident and clean, friendly and upbeat, loud and exciting. Offer two or three looks from the style library with a picture each; a person who cannot name a feeling can always point at one.
-3. **What the viewer should remember, and do.** The one thing, in their words, and the one action (visit, download, book, follow).
+2. **How it should feel**, or, when they sent a reference, **which moment made them save it**. Calm and premium, confident and clean, friendly and upbeat, loud and exciting. Offer two or three looks from the style library with a picture each; a person who cannot name a feeling can always point at one.
+3. **What a viewer should tell a friend, and do.** Finish "it's the one where ___", and the one action (visit, download, book, follow). A person who answers with a feature list needs one more question: why would anyone care?
 4. **A voice, music, or neither.** See section 6 for the options to offer.
 5. **What they can share.** See section 4: offer the list, not a demand.
 
-Then one line of assumptions you will make if they would rather not answer ("If you'd like me to choose: 30 seconds, tall and wide, light and dark, music with no voice, your site's colours"), so "just go" is always a valid reply.
+Then one line of assumptions you will make if they would rather not answer ("If you'd like me to choose: 30 seconds, tall first because it is for Instagram, music with no voice, your site's colours"), so "just go" is always a valid reply.
+
+**Agree the files.** Ask which versions they will really post, and render only those. Finish one master, get it approved, then make the others: four renders of an idea that is about to change is an afternoon lost.
 
 ## 4. Materials worth asking for
 
@@ -84,7 +87,7 @@ Offer variants where a choice is genuinely open, never as padding:
 
 - three storylines in words before anything is built (`process/storylines.md`);
 - two orders for a logo lockup (mark first then the name, or the name typed beside the mark);
-- light and dark, tall and wide, as standard deliverables;
+- light or dark, tall or wide: designed so any of them can follow, rendered when they will be used;
 - two or three stills of a key frame in different looks, when the look is undecided.
 
 Variants are cheap as words and stills, and expensive as finished films. Decide early.
@@ -109,4 +112,5 @@ Use this to choose a direction and say why. A brand profile in `brands/` overrid
 ## 10. What intake leaves behind
 
 - `facts.md`: every fact, number, name and claim that may appear, each with its source. Nothing goes on screen without a line here.
+- A study card in `refs/` for every reference, with its three principles.
 - The brief at the top of `STORYLINES.md`: format, length as a range, ratios, themes, voice or not, music or not, the materials received, and every assumption in one line each.

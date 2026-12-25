@@ -4,6 +4,14 @@
 
 `SKILL.md` is short on purpose. It sets the stance (a motion director whose client has rejected generated-looking work), the house taste, the principles as numbers, the tells of generated motion, the process and the engine contract. Everything else is in `references/`, loaded only when the request needs it: a logo reveal reads the logo playbook and the construction craft; a preloader reads the web motion rules; a review reads the defect table.
 
+## Every reference is a lesson
+
+A reference is studied for its concept first and its craft second. `analyze_reference.py` writes the opening two seconds as a strip, one settled frame after every change so the film can be read as a story, the measurements, and a study card with its measured half filled in. The agent fills the rest: the retelling, the question and where it is answered, the stages, and three principles that name nothing from the film. Each principle has to be visible in the storyboard and in the first render. The lessons go into `motion-notes/` in your own project, outside the skill's folder, because an update replaces that folder.
+
+## Story, in the right dose
+
+A film of 20 s or more is planned around a question the viewer wants answered, beats joined by "but" and "therefore", and a payoff that can be retold in a sentence. A social clip gets one question and one turn. A logo reveal gets one question and its answer. Hero loops, preloaders and UI motion get none.
+
 ## Decide twice, then build
 
 Generated motion goes wrong in the same places: no story, adjectives instead of decisions, and nobody looking at the frames. Motion Pilot puts a decision before each:
@@ -26,4 +34,4 @@ The engine's named curves (`M.ease.arrive`, `exit`, `travel`, `sheet`, `reach` a
 
 ## Taste with a memory
 
-`references/taste/lessons.md` records every correction that turned a draft into approved work: what happened, the wrong assumption, and the rule that prevents it. `references/taste/style-library.md` holds 33 studied references with measured pacing, palette and loudness. Add your own lessons and references; the skill gets better at your taste with use.
+`references/taste/lessons.md` records the corrections behind the rules: what happened, the wrong assumption, and the rule that prevents it. `references/taste/style-library.md` holds 33 studied references with measured pacing, palette and loudness. Your own lessons and references collect in `motion-notes/` in your project, and the skill reads them before every piece, so it gets better at your taste with use.

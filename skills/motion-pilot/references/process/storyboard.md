@@ -7,7 +7,7 @@ A storyboard is the cheapest place to change a film. Once shots are timed and so
 1. Build each shot in the project at its key moment only: real words, real fonts, real colours, the hero big enough to read on a phone. No timing yet; a shot can be a static pose inside its scene's `update` at one `lt`.
 2. Render them all at once: `python scripts/render.py DIR --w 1920 --h 1080 --dur N --sheet 1.5,4,7.2,... --sheet-out board-16x9.jpg`, and again at `--w 1080 --h 1920` when the tall cut ships, and with `--theme light` when both themes ship.
 3. Look at every still. Fix and re-render until each one reads as what it is to a stranger.
-4. Write `STORYBOARD.md` beside the sheets: one heading per frame, `## 01 The hook (0.0 to 3.0 s)`, then one line of what happens, one line of what is read, one line of sound.
+4. Write `STORYBOARD.md` beside the sheets: one heading per frame, `## 01 The hook (0.0 to 3.0 s)`, then one line of what happens, one line of what is read, one line of sound, and, for a film with a story, one line on **what the viewer is wondering**.
 5. Show the client the sheet (a web page with the stills and their lines is easiest to comment on) and stop.
 
 ## Notes change only their frames
@@ -18,9 +18,13 @@ When the client marks a frame, re-pose and re-render only that frame and keep th
 
 - Frame 0 is already a picture: never black, never the logo alone.
 - Each frame names its objects without a caption; an object you would have to explain is a problem now, not later.
-- Worlds change across the board (ground, scale, light), and each change has a cause in the frame before.
+- Something is still unanswered in every frame until the payoff. Two frames in a row with nothing to wonder about is where people leave.
+- Worlds change across the board (ground, scale, light), and each change has a cause in the frame before. Count the stages: no container holds more than about half the frames unless it is the idea.
+- Every object is paid off or cut, and nothing comes back once its job is done unless it has changed.
+- Each reference principle has a frame you can point to (`process/references.md` §4). Beside the reference, the board looks like a different film.
+- The end card is composed as its own poster: the mark, one line, one action, room around them, the accent on one thing and never spread across the words.
 - The accent appears once per frame at most.
-- The tall and wide boards are recomposed, not cropped: stacked vertically on 9:16, side by side on 16:9.
+- The tall and wide boards are recomposed, not cropped: stacked vertically on 9:16, side by side on 16:9. Board the tall one in full before timing it: words clear of device frames and dark edges, objects whole rather than zoomed until they crop.
 - Covering the words, the pictures still tell the story. Covering the pictures, the words still make the pitch.
 
 ## Logo constructions and preloaders

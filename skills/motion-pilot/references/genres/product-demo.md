@@ -32,6 +32,8 @@ What people share is real output in a real product. Everything that claims to be
 
 ## Shape
 
+The question is always the viewer's own: "will this really do the thing I hate doing?" Ask it with a real task in a real mess in the first two seconds, and answer it with the finished result, not with the last feature. The product may be on screen from the start when it is already in trouble or already at work; what loses people is the product posing. Its window is the stage by right, so vary it from inside: full frame, one control, the result playing on its own.
+
 Usually 20 to 45 s: the beats in `process/storylines.md` §4, with the proof beat as three to six verbs ("paste, pick, watch it build, ship"), one each. A walkthrough of every feature is a manual, not a film: pick the one task that proves the one thing.
 
 ## Tells

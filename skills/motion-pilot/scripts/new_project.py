@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scaffold a self-contained motion project.
   new_project.py DIR --style keynote-dark [--list]   styles: see engine/styles.json
-Creates DIR/{index.html, engine/, tokens.js, project.js, fonts/, assets/} and the decision files facts.md,
+Creates DIR/{index.html, engine/, tokens.js, project.js, fonts/, assets/, refs/} and the decision files facts.md,
 STORYLINES.md and SPEC.md (see references/process/). Fill those first, then edit project.js, then:
   render.py DIR --w 1920 --h 1080 --dur 9 --sheet 0.5,2,4,6,8 --sheet-out sheet.jpg   (fast look)
   render.py DIR --w 1920 --h 1080 --dur 9 --out out.mp4                                (full render)"""
@@ -14,7 +14,7 @@ def main():
         for k,v in styles.items(): print(f'{k:16} {v["label"]}  [template: {v["template"]}, sound: {v["sound"]}]')
         return
     s = styles.get(a.style) or sys.exit(f'unknown style {a.style}; use --list')
-    d = a.dir; os.makedirs(d+'/assets',exist_ok=True); os.makedirs(d+'/engine',exist_ok=True)
+    d = a.dir; os.makedirs(d+'/assets',exist_ok=True); os.makedirs(d+'/refs',exist_ok=True); os.makedirs(d+'/engine',exist_ok=True)
     for f in ('motion.js','components.js'): shutil.copy(f'{ROOT}/engine/{f}',f'{d}/engine/{f}')
     subprocess.run([sys.executable,f'{ROOT}/scripts/fetch_font.py',s['display'],s['body'],'--dir',d+'/fonts'],check=True,capture_output=True)
     open(d+'/index.html','w').write('<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css"></head><body>\n'
@@ -26,8 +26,8 @@ def main():
     docs = {
         'facts.md': '# Facts\nEvery claim, number, name and quote that may appear on screen, with its source. Nothing goes on screen without a line here.\n\n| Fact | Exact wording on screen | Source |\n| --- | --- | --- |\n',
         'STORYLINES.md': '# Storylines\nBrief: format, length range, aspect ratios, themes, voice or not, music or not, assumptions.\n\nRecommendation: <A, B or C> because <one clause>.\n\n'
-            + ''.join(f'## {k}: <name>\n- Device and form:\n- What the viewer sees and feels:\n- First two seconds:\n- Beats: hook → … → end card\n- Look:\n- Sound:\n- Assets and risk:\n\n' for k in 'ABC'),
-        'SPEC.md': '# SPEC\n```text\nGOAL:\nOUTPUT:\nTIME:\nLOOK:\nOBJECTS:\nMOTION:\nSHOTS:\nBANNED:  the calibration list in SKILL.md, plus\nQA:\n```\n',
+            + ''.join(f'## {k}: <name>\n- In one breath (what a viewer tells a friend), and the feeling it leaves:\n- Shape they know, and what breaks it:\n- Device and form:\n- First two seconds, the question they open, and when it is answered:\n- Beats, joined by but / therefore: hook → … → end card\n- Reference principle it uses, if any:\n- Look:\n- Sound:\n- Assets and risk:\n\n' for k in 'ABC'),
+        'SPEC.md': '# SPEC\n```text\nGOAL:\nSTORY:   breath; question opened at / answered at; set-ups and where each is paid\nOUTPUT:\nTIME:\nLOOK:\nOBJECTS:\nMOTION:\nLEARNED: reference principle -> the shot where it shows\nSHOTS:   frames | stage | hero move | read | sound | but / therefore\nBANNED:  the calibration list in SKILL.md, plus\nQA:\n```\n',
     }
     for name, body in docs.items():
         if not os.path.exists(f'{d}/{name}'): open(f'{d}/{name}', 'w').write(body)

@@ -1,6 +1,6 @@
 # Lessons from approved work
 
-Every rule in this skill that sounds oddly specific came from a piece that was corrected before it was approved. Each lesson below records what happened, the assumption that caused it, and the rule that prevents it, so it is paid for once. Add a lesson whenever a correction would change how the next piece is made.
+Every rule in this skill that sounds oddly specific came from a piece that was corrected before it was approved. Each lesson below records what happened, the assumption that caused it, and the rule that prevents it, so it is paid for once. Add a lesson whenever a correction would change how the next piece is made: your own go in `motion-notes/lessons.md` (`process/references.md` §6), because this file is replaced when the skill updates.
 
 Format: **What happened** · **Why** (the wrong assumption or root cause) · **Rule**.
 
@@ -27,6 +27,20 @@ Format: **What happened** · **Why** (the wrong assumption or root cause) · **R
 **Translucent text failed contrast.** A definition line in translucent lilac passed on one ground and failed on the other. · Opacity was used as a colour. · **Text uses a solid colour that passes 4.5:1 on its ground in both themes.**
 
 **A lavender frame at a cut.** A navy ground crossfaded into a royal blue one and the midpoint frames came out lavender. · An opacity blend of two saturated colours was assumed to stay on brand. · **Never crossfade two saturated grounds.** Cut, wipe with a shape, or carry one object across, and check the midpoint frame.
+
+**A flawless reveal that was "too basic".** A coin-shaped mark was struck by a die, milled and settled into its lockup, with every measurement passing. The client asked for something they would want to post every day. · Craft was taken for an idea: the film showed how a coin is made, and asked nothing. · **Find the idea before the grammar.** The version they liked had small familiar things slam in and turn out to be the coin's own teeth, seen only on the pull-back. A question, then an answer.
+
+**The mark hidden for too long.** A second concept was an abstract structure that lined up into the mark from one angle near the end. The client did not like it at all. · Mystery was assumed to hold attention by itself. They gave no reason, so this reading is ours. · **Hide the answer, not the subject:** the pieces are nameable from the first beat.
+
+**A phone in every shot.** An ad was made beside a reference the client loved, and came back with every scene inside a phone. "Didn't you learn much from the reference?" · The reference's finish was studied and its structure was not. The rebuild used the phone as a doorway and played its scenes full frame. · **Study the concept and count the stages before the look** (`process/references.md`).
+
+**A prop that came back.** A card showing the old, slow way had made its point; as the camera pushed in on the next thing, the card drifted up huge in the foreground. "We've already seen it, why see it again?" · Its exit was a slow fade timed after the camera move. · **A spent object leaves on the beat that finishes with it,** and returns only if it has changed.
+
+**An end card that undid the film.** The last frame was crowded and set its lines in the brand's deep yellow. · The accent was spread across the words, and the end card was treated as leftovers. · **Compose the end card as a poster:** mark, one line, one action, ink for the words.
+
+**A tall version nobody had looked at.** The wide cut was approved, and the tall one had black words vanishing against a black device frame and a phone zoomed until it cropped. · It inherited its framing. · **Board the tall cut in full,** and check words against every edge they cross.
+
+**Four files, two wanted.** Every format was rendered in every variant before the picture was settled. · More files looked like more value. · **Agree which files will be posted; finish one master first.**
 
 ## Choreography
 

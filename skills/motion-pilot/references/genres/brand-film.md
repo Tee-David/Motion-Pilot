@@ -5,6 +5,7 @@ A brand film says who a company is without listing what it sells. It succeeds wh
 ## Find the spine
 
 - One idea the brand stands for, in the viewer's words. "Six briefs, one studio." "Clarity in every number." Not a slogan list.
+- What it means, not what it sells: climb from the service, to what it does for the client, to what their life is like afterwards, and film the last step.
 - One carrier the eye follows from the first shot to the last: a cursor that types the hook and becomes the nib of the logo; a listing card that becomes the window of the mark; a thread, a line, a single orange dot.
 - A before and after told as scenes: the scattered way (vendors in a cloud of chips, a desk of spreadsheets) churning, the brand's way moving calmly.
 

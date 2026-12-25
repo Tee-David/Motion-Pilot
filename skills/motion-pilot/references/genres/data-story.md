@@ -3,6 +3,7 @@
 ## One number at a time
 
 - A number is earned by the scene before it, then made physical: a count that becomes a skyline, a share that becomes a crowd.
+- Give people half a second to guess before it lands: show the thing being counted, or the number they would have expected, then the real one. The surprise is the gap between the two.
 - The number is the biggest thing on screen, in tabular figures, counting up over 1.2 to 1.6 s on a long ease-out, then holding.
 - Real data only, from `facts.md`, rounded the same way everywhere, with a small source line on screen. One data module drives every figure, so the numbers agree with each other.
 

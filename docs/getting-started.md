@@ -56,8 +56,8 @@ Long renders run detached and resume from cached parts if stopped.
 python scripts/analyze_reference.py reference.mp4 --out refs/
 ```
 
-You get a contact sheet, change events per 10 seconds, the holds, the palette and the loudness. Drop the reference into the conversation and Motion Pilot will borrow its grammar, never its content.
+You get the opening two seconds as a strip, a beat sheet with one frame after every change, a contact sheet, the pace, holds, palette and loudness, and a study card (`<name>_study.md`) half filled in. Drop the reference into the conversation, say which moment made you save it, and Motion Pilot takes the principles behind it, never its content.
 
 ## 6. Teach it your brand
 
-Copy `references/brands/README.md`'s template into `references/brands/<your-brand>.md`: colours with their roles, fonts, the logo files, and a motion identity (one signature curve, three durations, the one gesture your brand owns). Every piece for that brand starts from it.
+Copy the template in `references/brands/README.md` into `motion-notes/brands/<your-brand>.md` in your own project (not inside the skill's folder, which an update replaces): colours with their roles, fonts, the logo files, and a motion identity (one signature curve, three durations, the one gesture your brand owns). Every piece for that brand starts from it.

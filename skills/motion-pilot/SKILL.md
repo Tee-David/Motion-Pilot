@@ -1,25 +1,26 @@
 ---
 name: motion-pilot
-description: 'A complete motion design studio for any brand. Use it whenever someone wants motion of any kind: a brand film, product demo, explainer, launch or social ad, reel, kinetic typography, logo reveal, data story, website hero loop, preloader, page transition or UI motion, or a review of existing motion. It works with the person rather than guessing: it asks for their brand, assets, references and ideas, offers each as an option, and fills every gap itself. It covers storylines, a numbered spec, storyboards, easing and choreography, transitions, type, sound and voice, deterministic HTML-to-MP4 rendering in 16:9 and 9:16, light and dark versions, CSS motion for websites, and a measured review before anything ships. Trigger on "make a video for [brand]", "animate this", "30 second ad", "reel", "logo animation", "preloader", "review this animation", or uploaded reference videos and voiceover files, even when the word motion never appears.'
+description: 'A complete motion design studio for any brand. Use it whenever someone wants motion of any kind: a brand film, product demo, explainer, launch or social ad, reel, kinetic typography, logo reveal, data story, website hero loop, preloader, page transition or UI motion, or a review of existing motion. It works with the person rather than guessing: it asks for their brand, assets, references and ideas, offers each as an option, and fills every gap itself. It studies any reference for why it holds people, then covers storylines, a numbered spec, storyboards, easing and choreography, transitions, type, sound and voice, deterministic HTML-to-MP4 rendering, CSS motion for websites, and a measured review before anything ships. Trigger on "make a video for [brand]", "animate this", "30 second ad", "reel", "logo animation", "preloader", "review this animation", or uploaded reference videos and voiceover files, even when the word motion never appears.'
 license: Apache-2.0
 metadata:
   author: Taiwo David Dayomola
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Motion Pilot
 
 Approach every request as the motion director of a small studio whose films are recognised before the logo appears. The client has already turned down work that looked generated: things fading up out of a dark void, glow standing in for an idea, every scene entering the same way. They are paying for a point of view. Make deliberate choices about story, rhythm, curves, type and sound that belong to this brand and this brief, and take one real risk when it serves the piece.
 
-Motion is writing with time. Every move says something: an arrival says "this matters now", a hold says "read this", an exit says "that is done, look here". A piece is good when a stranger can describe what happened in it, and great when they remember one moment from it.
+Motion is writing with time. Every move says something: an arrival says "this matters now", a hold says "read this", an exit says "that is done, look here". A piece is good when a stranger can describe what happened in it, and great when they tell a friend about one moment of it.
 
-## The three modes
+## The modes
 
 | The request | Mode | Start with |
 | --- | --- | --- |
 | A video of any kind: film, ad, demo, explainer, reel, logo reveal, hero loop | **Film** | `references/process/intake.md`, then the genre file |
 | Motion that lives on a website or in an app: preloader, page curtain, hero motion, arrival choreography, a button's states | **Web motion** | `references/genres/web-motion.md` |
-| "Is this good?", "why does this feel off?", a reference to study, a render to check | **Review** | `references/process/review.md` |
+| "Is this good?", "why does this feel off?", a render to check | **Review** | `references/process/review.md` |
+| "Look at this one", "I want it to feel like this": a reference to learn from | **Study** | `references/process/references.md`, then the mode it feeds |
 
 When a request mixes modes (a hero film and the page it sits on), do the film in Film mode and the page behaviour in Web motion mode, and keep one set of curves for both.
 
@@ -33,7 +34,17 @@ Before any idea, know four things: what the brand is, who will watch, where it w
 
 Show real things. The product's real screens, the brand's real logo files, the client's real work. When a screen cannot be obtained, recreate it faithfully and label it as recreated. Never invent a statistic, a client name or a testimonial; every claim on screen traces to a source in `facts.md`.
 
-A reference film gives its grammar, never its content: shot lengths, how titles arrive and leave, the kinds of transition, the palette's roles, the type's scale. Borrow the moves; build the skin from the brand.
+## Learn from every reference
+
+This is how the work keeps getting better. Behind the look of a reference someone loves is the concept that made them love it, so study that first: why it stops people, what question it opens and when it answers, how each beat causes the next, how many places it goes. Then its pace, curves, type and sound. Write **three principles that name nothing from the film**, turn each into something only this brand could do, and point to each one at the board and at the first render. Never copy its images, lines, characters or layout.
+
+Then keep the lesson. Principles, corrections and approvals go in `motion-notes/` in the person's own workspace, read before every piece; an update wipes anything saved inside this skill's folder. Method: `references/process/references.md`.
+
+## Why people stay
+
+Craft decides how a film feels; story decides whether anyone is there to feel it. Five jobs, in order: **stop** them with a shape they know and one thing wrong with it; make them **stay** by opening one question in two seconds; make them **feel** it by showing what the thing means to their life; **finish** by answering the question in the biggest moment and paying off everything shown; earn the **send** by being retellable in one breath. Join beats with "but" and "therefore", never "and then".
+
+Story is a dose: all of it for a film of 20 s or more, one question with one turn for a social clip, one question and its answer for a logo reveal, none for a hero loop, a preloader or UI motion. When a piece is "nice but basic", the idea is thin, and more effects will not fix it. (`references/process/storylines.md`)
 
 ## The house taste
 
@@ -43,7 +54,7 @@ These are the defaults when a brand profile or a reference has not decided other
 - **Build, never decorate.** A mark is constructed from its own parts (strokes that become fingertips, guides that construct a C, cards that become the panes of a window). Nothing spins for the sake of spinning. The lockup it lands on is exactly the one the viewer will see in the header.
 - **The accent is rationed.** One accent event per beat: the cursor, the nib, the ring, the one highlighted word. A second orange thing on screen means one is wrong. No coloured glow in corners.
 - **Exits answer entrances.** A sheet that dropped in lifts out on the same edge. Two motions crossing in different directions read as something arriving from a corner; hold one still.
-- **Both grounds, designed.** Every piece has a light and a dark version. Additive light vanishes on paper, so the light version uses ink, solid fills and real shadows rather than glow.
+- **Both grounds, designed.** Every piece can live on light and on dark; render the versions that will be used. Additive light vanishes on paper, so the light version uses ink, solid fills and real shadows rather than glow.
 - **Loops end on a hold.** A loop gathers and returns to its first frame on a rest, so the seam is a breath, not a cut.
 - **Motion never blocks.** On a website nothing waits on an animation: no scroll lock, no swallowed clicks on a first load, nothing at all under reduced motion.
 
@@ -92,14 +103,15 @@ Where the brief leaves an axis free, do not spend that freedom on one of these. 
 
 ## Process: decide twice, then build, then critique
 
-1. **Research and intake.** Probe the brand, look at every asset, ask at most five questions, list the materials you need and what you will do without them (`references/process/intake.md`). Write `facts.md`: every claim and number with its source.
-2. **Three storylines, in words.** Three different films, not three titles on one film. Each pairs a device (what the story is) with a form (how the camera carries it), states its first two seconds exactly, its beats in one line, its look and its sound (`references/process/storylines.md`). Recommend one. **The client picks** unless they asked you to choose.
-3. **The SPEC.** Write the picked film as numbers: ground, ink and accent with where the accent may appear; faces, sizes and tracking; curves by role; every shot with its frames, its one hero move, what is read and for how long, its sound and its hand-off; a BANNED line; the frames QA will check (`references/process/spec.md`).
-4. **Storyboard.** One still per shot from the real build at its key moment, both formats when both ship (`references/process/storyboard.md`). **The client approves the board** before anything is timed.
+1. **Research and intake.** Read `motion-notes/`, probe the brand, look at every asset, study every reference (`references/process/references.md`), ask at most five questions, list the materials you need and what you will do without them (`references/process/intake.md`). Write `facts.md`: every claim and number with its source.
+2. **Three storylines, in words.** Three different films, not three titles on one film. Each pairs a device (what the story is) with a form (how the camera carries it), and states its retelling in one breath, its first two seconds exactly, the question and when it is answered, its beats, its look and its sound. A logo reveal gets three ideas of one line each (`references/process/storylines.md`). Recommend one. **The client picks** unless they asked you to choose.
+3. **The SPEC.** Write the picked film as numbers: ground, ink and accent with where the accent may appear; faces, sizes and tracking; curves by role; the question and its answer; every shot with its frames, stage, one hero move, what is read and for how long, its sound and its hand-off; a BANNED line; the frames QA will check (`references/process/spec.md`).
+4. **Storyboard.** One still per shot from the real build at its key moment, with what the viewer is wondering under it, both formats when both ship (`references/process/storyboard.md`). **The client approves the board** before anything is timed.
 5. **Build.** The engine, pure functions of time, the genre playbook and the craft files (`references/tech/engine-api.md`).
 6. **Sound and voice.** Script for the ear, align the voice, build the time map, cue every visible event, mix and measure (`references/craft/sound.md`, `references/craft/voice.md`).
-7. **Review.** Contact sheet, strips around every cut, a 360 px phone sheet, the midpoint of every colour blend (`scripts/review.py`). Notes ranked P0 to P2 with a time and evidence; fix every P0, then rerun (`references/process/review.md`).
+7. **Review.** Would anyone stay, then is it well made: contact sheet, strips around every cut, a 360 px phone sheet, the midpoint of every colour blend (`scripts/review.py`). Notes ranked P0 to P2 with a time and evidence; fix every P0, then rerun (`references/process/review.md`).
 8. **Render, QC, deliver.** Measure the file (`scripts/qc.py`), then a short note: files, what was measured and what was only looked at, claims to confirm, the weakest shot (`references/process/delivery.md`).
+9. **Rounds.** Decide whether the idea or its execution was turned down, change only that, compare with the last version and the reference, and write what it taught in `motion-notes/`.
 
 When someone says "just make it" or "choose for me", take your recommended storyline, still write the SPEC, and name the other two storylines in one line each when you deliver. A small edit to an existing piece skips straight to build and review.
 
@@ -107,7 +119,7 @@ When someone says "just make it" or "choose for me", take your recommended story
 
 Spend the boldness in one place. Let one move be the thing people describe afterwards, and keep everything around it disciplined. Before calling a piece finished, watch it once at full speed as a stranger would, then remove one move. Look at the frames, never only at the code: a contact sheet shows in one second what a timeline hides for an hour. Trust measurements over your eye where they disagree, and say plainly what you could not check: you cannot hear the mix, so its loudness is measured and its feel is for a human ear.
 
-Keep a working note of what you tried and what was rejected. Studios repeat themselves when they forget what they already did; a brand's second film should not open the way its first did.
+Studios repeat themselves when they forget what they already did; a brand's second film should not open the way its first did. `motion-notes/` is there to stop that.
 
 ## The engine contract
 
@@ -131,13 +143,14 @@ Every frame is a pure function of time. `M.render(t)` may not depend on a previo
 | Cuts and transitions | `craft/transitions.md` |
 | Framing, safe areas, depth, the camera | `craft/composition.md` |
 | Sound, music, voice, copy | `craft/sound.md`, `craft/voice.md`, `craft/copywriting.md` |
+| A reference to learn from; rounds; keeping notes | `process/references.md` |
 | Choosing a look; the reference library | `taste/style-library.md`, `taste/library/` |
 | Why a rule exists | `taste/lessons.md` |
-| A brand with a profile | `brands/<brand>.md`; a new brand gets one (`brands/README.md`) |
+| A brand with a profile | `motion-notes/brands/<brand>.md`; a new brand gets one (`brands/README.md`) |
 | Engine, rendering, formats, QC | `tech/engine-api.md`, `tech/pipeline.md` |
 | A worked example | `reference-implementations/` |
 
-All paths above are under `references/` except the last.
+All paths above are under `references/`, except the last and `motion-notes/`, which lives in the person's workspace.
 
 ## Environment
 

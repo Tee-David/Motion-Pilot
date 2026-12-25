@@ -8,6 +8,8 @@ Before any scene, write `SPEC.md` at the project root: the picked storyline as a
 
 ```text
 GOAL:    what the viewer feels or does at the end, one sentence
+STORY:   the breath; the question, opened at _ s and answered at _ s; each set-up and the shot that pays it off
+         (a logo reveal needs only the question and the answer; UI motion leaves this line out)
 OUTPUT:  W x H at fps, every format and theme that ships, length as a range
 TIME:    seconds x fps = frames; BPM and frames per beat if there is music; the voice file if there is one
 LOOK:    ground (hex, texture and its amount), ink, one accent and exactly where it may appear;
@@ -18,8 +20,9 @@ OBJECTS: every thing the viewer must recognise (a phone, a receipt, a pen nib), 
          details that make it read without a label
 MOTION:  curves by role (arrive, exit, camera, draw, land) as named beziers; springs by damping;
          durations and staggers in ms or frames; the motion identity from the brand profile
-SHOTS:   one line per shot: frame range, the one hero move, what is read and for how long,
-         the sound, and how it hands off to the next shot
+LEARNED: each reference principle and the shot where it can be seen
+SHOTS:   one line per shot: frame range, the stage (full frame, phone, desk, bare type), the one hero move,
+         what is read and for how long, the sound, and the "but" or "therefore" that hands off to the next shot
 BANNED:  the calibration list in SKILL.md, plus anything this film must not become
 QA:      the frames to check and what each must show
 ```

@@ -32,7 +32,7 @@ The synthesiser makes clean, usable commercial beds and effects. It is not a com
 
 ## Effects
 
-Few and exact. Every effect has a cause on screen; too many read as a template.
+Few and exact. Every effect has a cause on screen; too many read as a template. Take them from the subject's own world where you can (a coin press, a needle, a shop bell): stock whooshes are the first thing a client calls generic.
 
 | Cue | Only on |
 | --- | --- |

@@ -4,7 +4,8 @@ A launch or social piece is judged in its first second and watched muted more of
 
 ## The first second
 
-- Frame 0 is the thumbnail and the hook: a face, the result, or one bold line already on screen. Never black, never the logo alone.
+- Frame 0 is the thumbnail and the hook: a face, a result that needs explaining, or one bold line already on screen. Never black, never the logo alone.
+- It wears a shape the feed already knows (a chat, a countdown, a receipt, a before and after, a price reveal), with one thing wrong or missing. Say it as "a ___, but ___" before drawing anything.
 - The change or the question arrives in the first beat. A hit or a click in the first 0.5 s.
 - The picture carries the hook with the sound off; speech is captioned or anchored on screen.
 
@@ -12,10 +13,14 @@ A launch or social piece is judged in its first second and watched muted more of
 
 | Length | Beats |
 | --- | --- |
-| 6 s | Hook, payoff, mark |
-| 15 s | Hook, one promise, one proof, call to action |
-| 30 s | Hook, tension, reveal, proof (three verbs), payoff, call to action |
+| 6 s | A question, its answer, mark |
+| 15 s | Hook that opens a question, one turn ("but"), the answer as the one proof, call to action |
+| 30 s | Hook, tension, reveal, proof (three verbs), payoff that answers the hook, call to action |
 | 45 to 60 s | A voice-led story or a launch montage: a new world every one to two seconds, a bookend ending |
+
+The brand enters as the answer. In a social ad that is usually the second half; named earlier, the clip becomes an advert and the thumb moves. In a launch, where people came to see the thing, name it at 20 to 30%.
+
+**Send.** People pass on a clip that makes them look quick, funny or useful. Give it one line or one image that survives without the rest, and make it true. Never manufacture outrage or fear to get it shared.
 
 ## Launch montage grammar
 

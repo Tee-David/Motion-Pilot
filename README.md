@@ -42,12 +42,14 @@ Works with Claude Code, Codex, Cursor, OpenCode and the other agents the [skills
 ## How it works
 
 1. **The brief.** It researches your site and assets, then asks at most five plain questions in one message. Every ask says what it improves; "just go" is always an answer.
-2. **Three storylines.** Three different films in words, each with its first two seconds written out. You pick one.
-3. **The spec.** Your film as numbers: colours and where the accent may appear, type sizes, easing curves by role, every shot with its one hero move and its hand-off.
-4. **The storyboard.** One still per shot from the real build. You approve before anything is timed.
-5. **Build, sound, voice.** A deterministic HTML engine where every frame is a pure function of time, so renders are reproducible and resumable.
-6. **Review.** Measured with `review.py`, judged against a defect table, fixed until nothing breaks the read.
-7. **Delivery.** The files, what was measured and what was only looked at, and every claim for you to confirm.
+2. **Your references, studied.** For each one it works out why it holds people (the hook, the question, the payoff) before how it moves, and takes three principles into your film. It never copies the work.
+3. **Three storylines.** Three different films in words, each with the sentence a viewer would tell a friend and its first two seconds written out. You pick one. A logo reveal gets one-line ideas; a hero loop skips the story.
+4. **The spec.** Your film as numbers: colours and where the accent may appear, type sizes, easing curves by role, every shot with its one hero move and its hand-off.
+5. **The storyboard.** One still per shot from the real build. You approve before anything is timed.
+6. **Build, sound, voice.** A deterministic HTML engine where every frame is a pure function of time, so renders are reproducible and resumable.
+7. **Review.** First whether anyone would stay, then the craft. Measured with `review.py`, judged against a defect table, fixed until nothing breaks the read.
+8. **Delivery.** The files, what was measured and what was only looked at, and every claim for you to confirm.
+9. **Notes.** What each reference and correction taught is kept in `motion-notes/` in your own project, so the next piece starts from it and an update never wipes it.
 
 ## Give it more, get more (all optional)
 
@@ -82,7 +84,7 @@ Ask your agent:
 ```
 skills/motion-pilot/
   SKILL.md                    the steering document your agent reads first
-  references/process/         the brief, storylines, spec, storyboard, review, delivery
+  references/process/         the brief, studying references, storylines, spec, storyboard, review, delivery
   references/craft/           principles, timing and easing, transitions, type, logo construction,
                               composition, sound, voice, copywriting
   references/genres/          one playbook per kind of piece
