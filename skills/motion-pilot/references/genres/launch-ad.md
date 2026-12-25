@@ -20,6 +20,8 @@ A launch or social piece is judged in its first second and watched muted more of
 
 The brand enters as the answer. In a social ad that is usually the second half; named earlier, the clip becomes an advert and the thumb moves. In a launch, where people came to see the thing, name it at 20 to 30%.
 
+**Story or demo?** A story clip makes strangers care; it leaves out how the thing works. For people who already want it and are deciding (a website visitor, someone who has tapped the ad), a clear demo serves better (`genres/product-demo.md`). Ask who is watching, and say which one you made.
+
 **Send.** People pass on a clip that makes them look quick, funny or useful. Give it one line or one image that survives without the rest, and make it true. Never manufacture outrage or fear to get it shared.
 
 ## Launch montage grammar
