@@ -97,7 +97,7 @@ Few and exact. Every effect has a cause on screen; too many read as a template. 
 
 - Social: about −14 LUFS integrated, true peak at −1 dBTP or lower. Website video that may be heard: −16 to −18 LUFS.
 - A voice sits on top. Bed and effects duck 40 to 55% under it with about a 0.3 s envelope; effects under a voice drop another 20 to 30%.
-- Each hit sits 3 to 6 dB over the bed. A bed with most of its energy under 150 Hz plays as nothing on a phone speaker.
+- Each hit sits 3 to 6 dB over the bed. `sound.py` measures the bed around every cue and lifts an effect the bed would hide; `--no-fit` keeps fixed levels. A bed with most of its energy under 150 Hz plays as nothing on a phone speaker.
 - Fade the last 0.25 s; give endings 1.5 to 2 s of tail. When the music stops, only its last note echoes on (`--ring 28.2`); echo over the whole track blurs every beat before it. Skip the echo when the stop is the point, or when a voice starts under it.
 - Pads sit 15 to 20 dB under whatever leads.
 - Reverb 0.3 to 0.9 s for UI palettes, 1.5 to 1.8 s for cinematic and glassy ones.

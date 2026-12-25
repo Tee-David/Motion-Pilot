@@ -120,6 +120,7 @@ def main():
     ap.add_argument('--silence', action='append', default=[], metavar='A-B', help='bed and effects stop between these seconds (repeatable)')
     ap.add_argument('--ring', type=float, help='the bed ends here; its last note echoes on by itself'); ap.add_argument('--hold-lows', type=float, help='with --music: no low end before this second')
     ap.add_argument('--key', help='key of the supplied track (D, F#, Bbm): tuned effects move to it'); ap.add_argument('--no-vary', action='store_true', help='repeat effects exactly')
+    ap.add_argument('--no-fit', action='store_true', help='keep every effect at its fixed level instead of lifting it over the bed where the bed would hide it')
     ap.add_argument('--stems', metavar='DIR', help='also write bed.wav and sfx.wav'); a = ap.parse_args()
     quiet = [tuple(float(x) for x in s.split('-')) for s in a.silence]; shift = key_shift(a.key) if a.key else 0
     P = PAL[a.palette]; N = int(a.dur*SR); bed_LR = [np.zeros(N), np.zeros(N)]; sfx_LR = [np.zeros(N), np.zeros(N)]; L, R = bed_LR
@@ -182,6 +183,11 @@ def main():
             last = ch_[max(0, j-w):j].copy(); last *= np.linspace(0, 1, len(last))
             ch_[j-min(f, j):j] *= np.linspace(1, 0, min(f, j)); ch_[j:] = 0
             wet = fftconvolve(last, tail_ir)*.9; s0 = max(0, j-w); e0 = min(N, s0+len(wet)); ch_[s0:e0] += wet[:e0-s0]
+    # ---- reverb (bed and effects apart, so either can be exported alone) ----
+    if P['rev'] > 0:
+        n = int(P['rev']*SR); ir = rng.normal(0, 1, n)*np.exp(-np.arange(n)/SR/(P['rev']*.3)); ir = filt(ir, 'lp', 5000); ir /= np.abs(ir).sum()**.5*30
+        wet = lambda x: np.stack([x[0]+fftconvolve(x[0], ir)[:N]*.9, x[1]+fftconvolve(x[1], ir[::-1].copy())[:N]*.9], 1)
+    else: wet = lambda x: np.stack(x, 1)
     # ---- sfx from cues ----
     L, R = sfx_LR
     tune = 2**(shift/12); sub = P.get('sub', 38)
@@ -190,7 +196,9 @@ def main():
               build=lambda c: build(c.get('dur', .8), int(c.get('n', 8)), br), impact=lambda c: impact(sub), hit=lambda c: impact(sub, .8),
               ding=lambda c: ding(1318.5*tune*(1.189 if br > 1.2 else 1)), success=lambda c: ding(1568*tune)+ding(2093*tune)*.6, notify=lambda c: ding(1760*tune, .9), swipe=lambda c: whoosh(c.get('dur', .18), 1500, 6000))
     base = dict(reverse=.5, build=.4, type=.3, tick=.3, click=.35, swap=.3, pop=.14, whoosh=.45, riser=.45, impact=.9, hit=.7, ding=.3, success=.3, notify=.25, swipe=.25)
-    seen = {}; placed = []
+    seen = {}; placed = []; job = {k: j for j, ks in JOBS.items() for k in ks}; over = {'matters': 5, 'moves': 2, 'waits': 1, 'counts': 1}      # dB over the bed, above 300 Hz
+    hop = 960; level = lambda x: np.sqrt(np.convolve(filt(x, 'hp', 300)**2, np.ones(hop)/hop, 'same')+1e-12)
+    wb = wet(bed_LR); bed_level = level(wb.mean(1)); lifted = 0
     for c in cues:
         k = c['type']; f = S_.get(k)
         if not f: print(f'  unknown cue type {k!r} at {c["t"]:.2f}s: skipped', file=sys.stderr); continue
@@ -200,13 +208,14 @@ def main():
         if c.get('hp'): s = filt(s, 'hp', float(c['hp']))
         at = out_t(c['t'])+c.get('offset', 0); al = c.get('align', 'end' if k in ('reverse', 'build') else 'start')
         t0 = at-(len(s)/SR if al == 'end' else np.argmax(np.convolve(np.abs(s), np.ones(480)/480, 'same'))/SR if al == 'peak' else 0)
-        put(s, t0, base[k]*c.get('gain', 1.)*sg, c.get('pan', 0.), c.get('panTo')); placed.append((k, t0, t0+len(s)/SR, at))
-    # ---- reverb (bed and effects apart, so either can be exported alone) ----
-    if P['rev'] > 0:
-        n = int(P['rev']*SR); ir = rng.normal(0, 1, n)*np.exp(-np.arange(n)/SR/(P['rev']*.3)); ir = filt(ir, 'lp', 5000); ir /= np.abs(ir).sum()**.5*30
-        wet = lambda x: np.stack([x[0]+fftconvolve(x[0], ir)[:N]*.9, x[1]+fftconvolve(x[1], ir[::-1].copy())[:N]*.9], 1)
-    else: wet = lambda x: np.stack(x, 1)
-    sb, sf = wet(bed_LR), wet(sfx_LR); gate = np.ones(N)
+        g = base[k]*sg
+        if not a.no_fit:
+            i0 = int(max(0, at-.1)*SR); near = bed_level[i0:i0+int(.3*SR)]
+            if len(near) and near.mean() > 1e-4:
+                need = over[job[k]]-20*np.log10(level(s).max()*g/np.sqrt((near**2).mean()))
+                if need > 0: g *= 10**(min(need, 16)/20); lifted += 1
+        put(s, t0, g*c.get('gain', 1.), c.get('pan', 0.), c.get('panTo')); placed.append((k, t0, t0+len(s)/SR, at))
+    sb, sf = wb, wet(sfx_LR); gate = np.ones(N)
     for q0, q1 in quiet:      # true silence: tails stop too, or it is only a dip
         x = np.arange(N)/SR; gate *= 1-np.clip((x-q0)/.03+1, 0, 1)*np.clip((q1-x)/.008+1, 0, 1)
     sb *= gate[:, None]; sf *= gate[:, None]; st = sb+sf; pk = np.abs(st).max()+1e-9; st /= pk
@@ -219,10 +228,11 @@ def main():
         st = st*(1-a.duck*np.clip(ve*2.5, 0, 1))[:, None]*.55+np.stack([v, v], 1)/(np.abs(v).max()+1e-9)*.8
     st = np.tanh(st*1.5)/np.tanh(1.5); fo = int(.25*SR); st[-fo:] *= np.linspace(1, 0, fo)[:, None]
     tmp = a.out+'.raw.wav'; wavfile.write(tmp, SR, (st*.89*32767).astype(np.int16))
-    if a.lufs is not None: subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-af', f'loudnorm=I={a.lufs}:TP=-1.0:LRA=11', '-ar', str(SR), a.out], check=True); os.remove(tmp)
+    if a.lufs is not None: subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-af', f'loudnorm=I={a.lufs}:TP=-2:LRA=11,aresample={SR*4},alimiter=limit=.79:attack=1:release=60:level=disabled', '-ar', str(SR), a.out], check=True); os.remove(tmp)
     else: os.replace(tmp, a.out)
     print(f'{a.out}  palette={a.palette} bpm={bpm:.0f} drop={drop:.2f}s cues={len(cues)} voice={"yes" if a.voice else "no"}')
     n = {j: sum(k in ks for k, *_ in placed) for j, ks in JOBS.items()}
+    if lifted: print(f'  {lifted} of {len(placed)} effects lifted over the bed (use --no-fit for fixed levels)')
     print('  jobs: '+', '.join(f'{j} {v}' for j, v in n.items())+(f'   effects-only file: {os.path.join(a.stems, "sfx.wav")}' if a.stems else ''))
     lands = [t for k, _, _, t in placed if k in JOBS['matters']]+[q0 for q0, _ in quiet]
     for k, _, e, _ in placed:

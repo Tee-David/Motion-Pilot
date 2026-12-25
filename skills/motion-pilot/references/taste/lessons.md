@@ -46,6 +46,8 @@ Format: **What happened** · **Why** (the wrong assumption or root cause) · **R
 
 **The build-up that landed after the hit.** Two of this skill's own starter templates began a 0.9 s riser a fraction of a second before the impact, so it peaked after the moment it was meant to announce. Nobody had noticed, because nobody could hear it. · A cue's time was read as its peak. · **Give a build the time of its landing** (`align: 'end'`), and let the sound tool name any build with nothing to land on.
 
+**Effects nobody could have heard.** A 15 s ad had a sound on every landing, and measured against its own music only 1 of 14 changes had anything you could pick out: most effects sat 8 to 12 dB under the bed. · The effect levels were fixed numbers, set with no bed playing. · **Set every effect against what plays around it,** and check that the changes you see are changes you can measure.
+
 **A film measured through its frame.** A launch film shown inside a breakdown, with a still panel under it, measured 3 cuts. Cropped to the film it has 8. · The still half hid the change. · **Measure the film's own area** (`--crop`) before saying anything about its pace.
 
 ## Choreography

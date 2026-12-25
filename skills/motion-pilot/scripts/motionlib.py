@@ -104,9 +104,10 @@ def sound_map(f, end=None):
         if not q and s is not None:
             if (i - s) * .02 >= .25 and i < n - 5 and s > 0: spans.append((round(s * .02, 2), round((i - s) * .02, 2)))
             s = None
-    rise = np.maximum(0, db[2:] - db[:-2]); on = []
+    p = np.append(a[0], a[1:] - .95 * a[:-1]); hi = 20 * np.log10(np.sqrt((p[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-6); top = float(np.percentile(hi, 90))      # onsets are heard in the highs, not in the bass
+    rise = np.maximum(0, hi[2:] - hi[:-2]); on = []
     for i in range(1, len(rise) - 1):
-        if rise[i] >= 6 and rise[i] >= rise[i - 1] and rise[i] > rise[i + 1] and db[i + 2] > loud - 20:
+        if rise[i] >= 6 and rise[i] >= rise[i - 1] and rise[i] > rise[i + 1] and hi[i + 2] > top - 20:
             x = (i + 1) * .02
             if not on or x - on[-1] > .08: on.append(round(x, 2))
     return {'quiet_spans': spans, 'onsets': on}
