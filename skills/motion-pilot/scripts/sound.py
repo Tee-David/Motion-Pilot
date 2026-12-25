@@ -224,7 +224,7 @@ def main():
         for nm, x in (('bed', sb), ('sfx', sf)): wavfile.write(os.path.join(a.stems, nm+'.wav'), SR, (np.clip(x/pk, -1, 1)*.89*32767).astype(np.int16))
     if a.voice:
         v = load_audio(a.voice); v = np.concatenate([np.zeros(int(a.voice_delay*SR)), v])[:N]; v = np.pad(v, (0, N-len(v)))
-        ve = np.convolve((np.abs(v) > .015).astype(float), np.ones(int(.3*SR))/(.3*SR), 'same')
+        ve = fftconvolve((np.abs(v) > .015).astype(float), np.ones(int(.3*SR))/(.3*SR), 'same')
         st = st*(1-a.duck*np.clip(ve*2.5, 0, 1))[:, None]*.55+np.stack([v, v], 1)/(np.abs(v).max()+1e-9)*.8
     st = np.tanh(st*1.5)/np.tanh(1.5); fo = int(.25*SR); st[-fo:] *= np.linspace(1, 0, fo)[:, None]
     tmp = a.out+'.raw.wav'; wavfile.write(tmp, SR, (st*.89*32767).astype(np.int16))

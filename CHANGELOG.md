@@ -21,6 +21,7 @@ All notable changes to Motion Pilot are documented here. The project follows Sem
 
 - Synthesised effects were mostly hidden under the music. Each is now set against the bed around it (`--no-fit` for the old fixed levels), and the master keeps more headroom so it stays under -1 dBTP after AAC
 - The keynote and kinetic templates started their riser so late that it peaked after the impact it announces
+- Mixing under a voice took minutes and now takes seconds
 - `sound.py` pointed to a file that does not exist, and skipped unknown cue types without saying so
 
 ## [1.1.0] - Unreleased
