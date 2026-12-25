@@ -42,6 +42,9 @@ The same construction, short, between pages:
 - If the page is not ready, the idle plays. When it is, the curtain leaves onto the top of the next page.
 - Same-page links, dashboards and reduced motion get no curtain.
 
+- **Carry one thing across.** When something exists on both pages (the clicked card's picture, the mark, a title), keep it on screen and move it to its new place while everything else swaps: the eye never searches, and the change needs no curtain at all. In CSS, one shared `view-transition-name` per element, 250 to 400 ms on the sheet curve, with a plain cut where the browser does not support it or the visitor asked for less motion.
+- **One showpiece a site.** A curtain, a hero move or a carried picture; not all three on every visit.
+
 ## Arrival choreography for app screens
 
 When a dashboard or app screen loads: the head, then each block, a beat apart (60 to 80 ms), rising a few pixels and fading in on the arrival curve. Figures count up over about one second, bars grow from the baseline, timelines and steppers draw on. Transform and opacity only, `backwards` fill so nothing is left behind, nothing under reduced motion, and the server always renders the real figure, so without JavaScript the number is simply there and screen readers hear it once.

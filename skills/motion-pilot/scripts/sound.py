@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Synthesize a sound bed + SFX from the animation's cue list, optionally duck under a voiceover and master to a LUFS target.
   sound.py --cues PROJECT/cues.json --dur 30 --palette clean-tech --out mix.wav [--timemap map.json] [--voice vo.wav] [--music bed.mp3] [--lufs -14]
-Palettes: clean-tech bright-pop warm-lofi bold-poster dreamy-glass minimal-ui cinematic none   (see references/sound-design.md)
-Cue types (declare with M.cue(t,type) in project.js): type tick click swap pop whoosh riser impact ding hit success notify swipe
+Palettes: clean-tech bright-pop warm-lofi bold-poster dreamy-glass minimal-ui cinematic none   (see references/craft/sound.md)
+Cue types (declare with M.cue(t,type) in project.js): type tick click swap pop whoosh riser reverse build impact ding hit success notify swipe
+Cue options: gain, pan, panTo (travels with the object), dur (whoosh, swipe, riser, reverse, build: the length of the move),
+  align 'start' | 'peak' | 'end' (which part of the sound sits on t; reverse and build end on t), pitch (semitones), lp / hp (Hz), n (build: clicks)
+Shape: --silence 12.4-13.1 (everything but the voice stops) | --ring 28.2 (the bed ends here and only its last note echoes on)
+  --hold-lows 9 (a supplied track keeps its low end back until then) | --key D (tuned effects moved to the track's key)
+Check: --stems DIR writes bed.wav and sfx.wav; play or measure sfx.wav alone. The report counts the four jobs and names any build-up with no landing.
 All synthesis is royalty-free (numpy/scipy). --music replaces the synthesized bed with YOUR licensed track (it is looped/trimmed and ducked)."""
 import argparse, json, os, subprocess, sys
 import numpy as np
@@ -78,6 +83,29 @@ PAL = {
  'cinematic':   dict(bpm=90,  chords=CH_MIN, pad=dict(cut=900,  wave='saw'), drums=None,    bass=True,  arp=None,    rev=1.8,bed=.6,  br=.8,  sfx=1.4, sub=30),
  'none':        dict(bpm=100, chords=None,   pad=None,                       drums=None,    bass=False, arp=None,    rev=.0, bed=0,   br=1.0, sfx=1.0)}
 
+def repitch(x, semis):
+    """Play faster or slower: up is shorter and lighter, down is longer and heavier."""
+    if not semis: return x
+    r = 2**(semis/12); return np.interp(np.arange(0, len(x)-1, r), np.arange(len(x)), x)
+def reverse_hit(d, low=38):
+    """An impact played backwards and cut dead on its last sample: a build made from the hit itself."""
+    x = impact(low, d)[::-1].copy(); return x*np.linspace(0, 1, len(x))**1.5
+def build(d, n=8, br=1.):
+    """Even clicks, each a semitone above the last, ending just before d."""
+    out = np.zeros(int(d*SR))
+    for i in range(n):
+        c = repitch(click(br), i)*(.45+.55*i/max(1, n-1)); j = int(i*d/n*SR); m = min(len(c), len(out)-j); out[j:j+m] += c[:m]
+    return out
+NOTE = {'c':0,'d':2,'e':4,'f':5,'g':7,'a':9,'b':11}
+def key_shift(k):
+    """Semitones from C major (or A minor) to the given key, the short way round."""
+    k = k.strip().lower().replace(' ', ''); minor = k.endswith('m') or 'min' in k; s = NOTE[k[0]]
+    s += k[1:2] == '#'; s -= k[1:2] == 'b'
+    if minor: s += 3
+    s %= 12; return s-12 if s > 6 else s
+JOBS = {'moves': ('whoosh', 'swipe', 'swap'), 'waits': ('riser', 'reverse', 'build'), 'matters': ('impact', 'hit', 'ding', 'success', 'notify'), 'counts': ('click', 'tick', 'type', 'pop')}
+VARY = {'type', 'tick', 'click', 'pop', 'swap', 'whoosh', 'swipe'}
+
 def load_audio(path):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True)
     return np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)
@@ -88,18 +116,24 @@ def main():
     ap.add_argument('--timemap'); ap.add_argument('--voice'); ap.add_argument('--voice-delay', type=float, default=0)
     ap.add_argument('--music'); ap.add_argument('--bpm', type=float); ap.add_argument('--drop', type=float, help='time drums/bass enter (default: first impact cue or 25%%)')
     ap.add_argument('--duck', type=float, default=.5, help='0..1 how much bed+sfx dip under voice'); ap.add_argument('--lufs', type=float, default=-14)
-    ap.add_argument('--sfx-gain', type=float, default=1.0); ap.add_argument('--no-bed', action='store_true'); a = ap.parse_args()
-    P = PAL[a.palette]; N = int(a.dur*SR); L = np.zeros(N); R = np.zeros(N)
+    ap.add_argument('--sfx-gain', type=float, default=1.0); ap.add_argument('--no-bed', action='store_true')
+    ap.add_argument('--silence', action='append', default=[], metavar='A-B', help='bed and effects stop between these seconds (repeatable)')
+    ap.add_argument('--ring', type=float, help='the bed ends here; its last note echoes on by itself'); ap.add_argument('--hold-lows', type=float, help='with --music: no low end before this second')
+    ap.add_argument('--key', help='key of the supplied track (D, F#, Bbm): tuned effects move to it'); ap.add_argument('--no-vary', action='store_true', help='repeat effects exactly')
+    ap.add_argument('--stems', metavar='DIR', help='also write bed.wav and sfx.wav'); a = ap.parse_args()
+    quiet = [tuple(float(x) for x in s.split('-')) for s in a.silence]; shift = key_shift(a.key) if a.key else 0
+    P = PAL[a.palette]; N = int(a.dur*SR); bed_LR = [np.zeros(N), np.zeros(N)]; sfx_LR = [np.zeros(N), np.zeros(N)]; L, R = bed_LR
     out_t = (lambda s: s)
     if a.timemap:
         k = json.load(open(a.timemap)); k = k['knots'] if isinstance(k, dict) else k
         TM_O = np.array([x for x, _ in k], float); TM_S = np.array([y for _, y in k], float); out_t = lambda s: float(np.interp(s, TM_S, TM_O))
     cues = sorted(json.load(open(a.cues)), key=lambda c: c['t'])
-    def put(sig, t, g=1., pan=0.):
-        i = int(t*SR)
-        if i >= N or i < -len(sig): return
+    def put(sig, t, g=1., pan=0., pan_to=None):
+        i = int(round(t*SR))
+        if i >= N or i <= -len(sig): return
+        p = np.clip(pan if pan_to is None else np.linspace(pan, pan_to, len(sig))[max(0, -i):N-i], -1, 1)
         s = sig[max(0, -i):N-i]*g; i = max(0, i)
-        L[i:i+len(s)] += s*np.sqrt((1-pan)/2)*1.414; R[i:i+len(s)] += s*np.sqrt((1+pan)/2)*1.414
+        L[i:i+len(s)] += s*np.sqrt((1-p)/2)*1.414; R[i:i+len(s)] += s*np.sqrt((1+p)/2)*1.414
     bpm = a.bpm or P['bpm']; beat = 60/bpm; br = P['br']; sg = P['sfx']*a.sfx_gain
     drop = a.drop if a.drop is not None else next((out_t(c['t']) for c in cues if c['type'] in ('impact', 'hit')), a.dur*.25)
     # ---- bed ----
@@ -139,21 +173,46 @@ def main():
                 t += beat; k += 1
     elif a.music:
         m = load_audio(a.music); m = np.tile(m, int(np.ceil(N/len(m)))+1)[:N]; m *= np.minimum(1, np.minimum(np.arange(N)/SR/.5, (N-np.arange(N))/SR/1.5))
+        if a.hold_lows:
+            x = np.clip((np.arange(N)/SR-a.hold_lows)/.08+1, 0, 1); m = filt(m, 'hp', 180, 4)*(1-x)+m*x
         L += m*.6; R += m*.6
+    if a.ring is not None and 0 < a.ring < a.dur:      # echo on the tail only: the beats before it stay dry
+        j = int(a.ring*SR); f = int(.02*SR); w = int(.35*SR); n = int(2.2*SR); tail_ir = filt(rng.normal(0, 1, n)*np.exp(-np.arange(n)/SR/.6), 'lp', 3500); tail_ir /= np.sqrt((tail_ir**2).sum())
+        for ch_ in (L, R):
+            last = ch_[max(0, j-w):j].copy(); last *= np.linspace(0, 1, len(last))
+            ch_[j-min(f, j):j] *= np.linspace(1, 0, min(f, j)); ch_[j:] = 0
+            wet = fftconvolve(last, tail_ir)*.9; s0 = max(0, j-w); e0 = min(N, s0+len(wet)); ch_[s0:e0] += wet[:e0-s0]
     # ---- sfx from cues ----
-    S_ = dict(type=lambda: click(br), tick=lambda: tick(br), click=lambda: click(br), swap=lambda: whoosh(.22, 800*br, 4000*br)*.8, pop=lambda: pop(br),
-              whoosh=lambda: whoosh(.45, 300, 6000*br), riser=lambda: riser(.9), impact=lambda: impact(P.get('sub', 38)), hit=lambda: impact(P.get('sub', 38), .8),
-              ding=lambda: ding(1318.5*(1.2 if br > 1.2 else 1)), success=lambda: ding(1568)+ding(2093)*.6, notify=lambda: ding(1760, .9), swipe=lambda: whoosh(.18, 1500, 6000))
-    base = dict(type=.3, tick=.3, click=.35, swap=.3, pop=.14, whoosh=.45, riser=.45, impact=.9, hit=.7, ding=.3, success=.3, notify=.25, swipe=.25)
+    L, R = sfx_LR
+    tune = 2**(shift/12); sub = P.get('sub', 38)
+    S_ = dict(type=lambda c: click(br), tick=lambda c: tick(br), click=lambda c: click(br), swap=lambda c: whoosh(c.get('dur', .22), 800*br, 4000*br)*.8, pop=lambda c: pop(br),
+              whoosh=lambda c: whoosh(c.get('dur', .45), 300, 6000*br), riser=lambda c: riser(c.get('dur', .9)), reverse=lambda c: reverse_hit(c.get('dur', .9), sub),
+              build=lambda c: build(c.get('dur', .8), int(c.get('n', 8)), br), impact=lambda c: impact(sub), hit=lambda c: impact(sub, .8),
+              ding=lambda c: ding(1318.5*tune*(1.189 if br > 1.2 else 1)), success=lambda c: ding(1568*tune)+ding(2093*tune)*.6, notify=lambda c: ding(1760*tune, .9), swipe=lambda c: whoosh(c.get('dur', .18), 1500, 6000))
+    base = dict(reverse=.5, build=.4, type=.3, tick=.3, click=.35, swap=.3, pop=.14, whoosh=.45, riser=.45, impact=.9, hit=.7, ding=.3, success=.3, notify=.25, swipe=.25)
+    seen = {}; placed = []
     for c in cues:
-        f = S_.get(c['type'])
-        if f: put(f(), out_t(c['t'])+c.get('offset', 0), base[c['type']]*c.get('gain', 1.)*sg, c.get('pan', 0.))
-    # ---- reverb ----
+        k = c['type']; f = S_.get(k)
+        if not f: print(f'  unknown cue type {k!r} at {c["t"]:.2f}s: skipped', file=sys.stderr); continue
+        s = f(c); i = seen.get(k, 0); seen[k] = i+1
+        s = repitch(s, c.get('pitch', 0 if a.no_vary or k not in VARY else (0, 1, -1, .5)[i % 4]))   # the same sound never repeats exactly
+        if c.get('lp'): s = filt(s, 'lp', float(c['lp']))
+        if c.get('hp'): s = filt(s, 'hp', float(c['hp']))
+        at = out_t(c['t'])+c.get('offset', 0); al = c.get('align', 'end' if k in ('reverse', 'build') else 'start')
+        t0 = at-(len(s)/SR if al == 'end' else np.argmax(np.convolve(np.abs(s), np.ones(480)/480, 'same'))/SR if al == 'peak' else 0)
+        put(s, t0, base[k]*c.get('gain', 1.)*sg, c.get('pan', 0.), c.get('panTo')); placed.append((k, t0, t0+len(s)/SR, at))
+    # ---- reverb (bed and effects apart, so either can be exported alone) ----
     if P['rev'] > 0:
         n = int(P['rev']*SR); ir = rng.normal(0, 1, n)*np.exp(-np.arange(n)/SR/(P['rev']*.3)); ir = filt(ir, 'lp', 5000); ir /= np.abs(ir).sum()**.5*30
-        L2 = L+fftconvolve(L, ir)[:N]*.9; R2 = R+fftconvolve(R, ir[::-1].copy())[:N]*.9
-    else: L2, R2 = L, R
-    st = np.stack([L2, R2], 1); st /= np.abs(st).max()+1e-9
+        wet = lambda x: np.stack([x[0]+fftconvolve(x[0], ir)[:N]*.9, x[1]+fftconvolve(x[1], ir[::-1].copy())[:N]*.9], 1)
+    else: wet = lambda x: np.stack(x, 1)
+    sb, sf = wet(bed_LR), wet(sfx_LR); gate = np.ones(N)
+    for q0, q1 in quiet:      # true silence: tails stop too, or it is only a dip
+        x = np.arange(N)/SR; gate *= 1-np.clip((x-q0)/.03+1, 0, 1)*np.clip((q1-x)/.008+1, 0, 1)
+    sb *= gate[:, None]; sf *= gate[:, None]; st = sb+sf; pk = np.abs(st).max()+1e-9; st /= pk
+    if a.stems:
+        os.makedirs(a.stems, exist_ok=True)
+        for nm, x in (('bed', sb), ('sfx', sf)): wavfile.write(os.path.join(a.stems, nm+'.wav'), SR, (np.clip(x/pk, -1, 1)*.89*32767).astype(np.int16))
     if a.voice:
         v = load_audio(a.voice); v = np.concatenate([np.zeros(int(a.voice_delay*SR)), v])[:N]; v = np.pad(v, (0, N-len(v)))
         ve = np.convolve((np.abs(v) > .015).astype(float), np.ones(int(.3*SR))/(.3*SR), 'same')
@@ -163,4 +222,11 @@ def main():
     if a.lufs is not None: subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-af', f'loudnorm=I={a.lufs}:TP=-1.0:LRA=11', '-ar', str(SR), a.out], check=True); os.remove(tmp)
     else: os.replace(tmp, a.out)
     print(f'{a.out}  palette={a.palette} bpm={bpm:.0f} drop={drop:.2f}s cues={len(cues)} voice={"yes" if a.voice else "no"}')
+    n = {j: sum(k in ks for k, *_ in placed) for j, ks in JOBS.items()}
+    print('  jobs: '+', '.join(f'{j} {v}' for j, v in n.items())+(f'   effects-only file: {os.path.join(a.stems, "sfx.wav")}' if a.stems else ''))
+    lands = [t for k, _, _, t in placed if k in JOBS['matters']]+[q0 for q0, _ in quiet]
+    for k, _, e, _ in placed:
+        if k in JOBS['waits'] and not any(-.12 <= t-e <= .25 for t in lands): print(f'  CHECK {k} ends at {e:.2f}s with nothing to land on: add an impact, a hit or a silence there, or remove it')
+    big = [t for k, _, _, t in placed if k == 'impact']
+    if len(big) > 2: print(f'  CHECK {len(big)} impacts ({", ".join(f"{t:.1f}s" for t in big)}): one, at most two, or none of them matters')
 if __name__ == '__main__': main()

@@ -2,6 +2,26 @@
 
 All notable changes to Motion Pilot are documented here. The project follows Semantic Versioning.
 
+## [1.2.0] - Unreleased
+
+### Added
+
+- The joins between shots are planned before the shots: a SEAMS line for each in the spec and the storyboard (what causes it, what survives it, where the eye is), and a budget of two showpiece moves
+- Transitions: match cuts and match runs, a burn through, swell to ground, text that pushes picture, a drawn mark over the cut, return with a change, each with exact frames where they matter
+- Energy over a whole film: loud and quiet moments marked first, pattern breaks, counters that open near their figure, a no-voice reading test, frame rate as a finish
+- Sound: what leads, four jobs for every effect, work in passes, an effects-only test, one planned silence, tails and bridges, the key of the track
+- Composition: the scene and the interface kept on separate layers, texture under clean words, muting the rest to light the one
+- Words with pictures, finding the line before writing it, the line to post with the film, a script skip test
+- `sound.py`: `--stems`, `--silence`, `--ring`, `--hold-lows`, `--key`; `reverse` and `build` cues; `dur`, `align`, `panTo`, `pitch`, `lp` and `hp` on any cue; repeats vary slightly; a report that counts the four jobs and names a build-up with nothing to land on
+- `analyze_reference.py`: a seam sheet (five frames across every change), motion in each tenth of the film, where the sound stops, how many changes have a sound on them, and `--crop` for a film shown inside a bigger frame
+- `review.py`: the same measurements, a one-pace flag and `--crop`; four defects (D16 to D19) and the scroll test
+- Engine: `M.count`, `M.cfg.grainZ` and `M.cfg.grainFps`
+
+### Fixed
+
+- The keynote and kinetic templates started their riser so late that it peaked after the impact it announces
+- `sound.py` pointed to a file that does not exist, and skipped unknown cue types without saying so
+
 ## [1.1.0] - Unreleased
 
 ### Added

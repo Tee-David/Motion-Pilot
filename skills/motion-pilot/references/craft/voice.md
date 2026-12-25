@@ -8,6 +8,7 @@ A voice can come from ElevenLabs, a recorded person, another text-to-speech serv
 
 ## 1. Script for the ear
 - 2.3-2.8 spoken words/second for a calm, charismatic read; 30s ≈ 70-80 words. Leave a beat after punchlines.
+- Record a rough read on a phone before anything is built. Every line that drags when you hear it is a line to cut.
 - Short sentences. Questions pull the viewer in. Contrast pairs ("Five vendors. One headache.").
 - Don't read what the screen already shows; add meaning. Anchor moments where voice and screen coincide (hook words, service names, the closing line); between anchors the screen shows images.
 - Spell brand and acronym pronunciations in the script (`S-E-O`, `Ny-kah`); say "twenty-five", not `25`.
@@ -47,6 +48,10 @@ Remove on-screen sentences that duplicate the voice; keep short anchor words (th
 ## 6. Mix
 `python scripts/sound.py --cues project/cues.json --timemap timemap.json --voice vo.wav --dur <audio s> --palette clean-tech --out mix.wav` then `render.py ... --timemap timemap.json --audio mix.wav`.
 If the voice file starts with silence you want to keep (cold open), keep it: the video begins with motion + effects, then the voice enters.
+
+**Cleaning a recorded voice**, in this order, each step light: brightness and clarity; room echo down (about 40%); low and high balanced; harsh middle tones softened; a limit at −6 dB so nothing peaks before the mix. Do not process a voice that is already clean.
+
+**A found voice.** An old speech, a radio or a television tone (`highpass=f=300,lowpass=f=3400` in ffmpeg) says "this was said before today". Use it for a quote or a flashback, never for the brand's own voice, and never make a real person say what they did not.
 
 ## Local fallback (no ElevenLabs)
 `scripts/voice_local.py "text" --voice af_heart --out vo.wav` (Kokoro ONNX; needs `pip install kokoro-onnx soundfile` and the model files; American/British voices). Good for draft timing and animatics; disclose it is a draft voice. The model cannot truly laugh; use pauses for humour.

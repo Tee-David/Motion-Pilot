@@ -4,7 +4,7 @@ description: 'A complete motion design studio for any brand. Use it whenever som
 license: Apache-2.0
 metadata:
   author: Taiwo David Dayomola
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Motion Pilot
@@ -36,7 +36,7 @@ Show real things. The product's real screens, the brand's real logo files, the c
 
 ## Learn from every reference
 
-This is how the work keeps getting better. Behind the look of a reference someone loves is the concept that made them love it, so study that first: why it stops people, what question it opens and when it answers, how each beat causes the next, how many places it goes. Then its pace, curves, type and sound. Write **three principles that name nothing from the film**, turn each into something only this brand could do, and point to each one at the board and at the first render. Never copy its images, lines, characters or layout.
+This is how the work keeps getting better. Behind the look of a reference someone loves is the concept that made them love it, so study that first: why it stops people, what question it opens and when it answers, how each beat causes the next, how many places it goes. Then read its joins one by one: what causes each change, and what survives it. Then its pace, curves, type and sound. When it sits inside a bigger frame (a breakdown, a screen recording), crop to the film first. Write **three principles that name nothing from the film**, turn each into something only this brand could do, and point to each one at the board and at the first render. Never copy its images, lines, characters or layout.
 
 Then keep the lesson. Principles, corrections and approvals go in `motion-notes/` in the person's own workspace, read before every piece; an update wipes anything saved inside this skill's folder. Method: `references/process/references.md`.
 
@@ -52,6 +52,7 @@ These are the defaults when a brand profile or a reference has not decided other
 
 - **Clean, confident, product-forward.** Brand-colour or paper-and-ink grounds, the product or the work as the hero, soft real shadows, type that does the talking. One memorable move per piece, everything around it quiet.
 - **Build, never decorate.** A mark is constructed from its own parts (strokes that become fingertips, guides that construct a C, cards that become the panes of a window). Nothing spins for the sake of spinning. The lockup it lands on is exactly the one the viewer will see in the header.
+- **Clean words, rough picture.** Real material behind (paper, a photographed screen, grain in the darks and brights), perfectly sharp type in front. Texture never touches a line that must be read, or a product screen whose detail matters.
 - **The accent is rationed.** One accent event per beat: the cursor, the nib, the ring, the one highlighted word. A second orange thing on screen means one is wrong. No coloured glow in corners.
 - **Exits answer entrances.** A sheet that dropped in lifts out on the same edge. Two motions crossing in different directions read as something arriving from a corner; hold one still.
 - **Both grounds, designed.** Every piece can live on light and on dark; render the versions that will be used. Additive light vanishes on paper, so the light version uses ink, solid fills and real shadows rather than glow.
@@ -76,13 +77,13 @@ These are numbers on purpose. An adjective left unturned into a number is filled
 
 **One hero move per shot.** The hero fills at least 40 percent of the frame's width or height. Secondary moves travel half as far and start 100 to 200 ms after it; everything else holds. If a frame feels busy, remove a third of the motion and keep what leads the eye.
 
-**Every transition has a cause.** Something on screen causes the change: the cursor clicks and an iris opens from that point, a card grows into the next world, the sheet lifts, the halves part, a ground floods under an object that stays. Use three to five kinds in a film. Never crossfade two saturated grounds: the midpoint is a colour neither brand owns.
+**Every transition has a cause and a survivor.** Plan the joins before the scenes. One thing stays in the same place at the same size across each change, so the eye never searches, and something on screen causes it: the cursor clicks and an iris opens from that point, a card grows into the next world, the sheet lifts, the halves part, a ground floods under an object that stays. Use three to five kinds in a film, and no more than two showpiece moves: when every join is special, none is. Never crossfade two saturated grounds: the midpoint is a colour neither brand owns.
 
-**Rhythm by contrast.** Montage cuts every 0.13 to 0.8 s; a product demo holds one framing for 7 to 10 s while the interface acts; shots average about 2 to 3 s with motion inside them. Something new arrives every 2 to 4 s. Hold for a beat before the payoff, then play the payoff at full speed.
+**Rhythm by contrast.** Montage cuts every 0.13 to 0.8 s; a product demo holds one framing for 7 to 10 s while the interface acts; shots average about 2 to 3 s with motion inside them. Something new arrives every 2 to 4 s. Mark the loud and quiet moments before anything is timed: staying at one pace is the commonest fault, and a hold is only big after something fast. Hold for a beat before the payoff, then play the payoff at full speed.
 
 **Readable everywhere.** Nothing meant to be read is smaller than 2.6 percent of the frame's short side. Titles stay on one line and one size for the set: fit the longest, then use that size for all. On 9:16, words live between the top 9 percent and the bottom 30 percent.
 
-**Sound lands with picture.** Every visible event that deserves a sound gets one, placed so its peak lands one frame after the picture. One impact per film, maybe two. When there is a voice, the voice is the clock.
+**Sound lands with picture.** Every visible event that deserves a sound gets one, placed so its peak lands one frame after the picture. Each sound has one job: it moves the eye, makes it wait, says this matters, or counts; a build-up always lands. One impact per film, maybe two, and one planned silence just before the biggest picture. When there is a voice, the voice is the clock.
 
 The full craft, with the reasoning and more numbers, is in `references/craft/`.
 
@@ -97,7 +98,9 @@ Generated motion currently clusters around a few looks. Each is legitimate when 
 5. typing into a prompt box as the opening shot with nothing else on screen;
 6. a spin, zoom or light leak on every cut, the same whoosh under each;
 7. the logo docked small in a corner the whole time, then faded in centred at the end;
-8. a purple-to-blue gradient, glass cards and lens flares as the whole idea.
+8. a purple-to-blue gradient, glass cards and lens flares as the whole idea;
+9. perfectly smooth, perfectly flat shapes with no material anywhere, and one stock orange in every chart;
+10. one pace from start to finish, every scene the same length and every join the same weight.
 
 Where the brief leaves an axis free, do not spend that freedom on one of these. After a first render, name every tell it fell into, add each to the piece's BANNED line, and replace it with something taken from the subject.
 
@@ -105,10 +108,10 @@ Where the brief leaves an axis free, do not spend that freedom on one of these. 
 
 1. **Research and intake.** Read `motion-notes/`, probe the brand, look at every asset, study every reference (`references/process/references.md`), ask at most five questions, list the materials you need and what you will do without them (`references/process/intake.md`). Write `facts.md`: every claim and number with its source.
 2. **Three storylines, in words.** Three different films, not three titles on one film. Each pairs a device (what the story is) with a form (how the camera carries it), and states its retelling in one breath, its first two seconds exactly, the question and when it is answered, its beats, its look and its sound. A logo reveal gets three ideas of one line each (`references/process/storylines.md`). Recommend one. **The client picks** unless they asked you to choose.
-3. **The SPEC.** Write the picked film as numbers: ground, ink and accent with where the accent may appear; faces, sizes and tracking; curves by role; the question and its answer; every shot with its frames, stage, one hero move, what is read and for how long, its sound and its hand-off; a BANNED line; the frames QA will check (`references/process/spec.md`).
+3. **The SPEC.** Write the picked film as numbers: ground, ink and accent with where the accent may appear; faces, sizes and tracking; curves by role; the question and its answer; what leads the sound and where it stops; every shot with its frames, stage, one hero move, what is read and for how long and its sound; every seam with its cause and what survives it; a BANNED line; the frames QA will check (`references/process/spec.md`).
 4. **Storyboard.** One still per shot from the real build at its key moment, with what the viewer is wondering under it, both formats when both ship (`references/process/storyboard.md`). **The client approves the board** before anything is timed.
 5. **Build.** The engine, pure functions of time, the genre playbook and the craft files (`references/tech/engine-api.md`).
-6. **Sound and voice.** Script for the ear, align the voice, build the time map, cue every visible event, mix and measure (`references/craft/sound.md`, `references/craft/voice.md`).
+6. **Sound and voice.** For a film led by a voice or a track, rough this in before step 5: the words, the music's shape and the silence decide the timing. Script for the ear, align the voice, build the time map, cue every event that deserves it, check the effects alone, mix and measure (`references/craft/sound.md`, `references/craft/voice.md`).
 7. **Review.** Would anyone stay, then is it well made: contact sheet, strips around every cut, a 360 px phone sheet, the midpoint of every colour blend (`scripts/review.py`). Notes ranked P0 to P2 with a time and evidence; fix every P0, then rerun (`references/process/review.md`).
 8. **Render, QC, deliver.** Measure the file (`scripts/qc.py`), then a short note: files, what was measured and what was only looked at, claims to confirm, the weakest shot (`references/process/delivery.md`).
 9. **Rounds.** Decide whether the idea or its execution was turned down, change only that, compare with the last version and the reference, and write what it taught in `motion-notes/`.
@@ -140,8 +143,9 @@ Every frame is a pure function of time. `M.render(t)` may not depend on a previo
 | Kinetic typography, word-beat film | `genres/kinetic-type.md`, `craft/typography.md` |
 | Curves, durations, staggers, springs | `craft/timing-and-easing.md` |
 | The principles behind the numbers, in animator's terms | `craft/principles.md` |
-| Cuts and transitions | `craft/transitions.md` |
-| Framing, safe areas, depth, the camera | `craft/composition.md` |
+| Cuts, transitions, planning the joins, match cuts | `craft/transitions.md` |
+| Pace over the whole film, holds, counters | `craft/timing-and-easing.md` |
+| Framing, safe areas, layers, texture, depth, the camera | `craft/composition.md` |
 | Sound, music, voice, copy | `craft/sound.md`, `craft/voice.md`, `craft/copywriting.md` |
 | A reference to learn from; rounds; keeping notes | `process/references.md` |
 | Choosing a look; the reference library | `taste/style-library.md`, `taste/library/` |

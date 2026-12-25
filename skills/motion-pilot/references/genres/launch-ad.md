@@ -9,6 +9,9 @@ A launch or social piece is judged in its first second and watched muted more of
 - The change or the question arrives in the first beat. A hit or a click in the first 0.5 s.
 - The picture carries the hook with the sound off; speech is captioned or anchored on screen.
 
+- Open on the chore the buyer wants gone, or on a fact well beyond what anyone else can say. A feature needs explaining; this morning's chore does not.
+- Something is already moving in the first frames, and frame 0 is chosen for one kind of person (code for developers, a till for a shopkeeper).
+
 ## Shape
 
 | Length | Beats |
@@ -28,6 +31,18 @@ The brand enters as the answer. In a social ad that is usually the second half; 
 
 Measured on a strong 62 s launch film in the library (R26): the ground switches between black, white and the brand colour every beat; one object is carried across cuts (a cube drops into a wave, the wave's peak sends out rings, the rings become a pill); titles arrive per word with a short blur, the key word in the brand colour; coins gather in a ring and implode into a streak that becomes the hero coin on a sunburst; sticker type with a tucked second word; glass UI pills for features; a typed web address in a search pill near the end; the closing shot repeats the opening motif. About 3.7 sound onsets a second at −13.5 LUFS, the music building to the payoff.
 
+A second launch film, 57 s, studied frame by frame, does it with fewer cuts: 31 changes and only 8 or 9 hard cuts, so most of the film is one thing turning into the next. What to take from it, in principle form:
+
+- **Nearly every join has a cause and a survivor.** A click floods the frame; a swelling button becomes the ground while its word stays put; one set of tiles is a wall, then a ball, then a map.
+- **The world gets bigger, step by step, until one word is held alone** for over a second. It is the longest single word in the film.
+- **The sound stops for most of a second just before the biggest picture**, while something still glows.
+- **The first shot comes home solved.** Same picture, now complete.
+- **Its weakness is worth more than its polish:** it shows the question being asked and never the answer. Show the result.
+
+## The big number
+
+When the news is a figure, the whole film can be its set-up: say what it took, name nobody, then the counter opens just short of the number, lands, holds for a second or more on a bare ground, and the smallest possible break leads to the mark while the music rings on. The brand may stay unnamed until then.
+
 ## Vertical (9:16)
 
 - Made at 1080 × 1920 and recomposed, never squeezed from 16:9.
@@ -38,7 +53,7 @@ Measured on a strong 62 s launch film in the library (R26): the ground switches 
 
 ## Copy
 
-Calm, specific, a little cheeky where the brand allows it. Aim provocation at the situation, never at the viewer. No guarantees; no invented numbers. One call to action, said and shown the same way.
+Calm, specific, a little cheeky where the brand allows it. Aim provocation at the situation, never at the viewer. No guarantees; no invented numbers. One call to action, said and shown the same way. Write the line that will be posted with the film too (`craft/copywriting.md`).
 
 ## Tells
 

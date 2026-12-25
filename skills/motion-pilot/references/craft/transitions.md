@@ -2,6 +2,22 @@
 
 A transition is a sentence that joins two ideas. When something on screen causes it, the film reads as one continuous thought. When nothing does, it reads as the next slide. Use three to five kinds in a film, chosen for what each joins. At most a third of the seams between beats are hard cuts, and two worlds never crossfade into each other.
 
+## Plan the seams before the scenes
+
+Scenes are easy to imagine and easy to join badly. Write the seams first. For every pair of shots, one line with four answers:
+
+| Ask | A good answer |
+| --- | --- |
+| **What causes it?** | A thing the viewer has already noticed: a click, a swelling button, a finger on a key, a word |
+| **What survives it?** | One thing on both sides in the same place and at the same size: a card, a word, a colour, a pair of eyes. The viewer never has to search |
+| **Where is the eye?** | The spot it rests on at the end of A is where the subject of B appears, and travel keeps its direction (out to the left, in from the right) |
+| **What is it for?** | It builds rhythm, joins two ideas or adds meaning. If none, use a plain cut |
+
+- **Cue, look, move.** A camera move works when the viewer already wants to look that way. Give the cue first (a sound, a glance, a cursor setting off), leave 100 to 250 ms for the look, then move.
+- **Budget the showpieces.** One or two moves per film that people could describe afterwards. When every seam is special, none is. Everything else is a plain cut or the scene's own motion carried on.
+- **Keep the material, change its shape.** Paper folds, then unfolds as a map, then becomes a wall of prints. A new scene made of known stuff costs the viewer nothing to enter.
+- **When things fight, the later one wins:** matching movement, then rhythm, then story, then feeling. A cut that jars slightly and lands the feeling is right; a silky one that kills the pause is wrong.
+
 ## Rules
 
 - **Cause.** Every transition starts from something already on screen: a click, a cursor, an object, the edge of a sheet, the mark itself.
@@ -10,6 +26,9 @@ A transition is a sentence that joins two ideas. When something on screen causes
 - **Never reveal the edge of the world.** A whip or slide that shows a gap at the frame's edge reads as "next page". Overscan the moving layer or move the camera, not the world.
 - **Leave by moving, not by fading.** An object that passes the camera leaves by sliding past the lens, not by turning translucent over the next shot.
 - **Exits answer entrances.** A sheet that came down from the top goes back up the same way; a curtain that closed from the middle opens from the middle.
+- **Finish the movement in the next shot.** Cut in the middle of a gesture (a head lowering, a lid closing, a card turning) and let the next shot complete it with the same direction and speed. The eye follows the movement and misses the join.
+- **Match speed as well as position.** Two moves that meet at a cut share a speed at that frame: read it off both curves. Slow down only for the words.
+- **Land the action on the beat, not the cut.** The drop, the step, the click falls on the hit, so the cut comes a few frames before it.
 - **Vary them.** The same spin, zoom, light leak or whoosh on every cut is a template, however expensive it looks.
 
 ## The catalogue
@@ -26,11 +45,30 @@ A transition is a sentence that joins two ideas. When something on screen causes
 | **Cursor wipe** | The text cursor grows to full height (both ways), widens to full width (exponential in), then exits, uncovering the next scene | A typed hook handing over to the story |
 | **Giant type wipe** | A word set at two or three times the frame's width slides through and uncovers the next scene | Word-beat films, launches |
 | **Gather and implode** | A cloud of items (vendors, coins, chips) orbits with rising jitter, then collapses to a point with exponential in, scale to 0.1 and blur; the point becomes the next object | "Many things become one"; a hero object arrives |
-| **Match cut** | One shape holds while everything around it changes: a ring becomes a lens becomes the logo; a dot becomes a planet becomes a button | Bookends; rhymes between worlds |
+| **Match cut** | One shape holds while everything around it changes: a ring becomes a lens becomes the logo; a dot becomes a planet becomes a button. Same centre, same size, same speed of travel; matching a moving position beats matching a fixed one. Recipe below | Bookends; rhymes between worlds |
+| **Match run** | Four to eight pictures flash past inside one locked shape, 3 to 5 frames each, and land on the one that matters. Recipe below | "Out of all of these, this one" |
+| **Swell to ground** | The pill or key holding the key word grows until it is the background; the word stays exactly where it is and changes from the product's type to the film's type | Leaving the interface for a statement |
+| **Text pushes picture** | As a sentence grows word by word, it squeezes, slides or shoves the picture beside it, until the words own the frame | A line taking over from footage |
+| **Pull back to belong** | The camera backs away and the full frame turns out to be one tile, print or screen among many; it stays the only one in colour | "You are one of thousands"; scale |
 | **Whip** | A smear of 130 to 300 ms along the move's axis; the arriving element lands blurred and sharpens in about 130 ms | Energy, montage |
 | **Blur swap on one stage** | Out: fade with about 8 px of blur in 130 to 200 ms. In: blur to 0 in about 130 ms. The ground never cuts | Rotating words or stats on one stage |
+| **Burn through** | The outgoing shot brightens in steps and the cut hides in the light. Recipe below; once a film | A leap in time; a memory; the turn |
+| **Drawn mark over the cut** | A scratch, brush stroke or underline crosses the frame for about 6 frames, starting before the cut and ending after it | Joining footage from many sources; hand-made brands |
+| **Return with a change** | A shot the viewer has seen comes back wider, brighter, crowded or solved. No effort goes into reading it, so all of it goes into what is different | The turn; the ending |
 | **Dip cut** | The outgoing frame darkens about 40% for three frames before a hard cut, so the cut reads as meant | Hard cuts in a calm film |
 | **Zoom through** | The camera tracks to a button (600 ms with blur), then the button scales from about 8% to 250% of the frame in 350 ms, strong ease-in; its fill becomes the next frame | One per film at most |
+
+## Recipes that need exact frames
+
+**Match cut.** Put a marker at the shared centre and scale every picture to one diameter before anything is timed. For faces, draw two guide lines and set every pair of eyes on them. For a **match run**, change in two steps: for one frame the next picture shows outside the shape while the old one stays inside, then the inside changes too. Turn the whole run as one group, oversized so a corner never shows. Without the locked centre the same speed is noise. Skip it when the pictures have to be read one by one.
+
+**Burn through** (at 24 to 30 fps). Outgoing shot only: over its last 4 frames raise the brightness by about 5, 35, 40, then 50%, with a blur along its movement growing from 0. Over the cut lay an off-white, never pure white, for 3 frames at 0, 85 and 0%. The subject stays faintly visible all through, which is why nobody loses their place. It needs its sound (a tick or two, a short riser, a hit on the cut). Never more than one flash in any second, and no strobing: repeated flashes can harm people.
+
+**Same outline, changed inside.** For before and after, both states share one outline, one angle and one size: make the "after" from the "before", never as a new picture. If the outline shifts, it reads as two things, and the repair never happened.
+
+**A run of angles.** Three or more angles of one pass (a car, a hand, a page turning) are one event. Cut them to equal lengths, carry the direction through, and lay one sound over all of them (`craft/sound.md`).
+
+**Rescue for a weak cut.** Lift the highlights for two frames on each side and place one short glassy ping on it. If it still jars, the shot is wrong, not the seam.
 
 ## Hard cuts
 

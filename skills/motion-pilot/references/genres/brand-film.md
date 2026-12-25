@@ -27,6 +27,12 @@ A brand film says who a company is without listing what it sells. It succeeds wh
 - **Work as a gallery in motion**: the client's real work on cards that tilt, gather into a wall and part again, rather than a grid of thumbnails.
 - **Type as anchors**: short words on screen at the key spoken moments (the hook, each service name, the close); images between them.
 
+- **Return with a change**: a shot from the first ten seconds comes back wider, and now it means something else.
+- **Mixed footage, one treatment**: old film, phone clips and stills under one contrast, one grain and one colour rule, with drawn marks crossing the cuts.
+- **Quiet as a colour**: long bare stretches, then one flood of people or work at the end.
+- **Movement chosen for the feeling**: slow and level for certainty, handheld for closeness, a rise for hope. Never because the shot looked empty.
+- **No voice at all**: words, pictures and a quiet track, paced so that every line can be read once at a normal speed.
+
 ## Light and dark
 
 Build the film from tokens so the light version is a re-theme, not a re-edit: paper and ink with real shadows instead of a navy night with rim light. Level the light version to a true white ground when it sits on a white page.

@@ -3,11 +3,12 @@
 ## Fast loop
 1. `new_project.py DIR --style X` → edit `project.js` (copy, assets, timing).
 2. `render.py DIR --w 1920 --h 1080 --dur N --sheet 0.5,2,4,6 --sheet-out s.jpg` → **look at it** (both orientations, both themes).
-3. Fix layout, then sound: `sound.py ...` (palette) → listen via measurements (LUFS/peak).
+3. Fix layout, then sound: `sound.py ... --stems audio/` → read its report (jobs, build-ups with no landing), check `sfx.wav` against the picture, then loudness and peak.
 4. Full render, detached: `setsid nohup python scripts/render.py DIR ... > log.txt 2>&1 &` and poll the log. Output parts cache in `DIR/.parts/` so a stopped job resumes.
 
 ## Formats
 - Always re-layout per aspect ratio (`M.V` flag, `u=Math.min(W,H)/1080`); never crop 16:9 into 9:16.
+- A filmed look: `--fps 24 --sub 4 --shutter 0.5`. A hand-made look: step the pictures with `M.poster`, keep words and interface smooth.
 - Social masters: 1920x1080 and 1080x1920, 30fps, `--sub 2` motion blur, final `-crf 17-18`, AAC 256k, `+faststart`.
 - **Website hero:** muted, seamless loop (last frame = first frame), 15-30s, 2.5-4 MB per file (`-crf 26 -maxrate 2200k -bufsize 4400k -g 60`), plus a poster JPG. Design for text zones: no big type where the page headline/buttons sit; bake a dark/light shade where HTML text lands; remove headline-size type from the video (the page has its own). Offer `<video autoplay muted loop playsinline>` with desktop/mobile `<source media>` variants, and a reduced-motion still.
 - Hero loop: finish with a circular reveal of the opening frame; check first/last mean diff < 1.

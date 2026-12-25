@@ -18,14 +18,21 @@ LOOK:    ground (hex, texture and its amount), ink, one accent and exactly where
          light and depth: shadow offset, blur and opacity, grain %, vignette %
 OBJECTS: every thing the viewer must recognise (a phone, a receipt, a pen nib), drawn with the material and
          details that make it read without a label
+LAYERS:  what belongs to the scene and what to the interface; where the grain sits; which corner holds what, all film long
 MOTION:  curves by role (arrive, exit, camera, draw, land) as named beziers; springs by damping;
          durations and staggers in ms or frames; the motion identity from the brand profile
+SOUND:   what leads (voice, music or effects); the key and the beats per minute; the loud and the quiet moments in seconds;
+         the one planned silence and what it is for
 LEARNED: each reference principle and the shot where it can be seen
 SHOTS:   one line per shot: frame range, the stage (full frame, phone, desk, bare type), the one hero move,
-         what is read and for how long, the sound, and the "but" or "therefore" that hands off to the next shot
+         what is read and for how long, the sound and its job, and the "but" or "therefore" that hands off to the next shot
+SEAMS:   one line per join: what causes it | what survives it, where and at what size | where the eye is | plain or showpiece
+         (two showpieces at most)
 BANNED:  the calibration list in SKILL.md, plus anything this film must not become
 QA:      the frames to check and what each must show
 ```
+
+The SEAMS lines are the ones most often skipped and most often missed: a film whose scenes are planned and whose joins are not is a slideshow with good slides. Write them before the shots are built (`craft/transitions.md`).
 
 ## Turning words into numbers
 
@@ -39,6 +46,9 @@ QA:      the frames to check and what each must show
 | playful | Springs at damping 0.45 to 0.6 on position and scale, never on opacity or colour; poses exaggerated 10 to 30% |
 | cinematic | A lens and a light: a 35 mm framing, a key from upper left, a rim from behind, 6% vignette, long dissolves inside one world |
 | friendly | Rounded geometry, 150 to 300 ms pops, a cursor or hand that does the work |
+| hand-made | 12 to 18 steps a second on pictures, paper texture changing 5 to 8 times a second, real edges and shadows; words smooth and clean |
+| filmed | 24 fps, 180° shutter, one focal length, grain in the darks and brights, focus that falls off |
+| suspenseful | Something named and withheld; the music thinning; 0.5 to 0.9 s of silence; then the answer held for 1 s or more |
 | calm | 2 to 4 s beats, sine ease-in-out on anything ambient, no cut under 1.5 s |
 
 ## Composition numbers

@@ -9,7 +9,7 @@ M.V = M.H > M.W;                       // portrait?
 M.theme = q.get('theme') || 'dark';
 M.RT = 0;                              // real (output) time, for things that must hit a spoken word or blink in real time
 M.scenes = []; M.cues = []; M.globals = [];
-M.cfg = { grain: 0.06, bg: '#000', fonts: [] };
+M.cfg = { grain: 0.06, grainZ: 999, grainFps: 0, bg: '#000', fonts: [] };   // grainZ below a scene's z keeps its words clean; grainFps 5..8 = slow paper texture, 0 = new every frame
 
 /* ---------- math & easing ---------- */
 const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
@@ -50,6 +50,8 @@ M.pscale = (a,b,p)=>Math.exp(Math.log(Math.max(a,1e-4))+(Math.log(Math.max(b,1e-
 M.poster = (t,step=2,fps=30)=>Math.floor(t*fps/step)*step/fps;
 /* seg(t,t0,dur,ease): progress of a segment that starts at t0 and lasts dur, eased. The building block of every move. */
 M.seg = (t,t0,dur,ease=M.ease.arrive)=>ease(M.P(t,t0,t0+dur));
+/* count(t,t0,dur,to,{from,ease,fmt}): a counter that opens near its figure (90% by default), eases in and holds. Set tabular-nums on its element. */
+M.count = (t,t0,dur,to,o={})=>{const a=o.from??to*.9, v=a+(to-a)*(o.ease||M.ease.arrive)(M.P(t,t0,t0+dur)); return (o.fmt||(n=>Math.round(n).toLocaleString('en-US')))(t>=t0+dur?to:v);};
 M.blink = (rate=3.6)=>(Math.floor(M.RT*rate)%2)===0;
 M.typed = (s,t,t0,dt)=>s.slice(0,clamp(Math.floor((t-t0)/dt),0,s.length));
 
@@ -97,7 +99,7 @@ M.init = ()=>{
     const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d'), d=g.createImageData(256,256);
     for(let i=0;i<256*256;i++){const v=128+(M.rnd(i)-.5)*110; d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v; d.data[i*4+3]=255;}
     g.putImageData(d,0,0);
-    M.grainEl=M.el(M.stage,`position:absolute;left:0;top:0;width:${M.W}px;height:${M.H}px;z-index:999;pointer-events:none;mix-blend-mode:overlay;opacity:${M.cfg.grain};background:url(${c.toDataURL()})`);
+    M.grainEl=M.el(M.stage,`position:absolute;left:0;top:0;width:${M.W}px;height:${M.H}px;z-index:${M.cfg.grainZ??999};pointer-events:none;mix-blend-mode:overlay;opacity:${M.cfg.grain};background:url(${c.toDataURL()})`);
   }
 };
 M.ready = async()=>{
@@ -116,6 +118,6 @@ M.render = (t,frame=0,rt)=>{
     if(on&&s.def.update) s.def.update(t-s.t0,t,s.ctx,s.root,s);
   }
   M.globals.forEach(f=>f(t,frame));
-  if(M.grainEl) M.grainEl.style.backgroundPosition=`${Math.floor(M.rnd(frame*3+1)*256)}px ${Math.floor(M.rnd(frame*7+2)*256)}px`;
+  if(M.grainEl){ const g=M.cfg.grainFps>0?Math.floor(M.RT*M.cfg.grainFps+1e-6):frame; M.grainEl.style.backgroundPosition=`${Math.floor(M.rnd(g*3+1)*256)}px ${Math.floor(M.rnd(g*7+2)*256)}px`; }
 };
 })();

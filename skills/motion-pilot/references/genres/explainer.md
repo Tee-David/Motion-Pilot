@@ -15,6 +15,9 @@ Say the question out loud before the first diagram, and let the viewer guess wro
 - **Continuous transformation.** Each step morphs out of the last (a bar becomes an axis, a dot becomes a population) so the thread is never cut.
 - **The worked example.** One real input (a sentence, an invoice, a photo) travels through every step to the answer.
 
+- **Same outline, changed inside.** Broken and mended, before and after, share one outline, angle and size, so the change itself is what people see.
+- **One object lives the whole story.** Found under a glass, mended, sent on its way, arriving: one car, one letter, one coin acts out every step of the process.
+
 ## Shapes of information
 
 Most lines are one of a few shapes, each with its own picture: a number that lands; a myth struck through and the truth printed over it; before and after; many things converging into a few; a network that densifies; one chosen out of many; steps in order; a real screenshot with the detail circled; a quote set as a poster. Pick the shape first, then the picture, so similar lines get different pictures.

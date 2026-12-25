@@ -20,6 +20,8 @@ The classic principles of animation and the working habits of keyframe animators
 
 **Staging.** Make one thing the subject of each moment and give the eye nowhere else to go. Contrast of value, size, motion and colour all stage. If two things move at once with equal weight, one of them is wrong.
 
+**Continuity of attention.** The eye is somewhere at every cut. Put the next subject there, at about that size, moving that way, and the join disappears; put it anywhere else and the viewer spends a fifth of a second searching. Give a cue before a camera move (a sound, a glance, a cursor setting off) so the viewer wants to look before the frame turns.
+
 **Exaggeration.** Push a pose further than real life so it reads at speed: an overshoot of 6 to 14% on scale, a reach that starts 160 px away and 10° rotated. Exaggerate the action, never the brand: logos, type and colours stay true.
 
 **Solid form.** Objects keep consistent light, shadow and perspective from shot to shot. One light direction for the whole film. A contact shadow under anything that sits on a surface. On paper, real shadows; on dark grounds, rim light rather than glow.

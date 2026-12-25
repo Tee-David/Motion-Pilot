@@ -10,7 +10,7 @@ Review mode also works on things you did not make: a client's existing film, a r
    - `sheet.jpg`: frames across the film with timestamps;
    - `phone.jpg`: the same frames at 360 px wide, to judge what can be read on a phone;
    - `cut-NN.jpg`: seven frames around every change event (−0.2 s to +0.2 s), to catch pops, flashes of the old scene and jumps;
-   - `report.md` and `report.json`: first-frame check, change events per 10 s, holds and their lengths, dead stretches over 3 s, frames where a blend shows colours the film's palette does not own, and loudness when there is audio.
+   - `report.md` and `report.json`: first-frame check, change events per 10 s, motion in each tenth of the film, holds and their lengths, dead stretches over 3 s, frames where a blend shows colours the film's palette does not own, and, when there is audio, loudness, where the sound stops and how many changes have a sound on them.
 2. For a web piece, record it first: a Playwright video or a screen recording at 60 fps, then the same command.
 3. Open every sheet. A clipped label or a 0.6 s line looks fine on a contact sheet; trust the numbers where they disagree with your eye.
 4. You cannot hear. The audio figures are measured; tone, accent and feel need a human ear. Say so.
@@ -28,6 +28,10 @@ For anything with a story, ask this before craft. A perfect ease on a shot nobod
 | Send | After | One breath retells it, and saying it makes the teller look sharp | The idea is thin: back to storylines, not to polish |
 
 A logo reveal answers only two: does it make you wonder what it is becoming, and is the answer worth the wait? A hero loop, preloader or UI motion skips this section.
+
+**The scroll test.** Put frame 0 among other posts, muted, at phone size. Two questions: did my eyes stop? Then play it: when did I leave? Fix that second first. Say which one kind of person frame 0 was chosen for.
+
+**The first-time test.** Would someone seeing it once follow it, and would they want to? Edit for them, not for other animators. Leave it, come back later, and show it to someone who knows none of the tricks.
 
 If there was a reference, open its study card now: which principle can you point to, and at what time?
 
@@ -47,6 +51,8 @@ Then go through the sheets once per question:
 | Both grounds | The light version uses ink and shadow, not additive glow; every word passes 4.5:1 on its ground in both |
 | The pictures alone | With the words covered, the beat frames still tell the story |
 | The phone sheet | Every line meant to be read can be read at 360 px |
+| The seams | Go through the cut strips: for each join, what caused it and what survived it. A join with neither is a P1; three in a row is a slideshow |
+| Machine-made look | The same orange or purple in every chart; perfect 60 fps smoothness on flat shapes; no texture anywhere; the format everyone used this month. Name it, then take material from the subject |
 | Loops and seams | The last frame returns to the first on a hold; no jump in position or colour |
 
 ## 4. Defects that cap a piece
@@ -70,6 +76,10 @@ Each row gets PASS or FAIL with evidence: the file and the time (`cut-04 @ +0.10
 | D13 | A set-up that never pays off, or a spent object that drifts back into frame | sheet, cut strips, `SPEC.md` |
 | D14 | One container carries more than half the beats and is not the idea | sheet |
 | D15 | A principle promised from a reference that no frame shows, or a frame that copies it | sheet, study card |
+| D16 | One pace from start to finish: no tenth of the film twice as busy as another, or no quiet before the biggest moment | report |
+| D17 | More than two showpiece moves, or one that does not build rhythm, join two ideas or add meaning | cut strips, `SPEC.md` |
+| D18 | A build-up with nothing to land on, or an effect that does not explain a movement | `sound.py` report, `sfx.wav` |
+| D19 | Texture, blur or a flash over words that must be read; more than one flash in a second | cut strips, phone sheet |
 
 ## 5. Notes and fixes
 
@@ -90,7 +100,10 @@ A fresh pair of eyes helps when the host can start a separate reviewer: give it 
 | "Too fast" | Slow every camera move and travel to about 0.7× of its speed; leave cuts and pops alone |
 | "Speed it up" | Shorten holds and the beat by the same amount; later beats move up; leave the curves alone |
 | "The titles move" | Land them, then hold them dead still until they leave |
-| "It feels like slides" | Enter the next scene through an object on screen; cut a move mid-flight; change the ground between worlds |
+| "It feels like slides" | Open the seam lines: give each join a cause and one thing that survives it. Then cut a move mid-flight; change the ground between worlds |
+| "It's too much", "it's all over the place" | Not slower: fewer special moves. Keep two, make the rest plain cuts, put a quiet shot in the busiest part |
+| "It looks like AI made it" | Run the machine-made row above. Real material, clean words over a rough picture, 24 fps or steps where it is not interface |
+| "The ending falls flat" | Bare the frames before it, stop the sound just before it, hold it twice as long |
 | "It feels cheap" | Remove a third of the motion, give the arrivals longer tails, add a real shadow or material, cut the glow |
 | "Make it pop" | One stronger hero move and one accent event, not more effects |
 | "It's boring" | Check §2 first: is anything unanswered? Then dead stretches and identical entrances; add a payoff that plays at full speed |

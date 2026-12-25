@@ -7,6 +7,7 @@ A hero film is the ground of the homepage, not a commercial. It plays muted behi
 - **No suspense.** Visitors arrive at any second and leave the loop at any second, so every moment has to make sense alone. The story method for films (hook, question, payoff) does not belong here; one clear picture of what the brand does belongs instead.
 - **Muted, with no headline-size type.** The page supplies the words; the film supplies the world. Small labels inside product screens are fine.
 - **Keep the copy zone quiet.** Action in the right half on desktop and in the top third on a phone, so the page's copy sits on calm ground. Design the tall cut separately.
+- **Hand one object from chapter to chapter.** It gives the loop a thread for someone who arrives in the middle, where a story cannot.
 - **Seamless loop.** The last frame equals the first: end on a hold that returns to the opening pose (a ring closing back to the first ring, an iris reopening on the opening frame). `qc.py --loop` checks the mean difference across the seam is under 1.
 - **Both themes.** A dark film and a light film. The light film sits on a true white ground with no veil or shade over it; the page's text colour flips with the theme.
 - **Chapters.** When the film walks through services, give the developer chapter times so the page can name each service as the film reaches it (a chapter bar, story bars on a phone).

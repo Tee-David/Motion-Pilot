@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Review a rendered piece (or any video) the way a viewer will see it. See references/process/review.md.
-  review.py VIDEO --out DIR [--frames 12] [--max-cuts 24]
+  review.py VIDEO --out DIR [--frames 12] [--max-cuts 24] [--crop W:H:X:Y]
 Writes DIR/sheet.jpg (frames across the piece), DIR/phone.jpg (the same frames 360 px wide), DIR/cut-NN.jpg
 (seven frames from -0.2 s to +0.2 s around every change event), DIR/report.json and DIR/report.md.
 The report flags: an empty or black first frame, dead stretches (nothing moving for 3 s or more), blends whose
-midpoint shows a colour neither neighbouring shot owns, and loudness and true peak when there is audio.
+midpoint shows a colour neither neighbouring shot owns, one pace from start to finish, where the sound stops, how many changes
+have a sound on them, and loudness and true peak when there is audio. --crop looks only at a film shown inside a bigger frame.
 Everything here is measured; the judging is yours (the defect table in process/review.md)."""
-import argparse, json, os, sys
+import argparse, json, os, sys, tempfile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,7 +41,8 @@ def owned(rgb, im):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('video'); ap.add_argument('--out', default='review')
     ap.add_argument('--frames', type=int, default=12); ap.add_argument('--max-cuts', type=int, default=24)
-    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+    ap.add_argument('--crop', metavar='W:H:X:Y'); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); shown = a.video
+    if a.crop: box = tempfile.TemporaryDirectory(); a.video = ml.cropped(a.video, a.crop, box.name)
     w, h, dur, has_audio = ml.probe(a.video)
     pace, (t, e, ev) = ml.pacing(a.video)
     vertical = h > w * 1.2
@@ -71,14 +73,16 @@ def main():
     first = {'mean_luma': round(float(arr.mean()), 1), 'detail': round(float(arr.std()), 1)}
     first['empty'] = bool(first['detail'] < 4 or first['mean_luma'] < 10)
     dead = [hd for hd in pace['holds'] if hd[1] >= 3]
-    audio = ml.loudness(a.video) if has_audio else None
-    rep = {'video': a.video, 'size': [w, h], 'duration': round(dur, 2), 'pacing': pace, 'first_frame': first,
+    audio = ml.loudness(a.video) if has_audio else None; pm = ml.pace_map(t, e, ev); sm = ml.sound_map(a.video) if has_audio else None
+    if sm: sm = {'quiet_spans': sm['quiet_spans'], 'changes_with_sound': ml.landed(ev, sm['onsets'])}
+    rep = {'video': shown, 'pace_map': pm, 'sound_map': sm, 'size': [w, h], 'duration': round(dur, 2), 'pacing': pace, 'first_frame': first,
            'dead_stretches': dead, 'cuts': cuts, 'audio': audio}
     json.dump(rep, open(f'{a.out}/report.json', 'w'), indent=1)
-    L = [f'# Review of {os.path.basename(a.video)}', '', f'{w} x {h}, {dur:.2f} s.', '',
+    L = [f'# Review of {os.path.basename(shown)}', '', f'{w} x {h}, {dur:.2f} s.', '',
          '## Measured', '',
          f'- First frame: mean luma {first["mean_luma"]}, detail {first["detail"]}' + (' **flat or black: fine for a preloader that starts on its ground, a D3 fail for social and films**' if first['empty'] else ''),
          f'- Change events: {pace["change_events"]} ({pace["changes_per_10s"]} per 10 s); busiest at {", ".join(str(x) for x in pace["busiest_s"])} s',
+         f'- Motion in each tenth, 0 to 9: {pm["motion"]}' + (' **one pace throughout: check D16**' if pm['one_pace'] else ''),
          f'- Holds (start s, length s): {", ".join(f"({s}, {l})" for s, l in pace["holds"]) or "none"}; longest {pace["longest_hold_s"]} s; still {pace["still_pct"]}% of the time',
          f'- Dead stretches of 3 s or more: {", ".join(f"{s} s for {l} s" for s, l in dead) or "none"}' + (' **check D4: deliberate holds only**' if dead else ''),
          ]
@@ -86,12 +90,15 @@ def main():
     L.append(f'- Off-palette blends: ' + ('; '.join(f'cut-{c["n"]:02d} at {c["t"]} s shows ' + ', '.join(f'{o["rgb"]} ({int(o["share"] * 100)}%)' for o in c['off_palette']) for c in offs) + ' **check D10**' if offs else 'none'))
     if audio: L.append(f'- Audio: {audio["lufs"]} LUFS integrated, true peak {audio["true_peak_dbfs"]} dBFS, range {audio["lra"]} LU' + (' **true peak above -1 dBFS**' if audio['true_peak_dbfs'] is not None and audio['true_peak_dbfs'] > -1 else ''))
     else: L.append('- Audio: none')
+    if sm:
+        L.append(f'- Changes with a sound within 0.1 s: {sm["changes_with_sound"]} of {pace["change_events"]}. Not every change needs one; the hero move does')
+        L.append('- The sound stops at: ' + (', '.join(f'{x} s for {l} s' for x, l in sm['quiet_spans'][:8]) or 'never. A film with a big moment usually has one planned silence before it'))
     L += ['', '## Look at', '', '- `sheet.jpg`: describe each frame as a stranger would; name every object.',
           '- `phone.jpg`: can every line meant to be read be read at 360 px?',
           f'- `cut-01.jpg` to `cut-{len(cuts):02d}.jpg`: pops, flashes of the old shot, jumps, text over text.',
           '- Then the defect table in references/process/review.md: PASS or FAIL with evidence, notes ranked P0 to P2.',
           '- The sound was measured, not heard.']
     open(f'{a.out}/report.md', 'w').write('\n'.join(L) + '\n')
-    print('\n'.join(L[4:11])); print(f'-> {a.out}/')
+    print('\n'.join(L[4:L.index('## Look at') - 1])); print(f'-> {a.out}/')
 
 if __name__ == '__main__': main()

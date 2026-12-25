@@ -56,7 +56,7 @@ M.scene('chaos',2.4,5.3,{pad:.2,
   const coll=xi(P(lt,1.95,2.45)); c.orb.update(lt*.32+.4,{coll,blur:5});
   c.title.tf(swap(P(lt,.3,.5),P(lt,1.85,1.98)));
  }});
-for(let i=0;i<COPY.tiles.length;i++) M.cue(2.7+i*.12,'pop',{gain:.6}); M.cue(4.3,'riser'); M.cue(4.85,'impact');
+for(let i=0;i<COPY.tiles.length;i++) M.cue(2.7+i*.12,'pop',{gain:.6}); M.cue(4.85,'riser',{dur:.8,align:'end'}); M.cue(4.85,'impact');
 
 const UI=pw=>`<div style="width:286px;height:626px;transform:scale(${(pw-24)/286});transform-origin:0 0;font-family:${F.body};color:#0e0e2c;padding:48px 14px 0;box-sizing:border-box">
  <div style="font-weight:700;font-size:20px;font-family:${F.display}">Overview</div>

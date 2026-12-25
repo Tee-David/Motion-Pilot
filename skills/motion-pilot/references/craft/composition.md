@@ -20,6 +20,29 @@ Recompose for each format; never crop 16:9 into 9:16. On 16:9 a feature beat oft
 - **Fill with intent.** Empty space is fine when it frames the hero; a dark void with small things floating in it is not a composition.
 - **Keep the 1/3 rule for travel.** Nothing travels more than about a third of the frame in one move without a change of direction or a cut. With three or more elements, no more than a third of them move at once.
 
+- **Mute the rest to light the one.** Lower every other colour in the shot together (saturation down by a third or more during the key beat), then lift the one that matters. Quieter neighbours cost less than a louder hero. Skip it when a second colour carries information, like a chart's key.
+- **Keep the eyes on one line.** When faces follow each other, draw two guide lines and set every pair of eyes on them. The faces change, the look stays.
+- **Get close.** One readable corner of a screen, at an angle, the rest out of focus, says more than the whole screen flat.
+- **Keep the frame bare until it needs to be full.** A crowd, a flood, a wall of work lands because everything before it was empty.
+
+## Two worlds: the scene and the interface
+
+Keep what is *in* the picture apart from what speaks *about* it. Footage, products and places are the scene layer. Titles, counters, maps, labels and phone screens are the interface layer, drawn as flat graphics on their own layer so they stay sharp, change on any frame and can be corrected without touching the scene. Never bake text into a generated or filmed shot. When a graphic has to live inside the scene (on a wall, on a tilted phone), pin it to the surface and light it to match.
+
+- **Fixed corners.** Interface parts keep one place for the whole film: the world jumps, the frame does not.
+- **One number as the thread.** A single counter, date or marker in one corner, changing from shot to shot, can tell the whole rise while the pictures go anywhere.
+- **Layer order:** scene, then grade, then grain, then bars, then words. Words that speak about the film sit above the grain and stay clean; labels that belong to the world sit under it (`M.cfg.grainZ`).
+
+## Texture
+
+Smooth, flat and clean everywhere is what makes work look machine-made. Rough pictures under clean words is the rule that fixes it.
+
+- **Clean words, rough picture.** Texture never touches a line that must be read. Skip it on product screens whose detail matters, and for a brand built on precision.
+- **Take it off the screen first.** Something that lives on a screen (a post, a chart, code) looks better re-photographed: show the pixel grid, a 1 to 2 px red and blue fringe at the edges, 4 to 8° of tilt, a shallow focus, 12 to 15 steps a second. Or treat it as print: paper, a torn edge, a real shadow.
+- **Grain lives in the darks and the brights**, away from middle tones, where faces and text sit. More on close shots, less on wide ones.
+- **One treatment joins mixed sources.** Footage from ten places becomes one film under one treatment: black and white, one contrast, one grain, one layer of dust. Generated shots need it most.
+- **Marks of measuring** (a timecode, a tracking box, a focus scale) in small white type make a still look observed. Once a film.
+
 ## Depth
 
 Build three planes: ground, subject, foreground accents. Move them at different rates for parallax (ground 0.3×, subject 1×, foreground 1.3×). Give anything that sits on a surface a contact shadow. Keep one light direction for the whole film: a key from the upper left, a soft rim from behind on dark grounds.

@@ -21,7 +21,7 @@ M.scene('words',0,3.4,{pad:.3,
   c.conf.update(lt-1.0);
   c.lines.forEach((l,i)=>l.tf(swap(1,P(lt,2.8+i*.05,3.0+i*.05),{dist:50})));  // leave before the next scene's ground arrives
  }});
-M.cue(.15,'whoosh'); M.cue(.85,'riser',{gain:.5}); M.cue(1.05,'impact'); M.cue(1.05,'pop'); M.cue(2.85,'swap');
+M.cue(.15,'whoosh'); M.cue(1.05,'riser',{gain:.5,dur:.7,align:'end'}); M.cue(1.05,'impact'); M.cue(1.05,'pop'); M.cue(2.85,'swap');
 
 M.scene('swapbox',3.0,5.8,{pad:0,
  build(root,c){

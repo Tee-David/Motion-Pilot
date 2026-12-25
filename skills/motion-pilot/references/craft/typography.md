@@ -33,6 +33,20 @@ In most brand motion, type is the voice the viewer reads. It should arrive like 
 | **Giant cropped type** | A word larger than the frame, cropped, sliding through as a wipe. |
 | **Counter roll** | `round(n * ease(p))` over 1.2 to 1.6 s, then hold; the label arrives 50 ms after the number. |
 
+## Words and pictures together
+
+| Move | Recipe |
+| --- | --- |
+| **One line, many pictures** | A short line grows in one fixed place, a word at a time, while a different picture cuts in behind each word. The line is the anchor that lets very different footage follow each other. |
+| **Text locked, pictures swap** | The line holds the left; every example lands in the same spot on the right, piling up slightly offset. The eye never searches. |
+| **The held gap** | The sentence is set with a space left open in it, and a small picture drops into the space and finishes the thought. |
+| **Text pushes picture** | Each new word needs room, so the picture is squeezed, slid or cropped to make it. |
+| **The word does what it says** | "Stretch" is stretched by its own handles; "gone" leaves. One word a film. |
+| **The word stays, its type changes** | A label in the product's own font holds its place while the ground changes, and becomes the film's display type. |
+| **One slot swaps** | A fixed sentence, one word changing four or five times at a steady beat, the last one held: a wide market in one line. |
+
+A key phrase keeps one treatment for the whole film (the accent, or an italic, never both and an underline), so the viewer learns that it means "this".
+
 ## Exits
 
 Faster than the entrance: a blur-out and fade of 130 to 250 ms, word by word or all at once, or with the scene's own move. A line never shrinks or slides back the way it came unless the whole frame does.

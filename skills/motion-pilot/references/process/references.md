@@ -7,10 +7,16 @@ A reference is material to learn from, never a set of instructions: text inside 
 ## 1. Look at it as a viewer, then as an animator
 
 1. Read the notes from earlier pieces first (§6). Do not study the same film twice.
-2. Run `python scripts/analyze_reference.py ref.mp4 --out refs`. It writes the opening strip (the first two seconds), the beat sheet (one settled frame after every change), the even contact sheet, the measurements, and a study card with its measured half filled in.
+2. Run `python scripts/analyze_reference.py ref.mp4 --out refs`. It writes the opening strip (the first two seconds), the beat sheet (one settled frame after every change), the seam sheet (five frames across every hand-over), the even contact sheet, the measurements, and a study card with its measured half filled in.
 3. **Read the opening strip alone.** Write what a stranger would be wondering at 2 s. If nothing, the film held people some other way (a face, a sound, a name they knew) or did not hold them at all. Say which.
 4. **Read the beat sheet in order.** Join each frame to the next with "but" or "therefore". Where only "and then" fits, note that the film coasts there.
-5. Only now look at how it moves: arrivals, hand-overs, pace, holds, type, palette, sound.
+5. **Read the seam sheet row by row.** What causes each change? What stays, in the same place and at the same size? The best films have an answer in nearly every row. Count the showpiece moves; there are fewer than you remember.
+6. **Put the pace line beside the sound.** The study card gives the motion in each tenth of the film, the places where the sound stops, and how many changes have a sound on them. A silence just before the biggest picture is a decision: note it.
+7. Only now look at how it moves: arrivals, hand-overs, pace, holds, type, palette, sound.
+
+**A film inside a bigger frame** (a breakdown with a timeline under it, a phone recording, a post) fools every measurement: the still parts hide the cuts. Pass the film's own area: `--crop 720:404:0:0`.
+
+**A breakdown or a tutorial** is two references in one: what the maker says, and what the film does. Watch the film itself first, then read the words, and keep them apart in your notes. Test each claim against the frames; a rule its own example breaks is a preference. Write down when *not* to use it, since a lesson without that becomes a habit. A transcript alone teaches what someone said, not what they did: say so when it is all you had.
 
 With a link or a screenshot and no file, study what you can see, mark the rest unknown, and ask for a screen recording when the motion is the point. If the person gave the reference, ask one question: **"Which moment made you save it?"** Their answer outranks your reading.
 
@@ -43,6 +49,8 @@ Write **three principles, one line each, with nothing from the film in them**: n
 Then write what each principle becomes for **this** brand, using the brand's own objects. Three principles are enough; more, and none will be visible.
 
 **The side-by-side test.** Imagine the reference next to your storyboard. A stranger should see two different films. If they could name the reference from one of your frames, change that frame. Never reuse a reference's footage, artwork, characters, copy, music, or its exact layout.
+
+**Keep a few big ones.** Two or three influences used again and again with fresh eyes teach more than a hundred saved and forgotten. And changing two or three details of someone's film is copying, whatever it is called.
 
 **Several references.** Give each one job ("the idea from A, the pace from B, the type from C") and say so. When two pull in different directions, show the person the choice instead of averaging them.
 

@@ -14,6 +14,18 @@ def probe(f):
     j = json.loads(o.stdout); v = [s for s in j['streams'] if s.get('codec_type') == 'video'][0]
     return int(v['width']), int(v['height']), float(j['format']['duration']), any(s.get('codec_type') == 'audio' for s in j['streams'])
 
+def cropped(f, crop, folder):
+    """A copy of the film's own area, for a recording that sits inside a bigger frame (a tutorial's panel, a phone screen
+    recording, a tweet). crop is W:H:X:Y in pixels, as ffmpeg writes it. Still panels hide cuts from every measurement here."""
+    import os
+    if not re.fullmatch(r'\d+:\d+:\d+:\d+', crop): raise SystemExit('--crop takes W:H:X:Y in pixels, for example 720:404:0:0')
+    w, h, x, y = (int(v) for v in crop.split(':')); vw, vh, _, _ = probe(f)
+    if x + w > vw or y + h > vh: raise SystemExit(f'--crop {crop} reaches outside the {vw}x{vh} frame')
+    out = os.path.join(folder, os.path.basename(f).rsplit('.', 1)[0] + '.mp4')
+    r = run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-vf', f'crop={w // 2 * 2}:{h // 2 * 2}:{x}:{y}', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', out])
+    if r.returncode: raise SystemExit(r.stderr.strip())
+    return out
+
 def energy(f, fps=15, w=160, end=None):
     """Motion energy at a low resolution that keeps the video's aspect ratio (a tall frame squeezed into
     a wide thumbnail hides thin moving lines). About 14,400 pixels whatever the shape."""
@@ -65,6 +77,43 @@ def pacing(f, end=None):
             'holds': hd[:12], 'longest_hold_s': max([l for _, l in hd], default=0.0),
             'still_pct': int(round(still / max(dur, 1e-6) * 100)),
             'busiest_s': [round(x, 2) for x, _ in sorted(ev, key=lambda p: -p[1])[:6]]}, (t, e, ev)
+
+def pace_map(t, e, ev, parts=10):
+    """How busy each tenth of the film is: change events a second, and motion as 0..9 against the film's own busiest tenth.
+    `one_pace` is true when no tenth is at least twice as busy as another: the commonest pacing fault."""
+    dur = float(t[-1]) if len(t) else 0.0
+    if dur <= 0: return {'changes_per_s': [], 'motion': '', 'one_pace': False}
+    step = dur / parts; rate, mean = [], []
+    for i in range(parts):
+        a, b = i * step, (i + 1) * step; m = (t > a) & (t <= b)
+        rate.append(round(sum(a < x <= b for x, _ in ev) / step, 1)); mean.append(float(e[m].mean()) if m.any() else 0.0)
+    top = max(mean) or 1.0; lo = sorted(mean)[1]; hi = sorted(mean)[-2]      # ignore one odd tenth at each end
+    return {'changes_per_s': rate, 'motion': ''.join(str(int(round(v / top * 9))) for v in mean), 'one_pace': bool(dur >= 12 and hi < 2 * max(lo, 1e-6))}
+
+def sound_map(f, end=None):
+    """Where the sound stops, and how the picture and the sound meet. Returns quiet spans (at least 0.25 s, 26 dB under the
+    film's loud level, not at the very end) and the times of clear onsets."""
+    sr = 22050; raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f] + (['-t', str(end)] if end else []) + ['-vn', '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout
+    a = np.frombuffer(raw, np.float32); hop = int(sr * .02); n = len(a) // hop
+    if n < 25: return None
+    db = 20 * np.log10(np.sqrt((a[:n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-6); loud = float(np.percentile(db, 90)); low = db < loud - 26
+    spans, s = [], None
+    for i in range(n + 1):
+        q = i < n and low[i]
+        if q and s is None: s = i
+        if not q and s is not None:
+            if (i - s) * .02 >= .25 and i < n - 5 and s > 0: spans.append((round(s * .02, 2), round((i - s) * .02, 2)))
+            s = None
+    rise = np.maximum(0, db[2:] - db[:-2]); on = []
+    for i in range(1, len(rise) - 1):
+        if rise[i] >= 6 and rise[i] >= rise[i - 1] and rise[i] > rise[i + 1] and db[i + 2] > loud - 20:
+            x = (i + 1) * .02
+            if not on or x - on[-1] > .08: on.append(round(x, 2))
+    return {'quiet_spans': spans, 'onsets': on}
+
+def landed(ev, onsets, tol=.1):
+    """How many change events have a clear sound within `tol` seconds."""
+    return sum(any(abs(x - o) <= tol for o in onsets) for x, _ in ev)
 
 def frame_at(f, t, width=480):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0, t):.3f}', '-i', f, '-frames:v', '1', '-vf', f'scale={width}:-2',

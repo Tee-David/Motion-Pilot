@@ -17,7 +17,7 @@ A film of 20 s or more is planned around a question the viewer wants answered, b
 Generated motion goes wrong in the same places: no story, adjectives instead of decisions, and nobody looking at the frames. Motion Pilot puts a decision before each:
 
 1. **Storylines.** Three different films in words, each pairing a device (what the story is) with a form (how the camera carries it). The person picks.
-2. **The SPEC.** The picked film as numbers: hex values and where the accent may appear, type sizes, easing curves by role, every shot with its hero move and hand-off, and a BANNED line of defaults this film must not fall into.
+2. **The SPEC.** The picked film as numbers: hex values and where the accent may appear, type sizes, easing curves by role, every shot with its hero move, every join with its cause and the thing that carries across it, what leads the sound and where it stops, and a BANNED line of defaults this film must not fall into.
 3. **The storyboard.** Stills from the real build, approved before any timing.
 
 ## Deterministic rendering
@@ -30,7 +30,7 @@ The engine's named curves (`M.ease.arrive`, `exit`, `travel`, `sheet`, `reach` a
 
 ## Measured review
 
-`review.py` measures what a contact sheet hides: whether the first frame is empty, every change event and the strips around it, holds and dead stretches, blends whose midpoint shows a colour neither shot owns, and loudness and true peak. The agent then judges the frames against a defect table, writes notes as `t=4.2s · where · problem → exact change · what stays`, ranks them P0 to P2, and fixes every P0 before delivery. It says plainly that sound was measured, not heard.
+`review.py` measures what a contact sheet hides: whether the first frame is empty, every change event and the strips around it, holds and dead stretches, the pace in each tenth of the film, how many changes have a sound on them, blends whose midpoint shows a colour neither shot owns, and loudness and true peak. The agent then judges the frames against a defect table, writes notes as `t=4.2s · where · problem → exact change · what stays`, ranks them P0 to P2, and fixes every P0 before delivery. It says plainly that sound was measured, not heard.
 
 ## Taste with a memory
 

@@ -78,6 +78,33 @@ Position and scale may overshoot; opacity and colour never do. A closed-form spr
 
 A landed title is dead still. If something must keep moving, move the next element, the camera, or the world behind it.
 
+**A counter that matters** starts close, not at zero: open at about 90% of the figure, roll the last stretch on a long ease-out, land, and hold still for 1 to 1.5 s before the smallest possible cut to the next thing. A long count is waiting; a short one is suspense, because the viewer can see where it will land. Count from zero only when the climb itself is the story. An ordinary figure gets no held shot: a hold promises weight.
+
+**A small pause is part of the line.** Test one by removing it. If the line now means something else, put it back.
+
+## Energy over the whole film
+
+Pace has three controls: how long shots last, how much moves inside them, and what the music does. The commonest fault, in experienced hands too, is staying at one pace too long; the second is changing all three at once so nothing is felt.
+
+1. **Mark the loud moments and the quiet ones first**, on a line from 0 to the end, before any shot is timed. Two loud, two quiet is plenty for 30 s.
+2. **Alternate.** Fast, fast, fast, then nothing. A two-second hold in a calm film is dull; after nine quick cuts it is the biggest thing in it.
+3. **Put one very quiet, slow shot inside the fastest section.** It makes the section feel faster.
+4. **Save the flood.** If the climax fills the frame, keep the frame bare until then.
+5. **One or two pattern breaks a film** (a freeze, sudden silence, bright to dark), each belonging to the story. Three and none of them works.
+6. **Set a pattern before you break it.** A list needs at least three items at one steady length before the odd one lands.
+
+A map worth starting from for a 30 s launch: small sound and tension (0 to 2 s), full energy (to 8 s), one longer shot (to 10 s), fast again (to 18 s), silence for 0.5 to 0.75 s, the payoff held, then settle.
+
+**Reading pace without a voice.** Play the film once and read every line aloud at a normal speed. Any line you cannot finish is too short, however well it is animated.
+
+## Frame rate as a finish
+
+Constant 60 fps smoothness on flat shapes is one of the things that makes work look machine-made. Interface films stay smooth, because real screens are. For anything meant to feel filmed or made by hand:
+
+- **Filmed:** 24 fps with a 180° shutter (`--fps 24 --sub 4 --shutter 0.5`).
+- **Hand-made:** hold the picture at 12 to 18 steps a second (`M.poster(t, step, fps)`), with a paper or fabric texture multiplied on top, faint, changing only 5 to 8 times a second.
+- Titles, product screens and small text stay out of it: smooth and clean.
+
 ## Motion personality
 
 Pick one per brand and keep it everywhere. Record it in the brand profile.
@@ -104,6 +131,8 @@ A thing's material sets its physics. Rigid things (metal, stone, glass) take abo
 ## Beats and the grid
 
 Frames per beat = fps × 60 / BPM. Compute each beat from its index and round it (`round(i * fpb)`); never add a rounded beat repeatedly (at 128 BPM and 30 fps that drifts two frames in 32 beats). Cut on the beat; change the layout on the bar. A move that must land on a hit starts 40 to 190 ms early; a reaction starts 0 to 45 ms after it; the hit itself is a step, not an ease.
+
+**An even pulse beats exact sync.** When a run of quick cuts is one frame uneven, nobody sees it, but the ear hears clicks that limp. Set the pulse first, then the cuts, and let a click sit one frame off its cut to keep the pulse even. **Split one action into equal clips:** three shots of the same length reading as one continuous movement carry a hook further than one long shot. **A dip in the music is a scene change waiting to happen:** put a new world there.
 
 ## A worked timing: a studio preloader
 

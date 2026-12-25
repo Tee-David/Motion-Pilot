@@ -30,7 +30,7 @@ Then stop. In under eight seconds there is room for the question, the answer and
 2. **The construction** in the brand's grammar, with one secondary action.
 3. **The accent event** once, when the mark completes.
 4. **The lockup**: mark first, then the name beside it, sliding out from behind the tile, typed, or rising from its baseline.
-5. **The hold**, dead still, 1.2 to 1.5 s (longer as an end card with a call to action).
+5. **The hold**, dead still, while only the last note rings on for about 2 s (`sound.py --ring`), 1.2 to 1.5 s (longer as an end card with a call to action).
 6. **The exit**, or a cut to black for a sting.
 
 ## Variations to offer

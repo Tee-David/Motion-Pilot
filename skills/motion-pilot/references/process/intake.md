@@ -26,9 +26,11 @@ Open with what you understood in one or two lines, then ask. Keep it to one mess
 
 1. **Where it will play, and for how long.** Instagram or TikTok (tall, 9:16), YouTube or a website (wide, 16:9), a square post, a website's background video, a loading animation on a site, a presentation. 6, 15, 30 or 60 seconds.
 2. **How it should feel**, or, when they sent a reference, **which moment made them save it**. Calm and premium, confident and clean, friendly and upbeat, loud and exciting. Offer two or three looks from the style library with a picture each; a person who cannot name a feeling can always point at one.
-3. **What a viewer should tell a friend, and do.** Finish "it's the one where ___", and the one action (visit, download, book, follow). A person who answers with a feature list needs one more question: why would anyone care?
+3. **What a viewer should tell a friend, and do.** Finish "it's the one where ___", and the one action (visit, download, book, follow). A person who answers with a feature list needs one more question: which one of these matters most, and what does it take off someone's hands?
 4. **A voice, music, or neither.** See section 6 for the options to offer.
 5. **What they can share.** See section 4: offer the list, not a demand.
+
+For a launch or an ad, the research should already tell you **who exactly it is for** (one kind of person on one kind of day) and **which past films or posts did well for them**. If it does not, those two take the place of the least useful question above. Ask how a real customer's day changed: the answer is usually the film.
 
 Then one line of assumptions you will make if they would rather not answer ("If you'd like me to choose: 30 seconds, tall first because it is for Instagram, music with no voice, your site's colours"), so "just go" is always a valid reply.
 
@@ -65,7 +67,7 @@ If they have no reference but would like to find one, suggest a few places and h
 - **Mobbin**: real app screens and flows, for product demos.
 - **Their competitors and heroes**: the brands they admire, or the ones they want to stand apart from.
 
-A screen recording, a link, or a screenshot is enough. Borrow the grammar of a reference (pace, how things arrive, the palette's roles), never its content or its brand.
+A screen recording, a link, or a screenshot is enough. Borrow the grammar of a reference (pace, how things arrive, the palette's roles), never its content or its brand. Someone who asks for another company's film "but for us" is asking for something people have already seen: say so, and offer what made it work instead.
 
 ## 6. Voice and sound: offer the options plainly
 

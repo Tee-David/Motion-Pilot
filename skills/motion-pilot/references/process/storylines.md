@@ -21,11 +21,12 @@ Story is a dose. Too little and a beautiful film is forgotten; too much and a fi
 - **What it means to them.** Climb three steps: what the thing is (a booking page), what it does (customers book while you sleep), what it means (you get home on time). Show the first, prove the second, and build the film on the third.
 - **The breath.** One sentence a viewer would say to a friend: "it's the one where ___." Write it before the beats. If it is dull, change the idea; no easing curve will save it.
 - **One viewer doing one real task**, or one real situation, from the moment of need to the result. That is the spine. One real thing (a listing, a receipt, a sentence, a number) travels through it from the hook to the payoff.
+- **The reason, the feeling, the promise.** One reason to act (relief from something painful, or facts that are plainly better), the one feeling left at the end, and the one promise that gives it. `craft/copywriting.md` has the way from a promise to a picture.
 - Facts and choices stay apart. Facts (what it does, real numbers, real labels) come from `facts.md`. Choices (angle, tone, look) are yours. What the source does not say stays unsaid; an example number is marked illustrative.
 
 ## 2. Write three, recommend one
 
-Start from something true about the subject that most people have not noticed: how the mark is drawn, what the business never stops doing, what its customers say out loud. Read the reference principles if there are any (`process/references.md`) and say which one each idea uses. Sketch five or more ideas, one line each, each pairing a **device** with a **form**. Drop those the subject cannot carry, and those whose breath would fit any competitor. Of the rest keep the three that differ most, and make one of them the bold one you would not have picked first. Three storylines are three different films, each with its own world, its own device and its own form.
+Start from something true about the subject that most people have not noticed: how the mark is drawn, what the business never stops doing, what its customers say out loud. Read the reference principles if there are any (`process/references.md`) and say which one each idea uses. **Find the thing that is ten out of ten**: a fact, a line, a song, an object, a piece of the client's work. Build on that. If nothing scores ten, keep looking before you fill the timeline. Sketch five or more ideas, one line each, each pairing a **device** with a **form**. Drop those the subject cannot carry, and those whose breath would fit any competitor. Of the rest keep the three that differ most, and make one of them the bold one you would not have picked first. Three storylines are three different films, each with its own world, its own device and its own form.
 
 For each, write:
 
@@ -57,6 +58,10 @@ Put the recommendation first with its reason in one clause. Save all three in `S
 | A number lands | One real number earned by the scene before it, then made physical |
 | A question with a blank | "What if your ⟨brand⟩ was the one they copy?", the blank filled by the real thing |
 | The mark builds itself | The logo's parts are the story: strokes, guides, panes, a cursor that becomes a nib |
+| The promise, taken literally | The claim acted out in an everyday scene everyone knows |
+| One request leads to the next | It does the thing; the result is a small new problem; it solves that too |
+| Same picture, seen again | An early shot returns wider or later, and now means something else |
+| Old before new | How it was always done, in its own period look, then now |
 | The object is the explanation | A machine or model whose working is the idea; the camera tours it |
 
 ## Forms: how the camera carries it
@@ -100,6 +105,12 @@ A common shape for a launch or brand film of about 30 to 40 s. Scale it; let the
 | End card | ~8% | The mark carried in, the name and the action land and hold 2 to 3 s |
 
 **Join them.** Between every two beats write *but* (something goes wrong) or *therefore* (something follows). If only *and then* fits, the film is a list there: cut a beat or give it a cause. A shape that rarely fails: things are fine, they go wrong, they come back better.
+
+**The swap test.** Pick any two scenes in the middle. If they could change places and nothing would be lost, there is no chain, only a list. Make each result create the need for the next one ("it plays; but it is too loud; so it turns itself down"). When the features truly do not depend on each other, show one of them well instead.
+
+**Setup is short.** 10 to 20% of the length says what it is and why it matters; then show it. In a minute that is about ten seconds.
+
+**Mark the energy line.** Under the beats, write where it is loud and where it is quiet, before anything is timed (`craft/timing-and-easing.md`).
 
 **Pay for what you show.** Anything the camera points at is a promise. List each set-up (an object, a number, a line) and the beat that pays it off; cut any that never pays. Once a thing has done its job it leaves for good: a prop that drifts back into frame after the viewer has moved on reads as a mistake. It returns only when it comes back changed.
 

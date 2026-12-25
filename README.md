@@ -37,14 +37,14 @@ Works with Claude Code, Codex, Cursor, OpenCode and the other agents the [skills
 | Logo reveal, end card | Your mark built from its own parts (drawn, constructed, gathered, morphed) and landing on your exact lockup |
 | Website hero loop | A muted, seamless loop with posters, chapter times and the code to embed it |
 | Preloader, page transition, UI motion | CSS choreography that never blocks the page and respects reduced motion |
-| Review | Contact sheets, strips around every cut, a phone-width sheet, holds, dead stretches, off-palette blends and loudness, then ranked notes |
+| Review | Contact sheets, strips around every cut, a phone-width sheet, pace across the film, holds, dead stretches, off-palette blends, loudness and how sound meets picture, then ranked notes |
 
 ## How it works
 
 1. **The brief.** It researches your site and assets, then asks at most five plain questions in one message. Every ask says what it improves; "just go" is always an answer.
-2. **Your references, studied.** For each one it works out why it holds people (the hook, the question, the payoff) before how it moves, and takes three principles into your film. It never copies the work.
+2. **Your references, studied.** For each one it works out why it holds people (the hook, the question, the payoff) before how it moves, reads every join for what causes it and what carries across, and takes three principles into your film. It never copies the work.
 3. **Three storylines.** Three different films in words, each with the sentence a viewer would tell a friend and its first two seconds written out. You pick one. A logo reveal gets one-line ideas; a hero loop skips the story.
-4. **The spec.** Your film as numbers: colours and where the accent may appear, type sizes, easing curves by role, every shot with its one hero move and its hand-off.
+4. **The spec.** Your film as numbers: colours and where the accent may appear, type sizes, easing curves by role, every shot with its one hero move, every join with its cause, and where the film is loud, quiet and silent.
 5. **The storyboard.** One still per shot from the real build. You approve before anything is timed.
 6. **Build, sound, voice.** A deterministic HTML engine where every frame is a pure function of time, so renders are reproducible and resumable.
 7. **Review.** First whether anyone would stay, then the craft. Measured with `review.py`, judged against a defect table, fixed until nothing breaks the read.

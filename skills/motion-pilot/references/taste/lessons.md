@@ -42,6 +42,12 @@ Format: **What happened** · **Why** (the wrong assumption or root cause) · **R
 
 **Four files, two wanted.** Every format was rendered in every variant before the picture was settled. · More files looked like more value. · **Agree which files will be posted; finish one master first.**
 
+**A chart of good scenes and no joins.** A plan listed every shot with its frames, hero move and sound, and the film still felt like slides. · The join was a word at the end of a line ("cut", "wipe"). · **Give each join its own line:** what causes it, what survives it in the same place and size, where the eye is.
+
+**The build-up that landed after the hit.** Two of this skill's own starter templates began a 0.9 s riser a fraction of a second before the impact, so it peaked after the moment it was meant to announce. Nobody had noticed, because nobody could hear it. · A cue's time was read as its peak. · **Give a build the time of its landing** (`align: 'end'`), and let the sound tool name any build with nothing to land on.
+
+**A film measured through its frame.** A launch film shown inside a breakdown, with a still panel under it, measured 3 cuts. Cropped to the film it has 8. · The still half hid the change. · **Measure the film's own area** (`--crop`) before saying anything about its pace.
+
 ## Choreography
 
 **The cursor rode the typed name.** After it became the nib, an orange cursor bar kept following the letters of the name. · The cursor was treated as a typing effect rather than a character. · **A character's job ends when its story ends.** The cursor becomes the nib, and the name types clean.
