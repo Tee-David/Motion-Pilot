@@ -45,11 +45,12 @@ Works with Claude Code, Codex, Cursor, OpenCode and the other agents the [skills
 2. **Your references, studied.** For each one it works out why it holds people (the hook, the question, the payoff) before how it moves, reads every join for what causes it and what carries across, and takes three principles into your film. It never copies the work.
 3. **Three storylines.** Three different films in words, each with the sentence a viewer would tell a friend and its first two seconds written out. You pick one. A logo reveal gets one-line ideas; a hero loop skips the story.
 4. **The spec.** Your film as numbers: colours and where the accent may appear, type sizes, easing curves by role, every shot with its one hero move, every join with its cause, and where the film is loud, quiet and silent.
-5. **The storyboard.** One still per shot from the real build. You approve before anything is timed.
-6. **Build, sound, voice.** A deterministic HTML engine where every frame is a pure function of time, so renders are reproducible and resumable.
-7. **Review.** First whether anyone would stay, then the craft. Measured with `review.py`, judged against a defect table, fixed until nothing breaks the read.
-8. **Delivery.** The files, what was measured and what was only looked at, and every claim for you to confirm.
-9. **Notes.** What each reference and correction taught is kept in `motion-notes/` in your own project, so the next piece starts from it and an update never wipes it.
+5. **The unslop pass.** Before anything is built, and again on the finished film, it looks for the generic: in the story, words, design, layout, movement, cuts, pictures, sound and voice. Each sign gets a fix taken from your subject, or a reason to stay.
+6. **The storyboard.** One still per shot from the real build. You approve before anything is timed.
+7. **Build, sound, voice.** A deterministic HTML engine where every frame is a pure function of time, so renders are reproducible and resumable. Give it a folder of real recordings and it places each one by the moment it arrives.
+8. **Review.** First whether anyone would stay, then the craft. Measured with `review.py`, judged against a defect table, fixed until nothing breaks the read.
+9. **Delivery.** The files, what was measured and what was only looked at, and every claim for you to confirm.
+10. **Notes.** What each reference and correction taught is kept in `motion-notes/` in your own project, so the next piece starts from it and an update never wipes it.
 
 ## Give it more, get more (all optional)
 
@@ -84,11 +85,11 @@ Ask your agent:
 ```
 skills/motion-pilot/
   SKILL.md                    the steering document your agent reads first
-  references/process/         the brief, studying references, storylines, spec, storyboard, review, delivery
+  references/process/         the brief, studying references, storylines, spec, unslop, storyboard, review, delivery
   references/craft/           principles, timing and easing, transitions, type, logo construction,
                               composition, sound, voice, copywriting
   references/genres/          one playbook per kind of piece
-  references/taste/           a 33-reference style library and the lessons behind the rules
+  references/taste/           style families with measured pace and loudness, and the lessons behind the rules
   references/brands/          a brand profile template and a worked profile
   references/tech/            the engine API and the render pipeline
   engine/  templates/  scripts/  fonts/

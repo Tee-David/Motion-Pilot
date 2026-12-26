@@ -50,6 +50,34 @@ Format: **What happened** · **Why** (the wrong assumption or root cause) · **R
 
 **A film measured through its frame.** A launch film shown inside a breakdown, with a still panel under it, measured 3 cuts. Cropped to the film it has 8. · The still half hid the change. · **Measure the film's own area** (`--crop`) before saying anything about its pace.
 
+**The film explained the service.** The first ideas for a studio's own film showed what a studio does. The one that was kept put somebody in trouble. · Information was taken for a story. · **Start from a situation with something at stake,** and let the service be the way out.
+
+**The film knew more than the viewer.** The script assumed who the owner was and why they were tired. · The maker had the back story. · **Read it as someone who knows nothing.**
+
+**Good scenes with nothing between them.** Each scene proved a skill, and none belonged to anyone. · The skills were the plan. · **One person carries the whole film.** If a scene leaves and that person's day is the same, it goes.
+
+**Crosses that became ticks.** A list of faults turned into a list of fixes, and it felt basic. · A list is the first picture that comes to mind. · **Show a result as an event in a life:** she stops, she pays, the phone rings. And end on the sale, not on being seen.
+
+**A change nobody understood.** A drawn person became a real one in 0.3 s while the room changed too. It read as another scene. · The change was timed as an effect. · **Recognise, hold, change, hold,** one thing at a time around a fixed point.
+
+**Two styles read as two films.** An inked world cut hard to a clean one. · The contrast was planned and the bridge was not. · **Carry an object, a voice and a rhythm across,** and translate each device for the second world instead of dropping it.
+
+**The work, redrawn from memory.** A dashboard rebuilt in code was refused at once. · A likeness seemed enough. · **Never redraw the client's work.** Use the file, the page or the photograph.
+
+**Screens that looked like drawings.** Social pages had the right layout and flat pictures. · Layout alone was thought to make an app. · **Real screens are uneven:** real photographs, odd posts, names, times, small numbers. Design the empty side too.
+
+**Big words in 3D.** They were refused, while objects in 3D were loved. · Depth stood in for importance. · **Give depth to what has it in life.**
+
+**Shadows under everything.** The client asked for them to go, more than once. · A shadow was the default way to separate things. · **One soft shadow at most,** where a thing really stands on something.
+
+**A second hit with no reason.** The guiding object struck the logo twice, and the client asked why. · A nice effect was repeated. · **Ask what each move causes.** Use a strong one once.
+
+**A pause that felt broken.** The lights went out and nothing happened until something pulled the cord. · The pause had no job. · **A pause holds a question or starts an action.**
+
+**Labels that read the voice aloud.** · Text was added for safety. · **A label says what we are looking at or how much time has passed,** and leaves when it has been read.
+
+**Sounds chosen for strength.** A clang between posts and a pound on a logo were both refused. · Loud was taken for important. · **Match the touch,** from real recordings, and leave silence.
+
 ## Choreography
 
 **The cursor rode the typed name.** After it became the nib, an orange cursor bar kept following the letters of the name. · The cursor was treated as a typing effect rather than a character. · **A character's job ends when its story ends.** The cursor becomes the nib, and the name types clean.

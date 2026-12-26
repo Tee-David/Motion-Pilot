@@ -24,7 +24,6 @@ Recompose for each format; never crop 16:9 into 9:16. On 16:9 a feature beat oft
 - **Keep the eyes on one line.** When faces follow each other, draw two guide lines and set every pair of eyes on them. The faces change, the look stays.
 - **Get close.** One readable corner of a screen, at an angle, the rest out of focus, says more than the whole screen flat.
 - **Design the edges.** The eye checks the part nobody is meant to look at. An empty corner or a lazy background undoes the hero.
-- **A few sharp, many soft.** Scale comes from the ones behind: show a handful clearly and a crowd of real ones out of focus.
 - **A flat side or top view** makes a before and after readable at a glance. Save the dramatic angle for the thing itself.
 - **Keep the frame bare until it needs to be full.** A crowd, a flood, a wall of work lands because everything before it was empty.
 

@@ -2,7 +2,7 @@
 
 ## A steering document, then depth on demand
 
-`SKILL.md` is short on purpose. It sets the stance (a motion director whose client has rejected generated-looking work), the house taste, the principles as numbers, the tells of generated motion, the process and the engine contract. Everything else is in `references/`, loaded only when the request needs it: a logo reveal reads the logo playbook and the construction craft; a preloader reads the web motion rules; a review reads the defect table.
+`SKILL.md` is short on purpose. It sets the stance (a motion director whose client has rejected generated-looking work), the house taste, the main numbers, the unslop pass, the process and the engine contract. Everything else is in `references/`, loaded only when the request needs it: a logo reveal reads the logo playbook and the construction craft; a preloader reads the web motion rules; a review reads the defect table.
 
 ## Every reference is a lesson
 
@@ -20,6 +20,10 @@ Generated motion goes wrong in the same places: no story, adjectives instead of 
 2. **The SPEC.** The picked film as numbers: hex values and where the accent may appear, type sizes, easing curves by role, every shot with its hero move, every join with its cause and the thing that carries across it, what leads the sound and where it stops, and a BANNED line of defaults this film must not fall into.
 3. **The storyboard.** Stills from the real build, approved before any timing.
 
+## Take out the generic, twice
+
+`references/process/unslop.md` lists the signs of work nobody decided on, in nine groups from story to voice. Each has a check (a number or a still where possible) and a fix. The pass runs on the plan, where a sign is still only a sentence, and again on the finished film. A sign is a reason to look again and not a ban: a choice with a stated reason stays. The method is adapted from Damir Sokolovsky's Unslop, which does this for web interfaces.
+
 ## Deterministic rendering
 
 Every frame is a pure function of time: `M.render(t)` never depends on a previous call. That makes any frame renderable on its own, renders resumable after a stop, splices clean, and the same film reproducible next month. The renderer drives a headless Chromium frame by frame, blends sub-frames for motion blur, and encodes with ffmpeg. A time map fits a film to a voiceover without stretching the voice.
@@ -34,4 +38,4 @@ The engine's named curves (`M.ease.arrive`, `exit`, `travel`, `sheet`, `reach` a
 
 ## Taste with a memory
 
-`references/taste/lessons.md` records the corrections behind the rules: what happened, the wrong assumption, and the rule that prevents it. `references/taste/style-library.md` holds 33 studied references with measured pacing, palette and loudness. Your own lessons and references collect in `motion-notes/` in your project, and the skill reads them before every piece, so it gets better at your taste with use.
+`references/taste/lessons.md` records the corrections behind the rules: what happened, the wrong assumption, and the rule that prevents it. `references/taste/style-library.md` holds thirteen families of look with their pace and loudness, and what held people in the films they came from. Your own lessons and references collect in `motion-notes/` in your project, and the skill reads them before every piece, so it gets better at your taste with use.

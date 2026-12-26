@@ -11,7 +11,7 @@ Sound is half of what makes a piece feel real, and a silent film is noticed befo
 ## Decide five things before the pictures
 
 1. **What leads**: the voice, the music or the effects. One of them. The others are cut and mixed to serve it.
-2. **The sound world.** Before the first cue, name one family of real things that all the effects come from, taken from the subject: a camera and its film, a kitchen, a counter with keys and coins, paper and pens. A film whose effects share a world sounds made. Effects picked one at a time sound bought.
+2. **The sound world.** Before the first cue, name one family of real things that all the effects come from, taken from the subject: a camera and its film, a kitchen, a counter with keys and coins, paper and pens. A film whose effects share a world sounds made. Effects picked one at a time sound bought. The world need not be the thing on screen: in the best film studied, a menu clicks like a camera button, a switch lands like a seat belt and a page arrives like film being wound, and no whoosh is used at all. Only a real place gets its own place: a street brings the train, the wet road and the tyres, all at once.
 3. **The shape of the music.** Choose a track by its waveform: a slow build and a clean drop you can see. Cut the track to the story, never the story to the track.
 4. **The key**, so that tuned effects sit in it (`sound.py --key D`). Deep booms go anywhere.
 5. **The silence.** One planned stop of 0.5 to 0.9 s just before the biggest picture, with something still on screen so the eye waits (`--silence 12.4-13.1`). The loud layers stop; one low sound may continue. A silence with no reason on either side reads as a fault.
@@ -75,6 +75,7 @@ Declare each cue beside the animation that causes it, at the time the thing *lan
 
 ## Sound joins scenes
 
+- **Voice before face.** Let a new scene's voice start a moment before its picture.
 - **Bridge.** One sound begins before the cut or rings on after it, with a change of brightness on both sides. Two unrelated shots become one thought.
 - **A filter change is a scene change.** Muffled to clear, narrow to full: the ear knows that the place changed.
 - **A dip in the music is a door.** Put the new world there.
@@ -92,10 +93,12 @@ Declare each cue beside the animation that causes it, at the time the thing *lan
 | Music | About 8 dB under the voice, and about 7 dB lower again while someone speaks |
 | Effects | 3 to 6 dB over the bed around them; about 5 dB lower under speech; clicks and whooshes lower still; hits in the pauses |
 | Pads | 15 to 20 dB under what leads |
+| Edges | Duck with an envelope of about 0.3 s. Fade the last 0.25 s; an ending keeps 1.5 to 2 s of tail |
 
 - **Give each section an empty band** and write down which one. A voice, a bass and a boom cannot all live low. Hold the low end back until the turn, so the film has somewhere to grow (`--hold-lows`).
 - **Equal peak is not equal loudness.** Bring sounds with one job to the same heard loudness first.
 - **Check in mono**, and on a phone: a bed with most of its energy under 150 Hz plays as nothing there, and some stereo recordings vanish.
+- The tall and the wide version share one mix: re-time the picture, never the audio.
 - Work in passes, one layer at a time over the whole film: voice or music, moves, builds, counts, the subject's own sounds, the room. Levels last.
 - `sound.py` lifts any effect that the bed would hide (`--no-fit` keeps fixed levels). Reverb: 0.3 to 0.9 s for interfaces, 1.5 to 1.8 s for wide, cinematic beds.
 

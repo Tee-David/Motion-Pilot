@@ -45,7 +45,7 @@ When the news is a figure, the whole film can be its set-up: say what it took, n
 
 ## What good launches share
 
-From sixteen breakdowns by working editors and designers:
+From studied launch films and from breakdowns by working editors:
 
 - **They start from a day in someone's life**, not from the feature. Who is this, what is going on, what do they work on, let me show you.
 - **Setup is 10 to 20% of the length.** Then the thing works, on screen, on something real.

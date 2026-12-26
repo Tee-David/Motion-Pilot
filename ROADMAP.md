@@ -1,6 +1,6 @@
 # Roadmap
 
-Motion Pilot is at 1.0. What comes next, roughly in order:
+Motion Pilot is at 1.3. What comes next, roughly in order:
 
 - **More genre playbooks:** title sequences, event openers, app store previews, onboarding flows.
 - **More templates:** a logo-construction template that builds a mark from its SVG parts, and a product-demo template with a real-screen camera.

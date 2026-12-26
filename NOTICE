@@ -3,3 +3,8 @@ Copyright 2026 Taiwo David Dayomola
 
 This product includes the Space Grotesk and Outfit typefaces, licensed under the
 SIL Open Font License 1.1 (see skills/motion-pilot/fonts/OFL-*.txt).
+
+The unslop pass (skills/motion-pilot/references/process/unslop.md) adapts the
+method of "Unslop" by Damir Sokolovsky (https://github.com/heydamir/unslop),
+licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). It was
+rewritten for motion: the groups, signs, checks and fixes were changed.

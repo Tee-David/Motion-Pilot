@@ -2,6 +2,36 @@
 
 All notable changes to Motion Pilot are documented here. The project follows Semantic Versioning.
 
+## [1.3.0] - Unreleased
+
+### Added
+
+- `references/process/unslop.md`: a required pass that takes the generic out of a film, on the plan and again on the finished piece. Nine groups of signs (story, words, design and type, layout, movement, cuts, pictures and 3D, sound, voice), each with a check and a fix, a way to decide how much to change, and what to do about the tasteful look that is left. Method adapted from Damir Sokolovsky's Unslop (CC BY 4.0)
+- Real sounds: `sound.py --kit DIR` plays your own recordings, placed by the moment they arrive, with takes in turn and a `credits.csv` check; `--kit-only`; `--room` for a quiet real room; `sound: 'name'` on any cue
+- Sound: one sound world for a film, a reason for every cue, mix levels for voice, music and effects, a filter change as a scene change, music cut on the bar
+- Transitions: speed ramps with their exact curve and frames, a drawn flash, flash safety, changes of form (recognise, hold, change, hold), a still that starts to move, the edge-on turn, the line that leads
+- Pace: a measured energy map, rests inside fast films, whole then parts, what a pause is for
+- Colour in order (light, all down, one up), depth only where life has it, one meaning for a material
+- Story: ten questions before any film, the script read by someone who knows nothing, length agreed after the script is timed
+- Labels: what they answer and how long they stay
+- Fourteen lessons from a corrected two-minute film, a table of render faults, and four more client requests translated
+
+### Changed
+
+- `SKILL.md` is about 40% shorter. It keeps what changes a decision, and the detail is in the reference files
+- The signs of generated motion stood in five places. They now stand in one, `unslop.md`; genre files keep only the signs of their own kind of piece
+- The style library holds families, measured pace and loudness, and principles. It no longer names films, brands or people
+- The storyboard comes after the first unslop pass, and sound is roughed in before the build
+
+### Removed
+
+All of it is still in version 1.2.0 in the git history.
+
+- The entry for each of the 33 studied references (look, motion, sound, palette) and the files `taste/library/analysis.json` and `index.json`
+- The ten calibration tells in `SKILL.md`, merged into the unslop pass
+- From `SKILL.md`: the long paragraphs on motion principles, springs, overlap and rhythm, which repeated `craft/timing-and-easing.md` and `craft/principles.md`
+- From `craft/sound.md`: repeated advice on beds, ducking and stock whooshes
+
 ## [1.2.0] - Unreleased
 
 ### Added

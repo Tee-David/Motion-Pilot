@@ -1,6 +1,6 @@
 # Studio preloaders: Ink and Blueprint (shipped)
 
-Two logo constructions that play once per visit over a studio website and, short, as the curtain between its pages. Both were approved after several rounds of correction; the lessons are in `references/taste/lessons.md`. Recordings are R30 to R33 in the style library.
+Two logo constructions that play once per visit over a studio website and, short, as the curtain between its pages. Both were approved after several rounds of correction; the lessons are in `references/taste/lessons.md`. Stills are in `references/taste/library/wdc-preloaders.jpg`.
 
 - `preloader.css`: the whole choreography, a beat at a time, as CSS animations with delays. Each concept opens with a beat sheet in milliseconds. Read this first.
 - `preloader.tsx`: the component. It only switches phases (`enter`, `wait`, `leave`) and repeats the few timings it needs (`TIMES`). It imports the site's logo paths and settings, so it will not run outside that site; read it for the pattern.

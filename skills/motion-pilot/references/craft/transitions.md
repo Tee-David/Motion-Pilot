@@ -57,6 +57,8 @@ Scenes are easy to imagine and easy to join badly. Write the seams first. For ev
 | **Whip** | A smear of 130 to 300 ms along the move's axis, with a real picture of the next place inside the smear; the arriving element sharpens in about 130 ms | Energy, montage |
 | **Speed ramp** | The end of one move and the start of the next, both at full speed, joined where they are fastest. Recipe below | Travel, sport, products in the hand |
 | **The tool grows** | A search bar, a lens or a cursor that is looking for something grows until it is the next scene | The answer to a search |
+| **Edge-on turn** | A phone, a card or a coin turns until only its edge is left; behind it is the next world | Leaving the old way for the new |
+| **The line leads** | A line leaves a drawing and pulls the camera to the next place | Hand-drawn films; a journey |
 | **A thing passes in front** | A foreground object wipes the frame on its way through; the cut hides behind it | Entering and leaving a run of matched shots |
 | **Blur swap on one stage** | Out: fade with about 8 px of blur in 130 to 200 ms. In: blur to 0 in about 130 ms. The ground never cuts | Rotating words or stats on one stage |
 | **Burn through** | The outgoing shot brightens in steps and the cut hides in the light. Recipe below; once a film | A leap in time; a memory; the turn |
@@ -77,7 +79,7 @@ Scenes are easy to imagine and easy to join badly. Write the seams first. For ev
 
 **Speed ramp** (at 24 to 30 fps). Cut the shots first, then the ramps, then the moves, then the effects. Give every shot the same curve: fast at both ends and slow in the middle, about 5× in, 0.2× on the thing worth seeing, 5× out, over 17 frames or so (`cubic-bezier(.12,.70,.79,.04)` on the clip's time). Join on the fastest frames, with 3 to 5 frames of overlap in speed, and be sharp again within 2 to 3. Blur and any extra push rise for about 6 frames up to the cut and fall for about 9 after it. Mirror the picture past its edges so that no gap shows. Exit right means enter left.
 
-**A change of form** (a drawing to a photo, an old thing to a new one). Order: recognise, hold, change, hold. The viewer must know who it is before it changes. Fit the two pictures line by line first (eyes, shoulders, edges), then change **one thing at a time around that anchor**: the face, then the clothes, then the room. A change that has to be understood takes 1 s or more. Let the old form act or speak and the new one react.
+**A change of form** (a drawing to a photo, an old thing to a new one). Order: recognise, hold, change, hold. The viewer must know who it is before it changes. Fit the two pictures line by line first (eyes, shoulders, edges), then change **one thing at a time around that anchor**: the face, then the clothes, then the room. A change that has to be understood takes 1 s or more.
 
 **A still that starts to move.** Use a frame of the clip as the still. Start the clip at almost zero speed and ease up to full, so that movement has begun before anyone sees that it can.
 
