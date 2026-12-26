@@ -21,14 +21,16 @@ OBJECTS: every thing the viewer must recognise (a phone, a receipt, a pen nib), 
 LAYERS:  what belongs to the scene and what to the interface; where the grain sits; which corner holds what, all film long
 MOTION:  curves by role (arrive, exit, camera, draw, land) as named beziers; springs by damping;
          durations and staggers in ms or frames; the motion identity from the brand profile
-SOUND:   what leads (voice, music or effects); the key and the beats per minute; the loud and the quiet moments in seconds;
+SOUND:   the sound world (one family of real things); what leads (voice, music or effects); the key and the beats per minute; the loud and the quiet moments in seconds;
          the one planned silence and what it is for
+ENERGY:  one line from 0 to the end: pace in seconds a shot for each part, the loud places, the quiet places
 LEARNED: each reference principle and the shot where it can be seen
 SHOTS:   one line per shot: frame range, the stage (full frame, phone, desk, bare type), the one hero move,
          what is read and for how long, the sound and its job, and the "but" or "therefore" that hands off to the next shot
 SEAMS:   one line per join: what causes it | what survives it, where and at what size | where the eye is | plain or showpiece
          (two showpieces at most)
-BANNED:  the calibration list in SKILL.md, plus anything this film must not become
+BANNED:  what this film must not become, and every sign the unslop pass found in it (process/unslop.md)
+KEPT:    signs that stay, each with its reason in one clause
 QA:      the frames to check and what each must show
 ```
 
@@ -80,4 +82,4 @@ A brand that moves consistently has three constants. Record them in its profile 
 
 ## The BANNED line
 
-Start from the calibration list in `SKILL.md`. After the first render, name every default the frames fell into, from that list or not, add each to this film's BANNED line, and fix them before anything else. The list grows with every film. A brand's own material can lift a ban (a brand whose ground really is navy may use navy) but only in the way the brand uses it.
+Run `process/unslop.md` on the finished SPEC, before the board. What it finds goes here or, with a reason, in the KEPT line. After the first full render, run it again and add what the frames fell into. A brand's own material can lift a ban (a brand whose ground really is navy may use navy) but only in the way the brand uses it.

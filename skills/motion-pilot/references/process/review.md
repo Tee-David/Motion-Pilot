@@ -31,13 +31,15 @@ A logo reveal answers only two: does it make you wonder what it is becoming, and
 
 **The scroll test.** Put frame 0 among other posts, muted, at phone size. Two questions: did my eyes stop? Then play it: when did I leave? Fix that second first. Say which one kind of person frame 0 was chosen for.
 
+**The feed test.** For a social piece, place the clip in a real feed on a phone, muted, and scroll past it at normal speed. If your own thumb does not slow, the first shot fails.
+
 **The first-time test.** Would someone seeing it once follow it, and would they want to? Edit for them, not for other animators. Leave it, come back later, and show it to someone who knows none of the tricks.
 
 If there was a reference, open its study card now: which principle can you point to, and at what time?
 
 ## 3. What to look for
 
-First describe each beat frame in one sentence as a stranger would, naming every object. An object you would have to explain ("those bars are listings") is a P0. Read the frames in order: does each cause the next? Compare each with its shot in `SPEC.md`. Then name every tell from the calibration list in `SKILL.md` the frames show, add it to the BANNED line and fix it before anything else.
+First describe each beat frame in one sentence as a stranger would, naming every object. An object you would have to explain ("those bars are listings") is a P0. Read the frames in order: does each cause the next? Compare each with its shot in `SPEC.md`. Then run the second unslop pass (`process/unslop.md`): name every sign the frames and the sound show, and fix it, or write why it stays, before anything else.
 
 Then go through the sheets once per question:
 
@@ -52,7 +54,6 @@ Then go through the sheets once per question:
 | The pictures alone | With the words covered, the beat frames still tell the story |
 | The phone sheet | Every line meant to be read can be read at 360 px |
 | The seams | Go through the cut strips: for each join, what caused it and what survived it. A join with neither is a P1; three in a row is a slideshow |
-| Machine-made look | The same orange or purple in every chart; perfect 60 fps smoothness on flat shapes; no texture anywhere; the format everyone used this month. Name it, then take material from the subject |
 | Loops and seams | The last frame returns to the first on a hold; no jump in position or colour |
 
 ## 4. Defects that cap a piece
@@ -67,7 +68,7 @@ Each row gets PASS or FAIL with evidence: the file and the time (`cut-04 @ +0.10
 | D4 | A dead stretch: nothing new for more than 4 s that is not a deliberate hold | report, sheet |
 | D5 | A blank frame that is not a beat, or a stutter at a cut | cut strips |
 | D6 | Something pops in fully formed, or slides at constant speed where it should ease or spring | cut strips |
-| D7 | A tell from the calibration list | sheet |
+| D7 | A sign from `process/unslop.md` with no fix and no stated reason | `UNSLOP.md`, sheet |
 | D8 | Copy covered or cropped by shapes, or under platform UI on 9:16 | sheet, phone sheet |
 | D9 | A name, number or claim that differs from `facts.md`, or one number shown two ways | sheet, `facts.md` |
 | D10 | An off-palette blend, or two accent events in one beat | report, sheet |
@@ -91,6 +92,8 @@ Write each problem as one line: `t=4.2s · where · problem → exact change · 
 
 Fix every P0 and the P1s worth their time: text first, then timing, then detail. Re-render only what changed and review it once. A second full pass only when a P0 is still open. Never score a piece out of ten: a score finds nothing to fix. When a fix does not hold, compare the frames either side of the problem, list every difference, and change only the line that causes it.
 
+**Before you call it finished**, watch it once at full speed as a stranger would, then take out one move. Clear voice and a true idea beat a perfect picture: spend the last hour there.
+
 A fresh pair of eyes helps when the host can start a separate reviewer: give it only this file, the sheets, `SPEC.md` and `facts.md`, never your build notes or opinion, and ask for P0 and P1 lines in the format above, starting with what it wondered at 2 s and how it would retell the piece.
 
 ## Requests, translated
@@ -102,7 +105,9 @@ A fresh pair of eyes helps when the host can start a separate reviewer: give it 
 | "The titles move" | Land them, then hold them dead still until they leave |
 | "It feels like slides" | Open the seam lines: give each join a cause and one thing that survives it. Then cut a move mid-flight; change the ground between worlds |
 | "It's too much", "it's all over the place" | Not slower: fewer special moves. Keep two, make the rest plain cuts, put a quiet shot in the busiest part |
-| "It looks like AI made it" | Run the machine-made row above. Real material, clean words over a rough picture, 24 fps or steps where it is not interface |
+| "It looks like AI made it" | Run `process/unslop.md` from the top, story first. Usually the idea or the sound is the generic part, not the texture |
+| "It feels like another scene", "disconnected" | Too much changed at once, or too fast. Keep one anchor, hold before and after the change, and let one object or voice cross over |
+| "I don't see why it does that" | The move causes nothing. Remove it; a strong move works once |
 | "The ending falls flat" | Bare the frames before it, stop the sound just before it, hold it twice as long |
 | "It feels cheap" | Remove a third of the motion, give the arrivals longer tails, add a real shadow or material, cut the glow |
 | "Make it pop" | One stronger hero move and one accent event, not more effects |

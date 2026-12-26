@@ -37,12 +37,12 @@ Then stop. In under eight seconds there is room for the question, the answer and
 
 Always build the mark-first version: icon and tile finished, then the name slides out from behind the tile as the mark glides aside. Offer a second order (the name typed beside a finished mark, or the collision where the mark's box opening pushes the name into place) and let the client pick. Design it for both themes.
 
-## Reference grammar in the library
+## Three grammars that work
 
-- **R27 Sun Garden** (morph and write-on, 8.6 s): a sun rises over a soft horizon on one sage ground, shrinks into a seed, the flower mark settles above it, and the wordmark writes itself as one hand-drawn line. One continuous take, no cuts, a calm 2 s rise before anything else happens.
-- **R28 Kantiv** (construct and assemble, 5.6 s): a shape swoops in on a curved trail, construction lines and a circle draw through it, the quarters snap, the mark flips once, settles left, and the name rises letter by letter with a mute-then-white treatment.
-- **R29 Famolus** (gather, 2.5 s): loose strokes and dots orbit and lock into the letterforms of a wordmark. Fast and organic, finished in under 2 s.
-- **R30 to R33** (draw and construct): the shipped studio preloaders, with their page-curtain versions (`reference-implementations/wdc-preloaders/`).
+- **Morph and write-on** (8.6 s): a sun rises over a soft horizon on one sage ground, shrinks into a seed, the flower mark settles above it, and the wordmark writes itself as one hand-drawn line. One continuous take, no cuts, a calm 2 s rise before anything else happens.
+- **Construct and assemble** (5.6 s): a shape swoops in on a curved trail, construction lines and a circle draw through it, the quarters snap, the mark flips once, settles left, and the name rises letter by letter with a mute-then-white treatment.
+- **Gather** (2.5 s): loose strokes and dots orbit and lock into the letterforms of a wordmark. Fast and organic, finished in under 2 s.
+- **Draw and construct**: two shipped studio preloaders, with their page-curtain versions (`reference-implementations/wdc-preloaders/`).
 
 ## Checks specific to reveals
 

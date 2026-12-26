@@ -29,7 +29,7 @@ The brand enters as the answer. In a social ad that is usually the second half; 
 
 ## Launch montage grammar
 
-Measured on a strong 62 s launch film in the library (R26): the ground switches between black, white and the brand colour every beat; one object is carried across cuts (a cube drops into a wave, the wave's peak sends out rings, the rings become a pill); titles arrive per word with a short blur, the key word in the brand colour; coins gather in a ring and implode into a streak that becomes the hero coin on a sunburst; sticker type with a tucked second word; glass UI pills for features; a typed web address in a search pill near the end; the closing shot repeats the opening motif. About 3.7 sound onsets a second at −13.5 LUFS, the music building to the payoff.
+Measured on a strong 62 s launch film: the ground switches between black, white and the brand colour every beat; one object is carried across cuts (a cube drops into a wave, the wave's peak sends out rings, the rings become a pill); titles arrive per word with a short blur, the key word in the brand colour; coins gather in a ring and implode into a streak that becomes the hero coin on a sunburst; sticker type with a tucked second word; glass UI pills for features; a typed web address in a search pill near the end; the closing shot repeats the opening motif. About 3.7 sound onsets a second at −13.5 LUFS, the music building to the payoff.
 
 A second launch film, 57 s, studied frame by frame, does it with fewer cuts: 31 changes and only 8 or 9 hard cuts, so most of the film is one thing turning into the next. What to take from it, in principle form:
 
@@ -42,6 +42,19 @@ A second launch film, 57 s, studied frame by frame, does it with fewer cuts: 31 
 ## The big number
 
 When the news is a figure, the whole film can be its set-up: say what it took, name nobody, then the counter opens just short of the number, lands, holds for a second or more on a bare ground, and the smallest possible break leads to the mark while the music rings on. The brand may stay unnamed until then.
+
+## What good launches share
+
+From sixteen breakdowns by working editors and designers:
+
+- **They start from a day in someone's life**, not from the feature. Who is this, what is going on, what do they work on, let me show you.
+- **Setup is 10 to 20% of the length.** Then the thing works, on screen, on something real.
+- **Some have almost no cuts.** Beats without cuts: the frame stays and the world inside it rebuilds. New beats keep people, not new shots.
+- **They zoom in on a small product** until its smallest true detail fills the frame.
+- **A stop, then a hit**: the music leaves for 0.15 to 0.5 s and one sound lands with the reveal.
+- **They come from the maker's earlier work.** Your own best shot is a better reference than a stranger's.
+
+In a polished short of this kind no scene stays longer than about 3 s without a change.
 
 ## Vertical (9:16)
 

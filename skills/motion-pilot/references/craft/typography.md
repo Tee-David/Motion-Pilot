@@ -6,7 +6,7 @@ In most brand motion, type is the voice the viewer reads. It should arrive like 
 
 1. **One line, one size.** A title stays on one line. Measure every variant (`M.measure`), fit the longest (`M.fit`), and use that size for the whole set. Never break a title onto two lines because it is long: cut words or reduce the size for all.
 2. **Readable or decorative, never in between.** A line meant to be read is at least 2.6% of the frame's short side and holds 0.5 s plus 0.3 s a word. Decorative type (a giant cropped word) may be unreadable on purpose.
-3. **Size with intent.** Titles at 4 to 9% of the frame height; quiet lines at 2.5 to 4%; hero words may fill 60 to 90% of the width.
+3. **Size is meaning.** Let one word be tiny and the next fill a third of the frame, each on the moment it is said, then the whole line for about 1 s. Titles at 4 to 9% of the frame height; quiet lines at 2.5 to 4%; hero words may fill 60 to 90% of the width.
 4. **Sentence case, no full stops.** Punctuation only where it changes meaning (a real question). Caps only for small, tracked labels, and sparingly.
 5. **Stress with weight or a move, not with a second colour.** One highlighted word per film moment at most, and only when it carries the meaning.
 6. **Tabular figures** for anything that counts, so a count-up does not jitter.
@@ -44,6 +44,13 @@ In most brand motion, type is the voice the viewer reads. It should arrive like 
 | **The word does what it says** | "Stretch" is stretched by its own handles; "gone" leaves. One word a film. |
 | **The word stays, its type changes** | A label in the product's own font holds its place while the ground changes, and becomes the film's display type. |
 | **One slot swaps** | A fixed sentence, one word changing four or five times at a steady beat, the last one held: a wide market in one line. |
+
+| **Hidden list** | The points to come stand as "????" and open one by one. A chapter card returns with the current number lit |
+| **Words in the room** | The line sits on a wall, a shelf or a sign in the scene, lit like the scene, and the camera finds it |
+
+## Labels
+
+A label answers one of two questions: "what am I looking at?" or "how much time has passed?" It never repeats the voice. One at a time, readable on a phone. Hold 3 to 5 words for about 1.2 s and 6 to 8 words for about 1.8 s, fully still, and let it leave with the next camera move.
 
 A key phrase keeps one treatment for the whole film (the accent, or an italic, never both and an underline), so the viewer learns that it means "this".
 

@@ -1,6 +1,6 @@
 # Transitions with a cause
 
-A transition is a sentence that joins two ideas. When something on screen causes it, the film reads as one continuous thought. When nothing does, it reads as the next slide. Use three to five kinds in a film, chosen for what each joins. At most a third of the seams between beats are hard cuts, and two worlds never crossfade into each other.
+A transition is a sentence that joins two ideas. When something on screen causes it, the film reads as one continuous thought. When nothing does, it reads as the next slide. Use three to five kinds in a film, chosen for what each joins. Between story beats, at most a third of the joins are bare hard cuts, and two worlds never crossfade into each other.
 
 ## Plan the seams before the scenes
 
@@ -16,6 +16,8 @@ Scenes are easy to imagine and easy to join badly. Write the seams first. For ev
 - **Cue, look, move.** A camera move works when the viewer already wants to look that way. Give the cue first (a sound, a glance, a cursor setting off), leave 100 to 250 ms for the look, then move.
 - **Budget the showpieces.** One or two moves per film that people could describe afterwards. When every seam is special, none is. Everything else is a plain cut or the scene's own motion carried on.
 - **Keep the material, change its shape.** Paper folds, then unfolds as a map, then becomes a wall of prints. A new scene made of known stuff costs the viewer nothing to enter.
+- **Follow the neighbour's idea.** In a chain of places, each join belongs to what the two places share: into a cup, out of a drain; into a pocket, out of a bag. Travelling through the dark inside of a thing hides the cut for free.
+- **Something crosses the border.** When the film changes medium or mood, one object, one voice or one rhythm goes over with it, or it reads as two films.
 - **When things fight, the later one wins:** matching movement, then rhythm, then story, then feeling. A cut that jars slightly and lands the feeling is right; a silky one that kills the pause is wrong.
 
 ## Rules
@@ -29,7 +31,9 @@ Scenes are easy to imagine and easy to join badly. Write the seams first. For ev
 - **Finish the movement in the next shot.** Cut in the middle of a gesture (a head lowering, a lid closing, a card turning) and let the next shot complete it with the same direction and speed. The eye follows the movement and misses the join.
 - **Match speed as well as position.** Two moves that meet at a cut share a speed at that frame: read it off both curves. Slow down only for the words.
 - **Land the action on the beat, not the cut.** The drop, the step, the click falls on the hit, so the cut comes a few frames before it.
-- **Vary them.** The same spin, zoom, light leak or whoosh on every cut is a template, however expensive it looks.
+- **Match the pose, not only the path.** The part the eye is on has the same shape and angle on both sides, and the camera shakes the same way.
+- **Mark the spot.** A ring, a glance or a light on the place where the change will happen, 100 to 200 ms before it, and nobody misses it.
+- **Keep the effect short.** An effect that takes more than a quarter of its shot has become the shot. In a run of quick cuts, more than half of the frames stay still and sharp.
 
 ## The catalogue
 
@@ -50,7 +54,10 @@ Scenes are easy to imagine and easy to join badly. Write the seams first. For ev
 | **Swell to ground** | The pill or key holding the key word grows until it is the background; the word stays exactly where it is and changes from the product's type to the film's type | Leaving the interface for a statement |
 | **Text pushes picture** | As a sentence grows word by word, it squeezes, slides or shoves the picture beside it, until the words own the frame | A line taking over from footage |
 | **Pull back to belong** | The camera backs away and the full frame turns out to be one tile, print or screen among many; it stays the only one in colour | "You are one of thousands"; scale |
-| **Whip** | A smear of 130 to 300 ms along the move's axis; the arriving element lands blurred and sharpens in about 130 ms | Energy, montage |
+| **Whip** | A smear of 130 to 300 ms along the move's axis, with a real picture of the next place inside the smear; the arriving element sharpens in about 130 ms | Energy, montage |
+| **Speed ramp** | The end of one move and the start of the next, both at full speed, joined where they are fastest. Recipe below | Travel, sport, products in the hand |
+| **The tool grows** | A search bar, a lens or a cursor that is looking for something grows until it is the next scene | The answer to a search |
+| **A thing passes in front** | A foreground object wipes the frame on its way through; the cut hides behind it | Entering and leaving a run of matched shots |
 | **Blur swap on one stage** | Out: fade with about 8 px of blur in 130 to 200 ms. In: blur to 0 in about 130 ms. The ground never cuts | Rotating words or stats on one stage |
 | **Burn through** | The outgoing shot brightens in steps and the cut hides in the light. Recipe below; once a film | A leap in time; a memory; the turn |
 | **Drawn mark over the cut** | A scratch, brush stroke or underline crosses the frame for about 6 frames, starting before the cut and ending after it | Joining footage from many sources; hand-made brands |
@@ -60,9 +67,19 @@ Scenes are easy to imagine and easy to join badly. Write the seams first. For ev
 
 ## Recipes that need exact frames
 
-**Match cut.** Put a marker at the shared centre and scale every picture to one diameter before anything is timed. For faces, draw two guide lines and set every pair of eyes on them. For a **match run**, change in two steps: for one frame the next picture shows outside the shape while the old one stays inside, then the inside changes too. Turn the whole run as one group, oversized so a corner never shows. Without the locked centre the same speed is noise. Skip it when the pictures have to be read one by one.
+**Match cut.** Put a marker at the shared centre and scale every picture to one diameter before anything is timed. For faces, draw two guide lines and set every pair of eyes on them. For a **match run**, change in two steps: for one frame the next picture shows outside the shape while the old one stays inside, then the inside changes too. Turn the whole run as one group, oversized so a corner never shows. Without the locked centre the same speed is noise. Skip it when the pictures have to be read one by one. Hold about 6 frames on the first and the last picture of the run, and one picture in the middle for 0.5 to 0.8 s, so that the run has a shape.
 
-**Burn through** (at 24 to 30 fps). Outgoing shot only: over its last 4 frames raise the brightness by about 5, 35, 40, then 50%, with a blur along its movement growing from 0. Over the cut lay an off-white, never pure white, for 3 frames at 0, 85 and 0%. The subject stays faintly visible all through, which is why nobody loses their place. It needs its sound (a tick or two, a short riser, a hit on the cut). Never more than one flash in any second, and no strobing: repeated flashes can harm people.
+**Burn through** (at 24 to 30 fps). Outgoing shot only: over its last 4 frames raise the brightness by about 5, 35, 40, then 50%, with a blur along its movement growing from 0. Over the cut lay an off-white, never pure white, for 3 frames at 0, 85 and 0%. A faint echo of the light about 5 frames later, gone in 4, makes it belong to the scene. The subject stays faintly visible all through, which is why nobody loses their place. It needs its sound (a tick or two, a short build, a hit on the cut).
+
+**Drawn flash.** For graphic work, make the flash from the shot itself: one frame of lines running from its edges to the subject, in the shot's own colour. Shape it as a stair (one frame full, one half, gone), never as a fade.
+
+**Flash safety.** Never more than one flash in any second, no strobing, and no full-frame red. Repeated flashes can harm people.
+
+**Speed ramp** (at 24 to 30 fps). Cut the shots first, then the ramps, then the moves, then the effects. Give every shot the same curve: fast at both ends and slow in the middle, about 5× in, 0.2× on the thing worth seeing, 5× out, over 17 frames or so (`cubic-bezier(.12,.70,.79,.04)` on the clip's time). Join on the fastest frames, with 3 to 5 frames of overlap in speed, and be sharp again within 2 to 3. Blur and any extra push rise for about 6 frames up to the cut and fall for about 9 after it. Mirror the picture past its edges so that no gap shows. Exit right means enter left.
+
+**A change of form** (a drawing to a photo, an old thing to a new one). Order: recognise, hold, change, hold. The viewer must know who it is before it changes. Fit the two pictures line by line first (eyes, shoulders, edges), then change **one thing at a time around that anchor**: the face, then the clothes, then the room. A change that has to be understood takes 1 s or more. Let the old form act or speak and the new one react.
+
+**A still that starts to move.** Use a frame of the clip as the still. Start the clip at almost zero speed and ease up to full, so that movement has begun before anyone sees that it can.
 
 **Same outline, changed inside.** For before and after, both states share one outline, one angle and one size: make the "after" from the "before", never as a new picture. If the outline shifts, it reads as two things, and the repair never happened.
 

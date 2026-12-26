@@ -24,6 +24,21 @@ Story is a dose. Too little and a beautiful film is forgotten; too much and a fi
 - **The reason, the feeling, the promise.** One reason to act (relief from something painful, or facts that are plainly better), the one feeling left at the end, and the one promise that gives it. `craft/copywriting.md` has the way from a promise to a picture.
 - Facts and choices stay apart. Facts (what it does, real numbers, real labels) come from `facts.md`. Choices (angle, tone, look) are yours. What the source does not say stays unsaid; an example number is marked illustrative.
 
+### Ten questions before any film
+
+1. Whose day changes, and how do we see it?
+2. What does the viewer know at second 5, at second 15 and at half time?
+3. Which person or object goes through the whole film?
+4. Which medium does each part of the story need, and why?
+5. For each problem shown: who caused it, and where is its answer?
+6. For each join: what stays the same?
+7. For each move and each sound: what causes it?
+8. What can be seen instead of said?
+9. Which small detail will make someone say "that is my life"?
+10. What can leave, now that the film works?
+
+**Read the script as someone who knows nothing.** The maker has the back story and the viewer does not. Who is this, what do they want and what stops them must be clear before the first joke that needs it.
+
 ## 2. Write three, recommend one
 
 Start from something true about the subject that most people have not noticed: how the mark is drawn, what the business never stops doing, what its customers say out loud. Read the reference principles if there are any (`process/references.md`) and say which one each idea uses. **Find the thing that is ten out of ten**: a fact, a line, a song, an object, a piece of the client's work. Build on that. If nothing scores ten, keep looking before you fill the timeline. Sketch five or more ideas, one line each, each pairing a **device** with a **form**. Drop those the subject cannot carry, and those whose breath would fit any competitor. Of the rest keep the three that differ most, and make one of them the bold one you would not have picked first. Three storylines are three different films, each with its own world, its own device and its own form.
@@ -107,6 +122,14 @@ A common shape for a launch or brand film of about 30 to 40 s. Scale it; let the
 **Join them.** Between every two beats write *but* (something goes wrong) or *therefore* (something follows). If only *and then* fits, the film is a list there: cut a beat or give it a cause. A shape that rarely fails: things are fine, they go wrong, they come back better.
 
 **The swap test.** Pick any two scenes in the middle. If they could change places and nothing would be lost, there is no chain, only a list. Make each result create the need for the next one ("it plays; but it is too loud; so it turns itself down"). When the features truly do not depend on each other, show one of them well instead.
+
+**The old half is not the boring half.** "Before" gets the same care, jokes and movement as "after", or people leave before the turn.
+
+**The problem has a hand on it.** Show who stretched the logo or lost the order, for one second, before the damage.
+
+**Length comes after the script.** Time the spoken script, then agree on the length. A cut made only to reach a number usually takes out a cause.
+
+**One planned surprise.** One thing nobody could have guessed, and it belongs to the story.
 
 **Setup is short.** 10 to 20% of the length says what it is and why it matters; then show it. In a minute that is about ten seconds.
 

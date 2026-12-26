@@ -23,7 +23,19 @@ Recompose for each format; never crop 16:9 into 9:16. On 16:9 a feature beat oft
 - **Mute the rest to light the one.** Lower every other colour in the shot together (saturation down by a third or more during the key beat), then lift the one that matters. Quieter neighbours cost less than a louder hero. Skip it when a second colour carries information, like a chart's key.
 - **Keep the eyes on one line.** When faces follow each other, draw two guide lines and set every pair of eyes on them. The faces change, the look stays.
 - **Get close.** One readable corner of a screen, at an angle, the rest out of focus, says more than the whole screen flat.
+- **Design the edges.** The eye checks the part nobody is meant to look at. An empty corner or a lazy background undoes the hero.
+- **A few sharp, many soft.** Scale comes from the ones behind: show a handful clearly and a crowd of real ones out of focus.
+- **A flat side or top view** makes a before and after readable at a glance. Save the dramatic angle for the thing itself.
 - **Keep the frame bare until it needs to be full.** A crowd, a flood, a wall of work lands because everything before it was empty.
+
+## Colour, in this order
+
+1. **Light first.** Fix exposure and contrast before any hue. Keep the brightest whites a little under full (about 190 to 235 of 255) for anything that should feel filmed.
+2. **All colours down.** Lower them together until nothing shouts.
+3. **One colour up.** The one the story needs. Better still, build the set so that each shot already holds one strong colour and quiet neighbours.
+4. **One treatment over everything**, then grain in the darks and the brights.
+
+Change the treatment only when the story changes state.
 
 ## Two worlds: the scene and the interface
 
@@ -35,17 +47,17 @@ Keep what is *in* the picture apart from what speaks *about* it. Footage, produc
 
 ## Texture
 
-Smooth, flat and clean everywhere is what makes work look machine-made. Rough pictures under clean words is the rule that fixes it.
-
 - **Clean words, rough picture.** Texture never touches a line that must be read. Skip it on product screens whose detail matters, and for a brand built on precision.
 - **Take it off the screen first.** Something that lives on a screen (a post, a chart, code) looks better re-photographed: show the pixel grid, a 1 to 2 px red and blue fringe at the edges, 4 to 8° of tilt, a shallow focus, 12 to 15 steps a second. Or treat it as print: paper, a torn edge, a real shadow.
 - **Grain lives in the darks and the brights**, away from middle tones, where faces and text sit. More on close shots, less on wide ones.
+- **One real object among drawings** (a coin, a key, a cup, photographed) makes the rest believable.
+- **A material gets one meaning.** If glass is for things that arrive, it is for every thing that arrives and for nothing else.
 - **One treatment joins mixed sources.** Footage from ten places becomes one film under one treatment: black and white, one contrast, one grain, one layer of dust. Generated shots need it most.
 - **Marks of measuring** (a timecode, a tracking box, a focus scale) in small white type make a still look observed. Once a film.
 
 ## Depth
 
-Build three planes: ground, subject, foreground accents. Move them at different rates for parallax (ground 0.3×, subject 1×, foreground 1.3×). Give anything that sits on a surface a contact shadow. Keep one light direction for the whole film: a key from the upper left, a soft rim from behind on dark grounds.
+Build three planes: ground, subject, foreground accents. Move them at different rates for parallax (ground 0.3×, subject 1×, foreground 1.3×). Use a shadow only where a thing really stands on something, and one soft one at most: size, light and space separate things better. Give depth to things that have it in life; words and screens stay flat. Keep one light direction for the whole film: a key from the upper left, a soft rim from behind on dark grounds.
 
 CSS 3D carries planes well: phones, cards, browser windows, rings. A phone presented as an object may yaw and pitch (about -14° and 6°) with a slow sway; keep yaw under about 15° whenever its screen text must be read. Modelled objects (a 3D coin, a product) need real renders with alpha, or an honest 2D alternative.
 
@@ -55,6 +67,8 @@ CSS 3D carries planes well: phones, cards, browser windows, rings. A phone prese
 - **Pull back** to reveal that the result was playing inside the product.
 - **Counter-motion:** when the hero moves right, let the ground drift left at 20 to 30% of its speed.
 - **Follow the action:** the camera arrives at the control before the cursor clicks it, never after.
+- **A guide for the eye.** One small thing (a dot, a line, a cursor) can lead the camera through the whole film. It moves on arcs, squashes on contact, and always lands on what the voice is naming. Each of its moves causes something, or it goes.
+- **A device belongs to someone, somewhere.** Keep the hand, the desk or the room in the picture with the phone.
 - The camera is a wrapper. Move the wrapper; never animate the same property on a parent and its child to fake one move.
 
 ## Grounds

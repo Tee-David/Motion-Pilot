@@ -17,6 +17,8 @@ Write `REVIEW.md` in the project and put its short form in the reply:
 - **The calls you made**: the storyline you built and, if you chose, the other two in one line each.
 - **Measured and looked at**: what QC and review measured (frames, duration, loudness, true peak, loop seam, first frame) and what you only looked at. The sound was measured, not heard.
 - **To confirm**: every claim, number and name on screen; every recreated screen labelled as such; any licence (music, fonts, footage).
+- **The unslop line**: what the pass found, what was changed, and what was kept and why.
+- **Sound credits**: the kit's `credits.csv`, and any sound to replace if the piece becomes a paid ad.
 - **The weakest shot**, and what you would change with more time.
 - **The line to post with it**: one or two sentences, two versions, and the frame to use as the cover (`craft/copywriting.md`).
 - **The effects-only track**, when there is sound, so the person can hear what each effect does.

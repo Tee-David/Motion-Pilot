@@ -6,6 +6,10 @@
 3. Fix layout, then sound: `sound.py ... --stems audio/` → read its report (jobs, build-ups with no landing), check `sfx.wav` against the picture, then loudness and peak.
 4. Full render, detached: `setsid nohup python scripts/render.py DIR ... > log.txt 2>&1 &` and poll the log. Output parts cache in `DIR/.parts/` so a stopped job resumes.
 
+**Three sizes.** Stills at 640 px while you design, one full rough cut at 720p for timing, then full size. Look at 12 to 20 stills after each change.
+
+**Render slow parts once** (3D, drawn scenes, cut-outs) and reuse them. Write to a temporary name and rename when done, so that a half file never counts as finished. **When seconds are added late**, keep a map from old time to new time, move the finished frames and render only the new ones.
+
 ## Formats
 - Always re-layout per aspect ratio (`M.V` flag, `u=Math.min(W,H)/1080`); never crop 16:9 into 9:16.
 - A filmed look: `--fps 24 --sub 4 --shutter 0.5`. A hand-made look: step the pictures with `M.poster`, keep words and interface smooth.
@@ -26,6 +30,20 @@
 - **Whisper:** pass a numpy array, not a path.
 - **Emoji:** don't rely on an emoji font; use inline SVG icons.
 - When a transform misbehaves, read back computed values with a debug evaluate instead of guessing.
+
+## Faults, and what fixes them
+
+| You see | Cause and fix |
+| --- | --- |
+| White haze in a deep scene | Transparent layers add up. Make the far layers opaque, tint them, then blur |
+| A cut-out with a hard edge after blur | It touches the edge of its own texture. Leave empty space around it first |
+| A flash over the whole picture during a camera move | An object went behind the camera. Skip it there |
+| A shadow that appears before its paper | Two objects. Move them as one |
+| Bodies visible under a desk | Clip each layer at the front edge of the furniture |
+| A sound earlier than its picture | The cue was timed from the script. Take the landing time from the code |
+| Words missing only in the tall version | One module kept its own frame size. Set the size in one place, and check the tall version from the first still |
+| Halo round a cut-out person | Check hair, ears and glasses on white and on dark before use |
+| A drawn mouth that does not speak | Drive a few mouth shapes from the loudness of the voice in 10 ms steps, smoothed. Never on a real face |
 
 ## QC (every file, before saying done)
 `python scripts/qc.py out.mp4 --expect-frames N --expect-dur S --audio [--loop] --sheet 1,3,5,... --black --freeze`

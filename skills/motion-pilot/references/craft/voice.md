@@ -1,14 +1,17 @@
 # Voiceover workflow (ElevenLabs first, local fallback)
 
 ## Who does what
-The client (or you, when given an API key) generates the voice, usually in ElevenLabs v3 or with a recorded actor, and supplies the file; the toolkit aligns it, builds the time map, rebuilds the visuals around it, and mixes it with the sound bed. The video is exactly as long as the audio. **Never time-stretch the voice.**
-
+The client (or you, when given an API key) generates the voice, usually in ElevenLabs v3 or with a recorded actor, and supplies the file; the toolkit aligns it, builds the time map, rebuilds the visuals around it, and mixes it with the sound bed. The video is exactly as long as the audio. **Do not time-stretch the voice**; a small lift (to about 1.06×, 1.10× on a closing line) is the limit.
 
 A voice can come from ElevenLabs, a recorded person, another text-to-speech service, the voice built into an AI app, or a free local model. All of them end as an audio file and go through the same alignment. Offer the options plainly, as in `process/intake.md` §6; many pieces need no voice at all.
 
 ## 1. Script for the ear
 - 2.3-2.8 spoken words/second for a calm, charismatic read; 30s ≈ 70-80 words. Leave a beat after punchlines.
 - Record a rough read on a phone before anything is built. Every line that drags when you hear it is a line to cut.
+- **Time the spoken script before you agree on a length**, and say what each length costs the story.
+- **Decide the pauses first**, then place the pictures, then the music. Leave 0.12 s or more between two speakers.
+- **Two voices** wake a script up: one asks, one answers, cut close against each other. When a voice speaks for the first time, show the person and the place.
+- **Picture and word arrive together, or the picture first.** A word before its picture feels disconnected.
 - Short sentences. Questions pull the viewer in. Contrast pairs ("Five vendors. One headache.").
 - Don't read what the screen already shows; add meaning. Anchor moments where voice and screen coincide (hook words, service names, the closing line); between anchors the screen shows images.
 - Spell brand and acronym pronunciations in the script (`S-E-O`, `Ny-kah`); say "twenty-five", not `25`.

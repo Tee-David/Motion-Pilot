@@ -3,10 +3,11 @@
 ## Structures that work (adapt, don't copy)
 - **30s dare-pain-turn-proof-close:** hook (attention dare) → pain named concretely → bold turn with a joke → "So what if..." benefits → proof → velvet rope → brand close.
 - **15s:** hook → one promise → one proof → CTA.
-- **Word-beat film (R01, R20 in the style library):** 3-5 single words, each its own full-bleed beat ("Fragmented. Structured. Credible."), then the logo.
-- **Product walk (R04, R17):** Introducing → what you need → pointer demo → CTA button.
+- **Word-beat film:** 3-5 single words, each its own full-bleed beat ("Fragmented. Structured. Credible."), then the logo.
+- **Product walk:** the need → the thing that ends it → a pointer demo → one action.
 
 - **Chore first:** a small job the buyer wants gone, seen as it happens → the exact thing that ends it → what they do with the time. When the news itself is the pull (a true fact well beyond what anyone else has), open on the fact instead.
+- **Admit the plain part first.** "It is only a booking page" buys belief for the next line.
 - **Say their objection before they do:** "every tool says that" → the real difference. It buys more belief than another claim.
 
 ## Find the line before writing it
@@ -34,7 +35,7 @@ Regulated sectors (finance, health, legal): calm authority, no humour at the cli
 30s ≈ 70-80 spoken words · 15s ≈ 35-40 · each service line ≤ 7 words · on-screen headline ≤ 6 words · hook ≤ 12 words.
 
 ## Words that read as generated
-Never open with "Introducing", "Meet" or the logo; after the pain, "Introducing X" is fine. Avoid "unlock", "seamless", "supercharge", "game-changer", "revolutionise", "effortless", "next-level" and "in seconds" unless it is measured. Titles carry no trailing full stop. A word that would need a footnote does not go on screen.
+The signs are in `process/unslop.md`. Never open with "Introducing", "Meet" or the logo; after the pain, "Introducing X" is fine. Titles carry no trailing full stop. A word that would need a footnote does not go on screen.
 
 ## The two tests
 Read only the lines, in order: a stranger gets the pitch. Watch only the pictures, words covered: they tell the same story. If either test fails, the copy and the motion are doing the same job, or neither is doing it.

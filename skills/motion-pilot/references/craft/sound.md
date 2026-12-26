@@ -1,48 +1,40 @@
 # Sound
 
-Sound is half of what makes a piece feel like a real commercial, and a silent film is noticed before any frame is judged. Plan it on purpose: choose the bed from the brand's mood, give every visible event that deserves one a sound, duck everything under a voice, and master to the platform.
+Sound is half of what makes a piece feel real, and a silent film is noticed before any frame is judged. Decide it like the picture: a world, a leader, a shape, and a reason for each cue.
 
 ## When there is sound
 
-- A film over about 15 s that tells something gets a bed and sounds on its visible actions, unless it is made to play muted.
-- A website hero loop, a preloader on first load and most UI motion are silent. Design them to work with no sound at all.
-- Short pieces (a logo sting, a 6 s bumper) follow the request: often one riser into one impact.
-- Each storyline states its sound in one line: the bed's feel and tempo, the one moment the music changes, which actions get effects, or silence and why.
+- A film over about 15 s that tells something gets sound, unless it is made to play muted.
+- Website hero loops, preloaders and most UI motion are silent. Design them to work with none.
+- A logo sting or a 6 s bumper is often one build into one landing.
 
-## Sound first
+## Decide five things before the pictures
 
-- **Lay the sound before the pictures.** Voice, music and three or four effects on a timeline, no picture, played from start to finish. Lines that are too long show at once, and so do places with no energy. Fix them now, while they cost nothing.
-- **Name what leads**: the voice, the music or the effects. One of them. The other two are cut and mixed to serve it. Attention is one box that picture and sound share: when one fills, the other thins out.
-- **Choose music by its shape**: a slow build and a clean drop you can see in the waveform. Cut the track to the story (its quiet part, its build, its peak, its fall), never the story to the track. One song playing evenly from start to end decides the pace of everything over it.
-- **State the key.** Tuned effects (dings, risers, pads) sit in the key of the track (`sound.py --key D`); deep booms have no clear pitch and go anywhere.
-- **Write the silence in.** One planned stop of 0.5 to 0.9 s right before the biggest picture, with something still glowing on screen so the eye waits (`--silence 12.4-13.1`). A silence with no reason either side of it reads as a fault.
+1. **What leads**: the voice, the music or the effects. One of them. The others are cut and mixed to serve it.
+2. **The sound world.** Before the first cue, name one family of real things that all the effects come from, taken from the subject: a camera and its film, a kitchen, a counter with keys and coins, paper and pens. A film whose effects share a world sounds made. Effects picked one at a time sound bought.
+3. **The shape of the music.** Choose a track by its waveform: a slow build and a clean drop you can see. Cut the track to the story, never the story to the track.
+4. **The key**, so that tuned effects sit in it (`sound.py --key D`). Deep booms go anywhere.
+5. **The silence.** One planned stop of 0.5 to 0.9 s just before the biggest picture, with something still on screen so the eye waits (`--silence 12.4-13.1`). The loud layers stop; one low sound may continue. A silence with no reason on either side reads as a fault.
 
-## The clock
+Then lay voice, music and three or four effects on a timeline with no picture, and read it from start to finish. Lines that are too long and places with no energy show at once, while they cost nothing.
 
-- **With a voice, the voice is the clock.** Each beat starts on its anchor word; text lands on the word that says it (`craft/voice.md`).
-- **With music only, the music is the clock.** Land the payoff and the mark on strong beats; cuts follow the motion, not every drum.
-- Let the sound act the story: the old way sits near silence, the music opens when the brand arrives, holds back before the payoff.
+**The clock.** With a voice, the voice. With music only, the music: land the payoff on a strong beat, and put the *action* on the beat rather than the cut. Let the sound act the story: the old way sits near silence and in a narrow band, and the full, wide sound opens on the exact frame of the change.
 
-## Beds (`scripts/sound.py --palette`)
+## Real sounds first
 
-| Palette | For | Bed | Drums | Character |
-| --- | --- | --- | --- | --- |
-| clean-tech | Product films, SaaS, finance, studios | Saw pads, minor ninths, bass, about 120 BPM | Four on the floor from the first impact | Mid |
-| bright-pop | Consumer apps, delivery | Major pads and a plucked arpeggio | Half-time kick and snap | Bright |
-| warm-lofi | Personal brands, creative | Sine pads, dark | Lazy swung kick and snare | Dark |
-| bold-poster | Events, drops | Heavy bass and sub kick | Four on the floor, big impacts | Mid-bright |
-| dreamy-glass | AI, wellness, luxury | Long sine pads and a bell arpeggio | None | Bright, long reverb |
-| minimal-ui | Minimal, fintech, trust | None | None | Ticks, clicks and soft whooshes only |
-| cinematic | Brand films, trailers | Low drones | Hits only | Dark, big risers |
-| none | Voice only, silent heroes | None | None | Effects only |
+A recording of the true thing beats a synthesised one. `sound.py --kit DIR` plays your recordings in place of the built-in effects.
 
-The synthesiser makes clean, usable commercial beds and effects. It is not a composer: for an emotional film a real licensed track beats it, and you should say so when proposing the sound.
+- **The kit.** Name files by cue (`click.wav`, `click-2.wav`, `whoosh.wav`), or put several takes in a folder of that name. A cue can ask for its own: `M.cue(4.2, 'pop', {sound: 'seat-belt'})`. A cue with no file uses the built-in effect, or stays quiet with `--kit-only`; the report says which.
+- **Placed by arrival.** A recording has a quiet lead-in. The tool finds where the sound arrives and puts *that* on the time of the cue.
+- **Takes, not copies.** One family for one thing, and never the same take twice running. A hand that types eight keys needs several.
+- **Match the touch.** What moves, and what does it touch? Paper is paper, plastic is a small click, a bag is a soft thump. When no true sound exists, a neighbour with the right texture can stand in; if it is wrong, leave the moment quiet.
+- **Where to find them.** Openverse and Freesound for recordings (take CC0 first, and read each licence), Earshot to make a sound from words, a phone held near the real object. File names lie: check the length and the brightness, and cut the cleanest single hit.
+- **`credits.csv`** in the kit: file, source, licence. The report names any sound without a line there. The person must be able to use every one of them for this job.
+- **`--room FILE`** lays a very quiet real room under a film without music (about -54 dBFS). Total digital silence sounds broken.
 
-## Effects
+## Every cue has a job and a reason
 
-### Four jobs
-
-Every effect has one of four jobs. Label each cue with its job before mixing; a film that is all whooshes shows it at once.
+Write the cue list as a table: time, sound, job, level, place, **reason**. An empty reason means that the cue goes.
 
 | Job | Says | Cues |
 | --- | --- | --- |
@@ -51,67 +43,81 @@ Every effect has one of four jobs. Label each cue with its job before mixing; a 
 | **Matter** | "This is it" | `impact`, `hit`, `ding`, `success`, `notify` |
 | **Count** | "One, two, three" | `click`, `tick`, `pop`, `type` |
 
-- **No build without a landing.** A riser that ends on nothing is a promise broken. It lands on an impact, a hit or a silence; `sound.py` names any that do not.
-- **Weight matches the picture.** Slow and low for big or close things, short and light for small or funny ones. The same shot turns serious or comic on this choice alone.
-- **Length matches the move.** A whoosh lasts as long as its movement (`dur`), and its loudest moment sits on the fastest frame (`align: 'peak'`), not on the start of the shot.
-- **Place it.** A sound on the right of the frame comes from the right, and a crossing object crosses the speakers (`pan`, `panTo`).
-- **One event, one sound.** Three angles of one pass get one whoosh, starting before the first cut, loudest on the middle angle, gone after the last. Three whooshes make three passes. When each quick shot is a new place, do the opposite: a few frames of its own sound for each, and together they read as a city.
-- **Bridge the cut.** A tail that rings on into the next shot, or a sound that starts just before it, glues the two.
-- **Take the shine off.** A stock effect sounds stock because it is too bright and too clean for its place. A low-pass near 1300 Hz settles it, 500 Hz is very muffled; a high-pass near 300 Hz makes it small, like a radio (`lp`, `hp`).
-- **Balance air with mechanics.** Ratchets, clicks and gears give energy back to a film full of whooshes. The product's own real sound brings it back to what it is about.
-- **Remove what is only true.** A sound that is real but adds nothing is noise.
-
-### Work in passes
-
-One layer at a time over the whole film: voice or music, then moves, then builds, then counts, then the subject's own sounds, then room and small close details. Structure first, tuned effects next, levels last. Hold the low end back until the turn, so the film has somewhere to grow (`--hold-lows` with a supplied track).
-
-### The effects-only test
-
-Export the effects alone (`sound.py --stems DIR` writes `sfx.wav`) and check each against its picture. With no music and no voice, every sound should still explain a movement. Cut the ones that do not. You cannot hear it, so read the cue list beside the shots, and ask the person to listen to this file once.
+- **How many.** With a voice or music leading, 2 to 5 effects that stand out in 30 s, and the rest felt more than heard. With effects alone, about nine small gestures in 10 s and no hole longer than 3 s.
+- **Weight and mood choose the sound.** Slow and low for big or close, short and light for small or funny. The same shot turns serious or comic on this alone.
+- **Length matches the move.** Most whooshes last 0.3 to 1.4 s. The loudest moment sits on the fastest frame, or on the cut (`align: 'peak'`).
+- **A build lands.** On an impact, a hit or a silence. Several layers may start apart, and they stop together. It can end 0.15 to 0.25 s early, so that the gap does the work. Builds grow through the film: 2 to 4 s early on, up to about 7 s before the last one.
+- **One recording, three uses.** Cut a whoosh at its peak and you have a riser. Reverse it from the peak and you have the tail of an impact. The three line up on one point.
+- **Hard against soft.** Ratchets, latches and gears give energy back to a film full of air.
+- **One event, one sound.** Three angles of one pass get one whoosh. When each quick shot is a new place, do the opposite: a few frames of its own sound for each, all from one recording family and each a semitone from the last.
+- **Place it.** A crossing object crosses the speakers (`pan`, `panTo`), while the sound is loud, and no further than about 60% to a side.
+- **Small and fast is a real click at double speed; big and long is a real whoosh slowed down.** Repeats differ a little in speed and pitch.
+- **Take the shine off.** A low-pass near 1300 Hz settles a stock effect, 500 Hz is muffled; a high-pass from 300 Hz up makes it small, like a radio (`lp`, `hp`).
+- **Remove what is only true.** A real sound that adds nothing is noise.
 
 ### The cues
 
-Few and exact. Every effect has a cause on screen; too many read as a template. Take them from the subject's own world where you can (a coin press, a needle, a shop bell): stock whooshes are the first thing a client calls generic.
-
 | Cue | Only on |
 | --- | --- |
-| `click` | A real cursor or finger press on screen |
-| `type` | Each typed character (or every second one when typing is fast) |
-| `tick` | Light UI changes, a chip landing, a guide drawing |
-| `pop` | A badge, dot, rivet or number landing |
-| `swap` | A word or stat swapping on one stage |
-| `whoosh`, `swipe` | A scene change or a large object moving fast |
-| `notify` | A toast or notification arriving |
-| `riser` then `impact` | The payoff or the mark, once in a film, twice at most. Give the riser the impact's time and `align: 'end'` |
-| `reverse` | A hit played backwards and cut dead: a build with a hard edge. Ends on its time, just before a silence or a cut |
-| `build` | Even clicks, each a semitone higher (`dur`, `n`): counting up to a number or a list's last item |
-| `ding`, `success` | A completed state, sparingly |
+| `click` | A real press. A mouse is two sounds, down and up |
+| `type` | Typed characters, 8 to 14 a second and uneven. Over a strong bed, drop most of them |
+| `tick` | Light changes, a guide drawing, a chip landing |
+| `pop` | A badge, dot or number landing |
+| `swap` | A word or figure swapping in place |
+| `whoosh`, `swipe` | A large thing moving fast |
+| `notify` | A message arriving |
+| `riser` then `impact` | The payoff or the mark, once in a film, twice at most. Give the riser the time of the impact and `align: 'end'` |
+| `reverse` | A hard-edged build, ending on its time, just before a silence or a cut |
+| `build` | Even clicks, each a semitone higher (`dur`, `n`): counting to the last item |
+| `ding`, `success` | A completed state, sparingly. No bells or chimes unless the picture shows one |
 
-- Declare each cue next to the animation that causes it: `M.cue(t, 'pop')`. The time map moves cues with the picture.
-- A sound's peak lands one frame after its picture: light arrives before sound, and a sound early feels wrong sooner than one late.
-- A repeated sound never repeats exactly: `sound.py` shifts each by up to a semitone. Lower and longer for slow moves, higher and shorter for quick ones (`pitch`). The same whoosh on every cut is the most common tell.
-- For social, the first 0.5 s has a hit or a click.
-- Over a strong music bed, a typing-heavy film can drop the keys.
+Declare each cue beside the animation that causes it, at the time the thing *lands* in the code, not the time in the script. The time map then moves both. The peak falls one frame after its picture: early feels wrong sooner than late.
+
+## Sound joins scenes
+
+- **Bridge.** One sound begins before the cut or rings on after it, with a change of brightness on both sides. Two unrelated shots become one thought.
+- **A filter change is a scene change.** Muffled to clear, narrow to full: the ear knows that the place changed.
+- **A dip in the music is a door.** Put the new world there.
+- **Effects belong at the joins.** Leave the middle of a passage alone.
+- **The last sound outlives the last picture** by about a second. When the music stops, only its last note rings on (`--ring 28.2`), so a hard cut rolls off. Skip it when the stop is the point.
+- **A track that is too long or too short** is cut on the same beat of the bar, or inside a stop. Insert whole beats only, and every later hit stays on the beat.
 
 ## Mix
 
-- Social: about −14 LUFS integrated, true peak at −1 dBTP or lower. Website video that may be heard: −16 to −18 LUFS.
-- A voice sits on top. Bed and effects duck 40 to 55% under it with about a 0.3 s envelope; effects under a voice drop another 20 to 30%.
-- Each hit sits 3 to 6 dB over the bed. `sound.py` measures the bed around every cue and lifts an effect the bed would hide; `--no-fit` keeps fixed levels. A bed with most of its energy under 150 Hz plays as nothing on a phone speaker.
-- Fade the last 0.25 s; give endings 1.5 to 2 s of tail. When the music stops, only its last note echoes on (`--ring 28.2`); echo over the whole track blurs every beat before it. Skip the echo when the stop is the point, or when a voice starts under it.
-- Pads sit 15 to 20 dB under whatever leads.
-- Reverb 0.3 to 0.9 s for UI palettes, 1.5 to 1.8 s for cinematic and glassy ones.
-- Measured on references: hooky social ads sit around −7 to −13 LUFS; premium pieces −17 to −20 with wide dynamics; launch films around −13.5 with 3 to 4 onsets a second.
+| Thing | Start from |
+| --- | --- |
+| Social master | -14 to -15 LUFS, true peak -1 dBTP or lower |
+| Website video that may be heard | -16 to -18 LUFS |
+| Voice | On top. Bring each line to one level (about -20 dB RMS) before anything else |
+| Music | About 8 dB under the voice, and about 7 dB lower again while someone speaks |
+| Effects | 3 to 6 dB over the bed around them; about 5 dB lower under speech; clicks and whooshes lower still; hits in the pauses |
+| Pads | 15 to 20 dB under what leads |
 
-## Real music
+- **Give each section an empty band** and write down which one. A voice, a bass and a boom cannot all live low. Hold the low end back until the turn, so the film has somewhere to grow (`--hold-lows`).
+- **Equal peak is not equal loudness.** Bring sounds with one job to the same heard loudness first.
+- **Check in mono**, and on a phone: a bed with most of its energy under 150 Hz plays as nothing there, and some stereo recordings vanish.
+- Work in passes, one layer at a time over the whole film: voice or music, moves, builds, counts, the subject's own sounds, the room. Levels last.
+- `sound.py` lifts any effect that the bed would hide (`--no-fit` keeps fixed levels). Reverb: 0.3 to 0.9 s for interfaces, 1.5 to 1.8 s for wide, cinematic beds.
 
-`sound.py --music track.mp3` loops or trims a supplied track, fades it in and out and ducks it, with effects on top. Enter at the track's strongest bar, not a quiet intro; end on a bar line with a short fade under the end card. Sync cuts to its beats with `--bpm` and the time map, or find transients with `scripts/analyze_reference.py` (its tempo is rough: check the waveform). Licensing is the client's responsibility: ask for the source. Never use a track lifted from a reference video.
+**The effects-only test.** `--stems DIR` writes `sfx.wav`. With no music and no voice, every sound should still explain a movement. Cut the ones that do not.
 
-## Per format
+## Beds (`--palette`)
 
-- **Hero (muted):** design silent; export a sounded version only if asked.
-- **9:16 and 16:9:** the same mix; re-time the picture, never the audio.
+| Palette | For | Character |
+| --- | --- | --- |
+| clean-tech | Product films, finance, studios | Pads and bass at about 120 BPM; kick from the first impact |
+| bright-pop | Consumer apps, delivery | Major pads, a plucked arpeggio, half-time kick and snap |
+| warm-lofi | Personal brands, creative | Dark sine pads, a lazy swung kick |
+| bold-poster | Events, drops | Heavy bass, four on the floor, big impacts |
+| dreamy-glass | Wellness, luxury, AI | Long pads and bells, no drums, long reverb |
+| cinematic | Brand films, trailers | Low drones and hits only |
+| minimal-ui | Minimal, trust | No bed: ticks, clicks, soft whooshes |
+| none | Voice only, or a kit alone | No bed |
+
+The built-in beds are clean and usable, and they are not a composer. For a film that must move people, say that a licensed track or a musician will beat them.
+
+**Real music.** `--music track.mp3` loops or trims a track, fades it and ducks it. Enter at its strongest bar, end on a bar line. A build made from the start of the same song, in its own key, beats a stock riser. The licence is the person's to confirm: ask where the track came from, and never lift one from a reference.
 
 ## You cannot hear it
 
-Verify duration, loudness, true peak, clipping and where the hits land by measurement (`qc.py --audio`, `review.py`), and say plainly that tone, balance and feel need a human ear.
+Measure length, loudness, true peak, clipping and where the hits land (`qc.py --audio`, `review.py`, a one-second table of voice, music and effects). Then say plainly that tone, balance and feel need a human ear, on a phone and on headphones.

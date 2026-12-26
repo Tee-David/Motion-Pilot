@@ -20,7 +20,7 @@ The numbers behind the principles. Defaults, not laws: a brand profile, a refere
 | Colour flood, circular reveal | exponential in-out | `M.xio` | Fast middle, so the flood reads as a decision. |
 | Implosion, zoom through | exponential in | `M.xi` | Accelerates into the next world. |
 
-The same `ease-out` at 500 ms on everything is the flat default that makes a piece look generated. Mirror curves across a seam: an element that leaves on an ease-in hands over to one that arrives on the matching ease-out, so the speed carries across the cut.
+Camera moves that travel through several places take a smoother curve, `u³(u(6u−15)+10)`: no jolt at either end, and the next scene starts at the speed of the last one. Mirror curves across a seam: an element that leaves on an ease-in hands over to one that arrives on the matching ease-out, so the speed carries across the cut.
 
 ## Durations
 
@@ -93,13 +93,20 @@ Pace has three controls: how long shots last, how much moves inside them, and wh
 5. **One or two pattern breaks a film** (a freeze, sudden silence, bright to dark), each belonging to the story. Three and none of them works.
 6. **Set a pattern before you break it.** A list needs at least three items at one steady length before the odd one lands.
 
-A map worth starting from for a 30 s launch: small sound and tension (0 to 2 s), full energy (to 8 s), one longer shot (to 10 s), fast again (to 18 s), silence for 0.5 to 0.75 s, the payoff held, then settle.
+A map worth starting from for a 30 s launch: small sound and tension (0 to 2 s), full energy (to 8 s), one longer shot (to 10 s), fast again (to 18 s), silence for 0.5 to 0.75 s, the payoff held, then settle. In a studied 28 s piece the pace changed seven times and no pace lasted more than 7 s; each build began before the part before it had ended, and the loudest place cut to an empty, quiet one.
+
+- **Fast films rest too.** One with about 26 shots in 13 s held five of them, one every 2 to 3 s, and each held shot *looked* different: lighter, emptier, one colour.
+- **Whole first, then parts.** Show the thing whole for about 1 s, then its details at 0.2 to 0.3 s each. The odd one out gets three to four times as long.
+- **A hold for feeling** is 1.5 to 2 s in a 30 s film. Then cut to what the person was looking at.
+- **A pause holds a question or starts an action.** If it does neither, it is dead time.
+- **Equal clips, last one double.** A run at about half a second each reads as a rhythm; the long last one ends the sentence.
+- **Three is a pattern, more is a list.** Space a repeated word or shot evenly (about 1 s apart), each on a real change.
 
 **Reading pace without a voice.** Play the film once and read every line aloud at a normal speed. Any line you cannot finish is too short, however well it is animated.
 
 ## Frame rate as a finish
 
-Constant 60 fps smoothness on flat shapes is one of the things that makes work look machine-made. Interface films stay smooth, because real screens are. For anything meant to feel filmed or made by hand:
+Interface films stay smooth, because real screens are. For anything meant to feel filmed or made by hand:
 
 - **Filmed:** 24 fps with a 180° shutter (`--fps 24 --sub 4 --shutter 0.5`).
 - **Hand-made:** hold the picture at 12 to 18 steps a second (`M.poster(t, step, fps)`), with a paper or fabric texture multiplied on top, faint, changing only 5 to 8 times a second.

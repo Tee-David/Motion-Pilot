@@ -81,7 +81,7 @@ Many pieces need no voice: logo reveals, website loops, loading animations and m
 | Another text-to-speech service or the voice built into their AI app | A file exported from it | Fine for many uses; check the service's terms for commercial use |
 | A free local voice | `kokoro-onnx` and its model files | Good for draft timing and some finals; `scripts/voice_local.py` |
 
-For sound, offer: a synthesised music bed and effects made by the pipeline (no licence needed); their own licensed track; free music libraries (YouTube Audio Library, Pixabay Music) or paid ones (Artlist, Epidemic Sound, Musicbed), checked for commercial use; sound effects from Freesound or Pixabay with each licence noted; or silence. Free tools that help: ffmpeg for everything, Audacity for a quick listen and trim. Licensing stays with the person: ask where a track came from, and never use one lifted from a reference video.
+For sound, offer: a synthesised music bed and effects made by the pipeline (no licence needed); their own licensed track; free music libraries (YouTube Audio Library, Pixabay Music) or paid ones (Artlist, Epidemic Sound, Musicbed), checked for commercial use; real recordings from Openverse or Freesound (CC0 first), Pixabay, or made from words with Earshot, each with its licence noted; or silence. Free tools that help: ffmpeg for everything, Audacity for a quick listen and trim. Licensing stays with the person: ask where a track came from, and never use one lifted from a reference video.
 
 ## 7. Variants
 
