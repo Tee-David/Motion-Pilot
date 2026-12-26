@@ -5,11 +5,15 @@ Palettes: clean-tech bright-pop warm-lofi bold-poster dreamy-glass minimal-ui ci
 Cue types (declare with M.cue(t,type) in project.js): type tick click swap pop whoosh riser reverse build impact ding hit success notify swipe
 Cue options: gain, pan, panTo (travels with the object), dur (whoosh, swipe, riser, reverse, build: the length of the move),
   align 'start' | 'peak' | 'end' (which part of the sound sits on t; reverse and build end on t), pitch (semitones), lp / hp (Hz), n (build: clicks)
+Real sounds: --kit DIR plays recordings instead of the built-in effects. Name files by cue (click.wav, click-2.wav, whoosh.wav) or put takes in a
+  folder of that name; a cue can name its own with sound: 'seat-belt'. The cue's type still sets its job and level. Each recording is placed by the moment
+  it arrives, not by the start of the file. Cues without a file use the built-in effect, or stay quiet with --kit-only. credits.csv in the kit: file,source,licence
+  --room FILE lays a very quiet real room under a film with no music (--room-level, default -54 dBFS): total digital silence sounds broken
 Shape: --silence 12.4-13.1 (everything but the voice stops) | --ring 28.2 (the bed ends here and only its last note echoes on)
   --hold-lows 9 (a supplied track keeps its low end back until then) | --key D (tuned effects moved to the track's key)
 Check: --stems DIR writes bed.wav and sfx.wav; play or measure sfx.wav alone. The report counts the four jobs and names any build-up with no landing.
 All synthesis is royalty-free (numpy/scipy). --music replaces the synthesized bed with YOUR licensed track (it is looped/trimmed and ducked)."""
-import argparse, json, os, subprocess, sys
+import argparse, csv, glob, json, os, re, subprocess, sys
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
@@ -110,6 +114,44 @@ def load_audio(path):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True)
     return np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64)
 
+# ---------- real recordings ----------
+def load_take(path):
+    """One recording, mono, without the quiet before and after it. A stereo file whose sides cancel in mono is read from its louder side, or a phone would lose it."""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True)
+    x = np.frombuffer(r.stdout, dtype=np.float32).reshape(-1, 2).astype(np.float64)
+    if not len(x): return None
+    m = x.mean(1); side = x[:, np.argmax((x**2).sum(0))]
+    if (m**2).sum() < .1*(side**2).sum(): m = side
+    e = envelope(m); on = np.flatnonzero(e > e.max()*.01)      # 40 dB under the loudest
+    if not len(on): return None
+    m = m[max(0, on[0]*HOP-240):min(len(m), (on[-1]+2)*HOP)].copy(); f = min(len(m)//4, 240)
+    m[:f] *= np.linspace(0, 1, f); m[-f:] *= np.linspace(1, 0, f); return m
+HOP = 240
+def envelope(x):
+    n = max(1, len(x)//HOP); return np.sqrt((np.pad(x, (0, max(0, n*HOP-len(x))))[:n*HOP].reshape(n, HOP)**2).mean(1)+1e-14)
+def arrival(x, build=False):
+    """Seconds from the start of the recording to the moment the ear takes as 'now': where it gets loud, or its peak when it grows slowly (a riser, a long pass)."""
+    e = envelope(x); pk = int(np.argmax(e)); db = 20*np.log10(e/e.max())
+    if build: return pk*HOP/SR
+    a = int(np.flatnonzero(db[:pk+1] >= -6)[0]); lo = np.flatnonzero(db[:a+1] <= -20); rise = (a-(lo[-1] if len(lo) else 0))*HOP/SR
+    return (pk if rise > .45 else a)*HOP/SR
+class Kit:
+    def __init__(self, d):
+        self.d = d; self.last = {}; self.used = []; self.cache = {}; self.files = {}
+        for p in sorted(glob.glob(os.path.join(d, '**', '*'), recursive=True)):
+            if p.lower().endswith(('.wav', '.mp3', '.ogg', '.flac', '.m4a', '.aif', '.aiff')):
+                rel = os.path.relpath(p, d); top = rel.split(os.sep)[0] if os.sep in rel else re.sub(r'[-_ ]?\d+$', '', os.path.splitext(rel)[0])
+                self.files.setdefault(top.lower().replace('_', '-').replace(' ', '-'), []).append(p)
+        c = os.path.join(d, 'credits.csv'); self.credit = {r[0].strip() for r in csv.reader(open(c, encoding='utf-8')) if r} if os.path.exists(c) else set()
+    def take(self, name):
+        """The next take of a sound: they go in turn, so the same recording never plays twice in a row while there is another."""
+        fs = self.files.get(name.lower().replace('_', '-').replace(' ', '-'))
+        if not fs: return None
+        i = (self.last.get(name, -1)+1) % len(fs); self.last[name] = i; p = fs[i]
+        if p not in self.cache: self.cache[p] = load_take(p)
+        if self.cache[p] is not None: self.used.append(os.path.relpath(p, self.d))
+        return None if self.cache[p] is None else (self.cache[p], len(fs))
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--cues', required=True); ap.add_argument('--dur', type=float, required=True)
     ap.add_argument('--palette', default='clean-tech', choices=list(PAL)); ap.add_argument('--out', default='mix.wav')
@@ -121,6 +163,8 @@ def main():
     ap.add_argument('--ring', type=float, help='the bed ends here; its last note echoes on by itself'); ap.add_argument('--hold-lows', type=float, help='with --music: no low end before this second')
     ap.add_argument('--key', help='key of the supplied track (D, F#, Bbm): tuned effects move to it'); ap.add_argument('--no-vary', action='store_true', help='repeat effects exactly')
     ap.add_argument('--no-fit', action='store_true', help='keep every effect at its fixed level instead of lifting it over the bed where the bed would hide it')
+    ap.add_argument('--kit', metavar='DIR', help='recordings to use for the effects (see above)'); ap.add_argument('--kit-only', action='store_true', help='with --kit: a cue without a recording stays quiet')
+    ap.add_argument('--room', metavar='FILE', help='a steady real room recording under the whole film, for films without music'); ap.add_argument('--room-level', type=float, default=-54)
     ap.add_argument('--stems', metavar='DIR', help='also write bed.wav and sfx.wav'); a = ap.parse_args()
     quiet = [tuple(float(x) for x in s.split('-')) for s in a.silence]; shift = key_shift(a.key) if a.key else 0
     P = PAL[a.palette]; N = int(a.dur*SR); bed_LR = [np.zeros(N), np.zeros(N)]; sfx_LR = [np.zeros(N), np.zeros(N)]; L, R = bed_LR
@@ -199,15 +243,24 @@ def main():
     seen = {}; placed = []; job = {k: j for j, ks in JOBS.items() for k in ks}; over = {'matters': 5, 'moves': 2, 'waits': 1, 'counts': 1}      # dB over the bed, above 300 Hz
     hop = 960; level = lambda x: np.sqrt(np.convolve(filt(x, 'hp', 300)**2, np.ones(hop)/hop, 'same')+1e-12)
     wb = wet(bed_LR); bed_level = level(wb.mean(1)); lifted = 0
+    kit = Kit(a.kit) if a.kit else None; no_file = {}
     for c in cues:
         k = c['type']; f = S_.get(k)
         if not f: print(f'  unknown cue type {k!r} at {c["t"]:.2f}s: skipped', file=sys.stderr); continue
-        s = f(c); i = seen.get(k, 0); seen[k] = i+1
-        s = repitch(s, c.get('pitch', 0 if a.no_vary or k not in VARY else (0, 1, -1, .5)[i % 4]))   # the same sound never repeats exactly
+        s = f(c); i = seen.get(k, 0); seen[k] = i+1; real = None
+        if kit:
+            real = (c.get('sound') and kit.take(c['sound'])) or (None if c.get('sound') and a.kit_only else kit.take(k))
+            if not real or c.get('sound') and not kit.files.get(c['sound'].lower().replace('_', '-').replace(' ', '-')): no_file[c.get('sound', k)] = no_file.get(c.get('sound', k), 0)+1
+            if not real and a.kit_only: continue
+        if real:                                             # as loud to the ear as the effect it replaces, so equal cues stay equal
+            x, takes = real; ref = level(s).max(); s = x.copy()
+            if c.get('dur') and k in ('whoosh', 'swipe', 'riser', 'reverse', 'build'): r = float(np.clip(len(s)/SR/c['dur'], .7, 1.4)); s = np.interp(np.arange(0, len(s)-1, r), np.arange(len(s)), s)
+            s *= min(ref/max(level(s).max(), 1e-6), 1.4/max(np.abs(s).max(), 1e-6))
+        s = repitch(s, c.get('pitch', 0 if a.no_vary or k not in VARY or real and real[1] > 2 else (0, 1, -1, .5)[i % 4]))   # the same sound never repeats exactly
         if c.get('lp'): s = filt(s, 'lp', float(c['lp']))
         if c.get('hp'): s = filt(s, 'hp', float(c['hp']))
-        at = out_t(c['t'])+c.get('offset', 0); al = c.get('align', 'end' if k in ('reverse', 'build') else 'start')
-        t0 = at-(len(s)/SR if al == 'end' else np.argmax(np.convolve(np.abs(s), np.ones(480)/480, 'same'))/SR if al == 'peak' else 0)
+        at = out_t(c['t'])+c.get('offset', 0); al = c.get('align', 'end' if k in ('reverse', 'build') else 'arrive' if real else 'start')
+        t0 = at-(arrival(s, job[k] == 'waits') if real and al in ('arrive', 'end', 'peak') else len(s)/SR if al == 'end' else np.argmax(np.convolve(np.abs(s), np.ones(480)/480, 'same'))/SR if al == 'peak' else 0)
         g = base[k]*sg
         if not a.no_fit:
             i0 = int(max(0, at-.1)*SR); near = bed_level[i0:i0+int(.3*SR)]
@@ -230,10 +283,22 @@ def main():
     tmp = a.out+'.raw.wav'; wavfile.write(tmp, SR, (st*.89*32767).astype(np.int16))
     if a.lufs is not None: subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-af', f'loudnorm=I={a.lufs}:TP=-2:LRA=11,aresample={SR*4},alimiter=limit=.79:attack=1:release=60:level=disabled', '-ar', str(SR), a.out], check=True); os.remove(tmp)
     else: os.replace(tmp, a.out)
+    if a.room:
+        rm = load_audio(a.room); xf = int(.5*SR)
+        if len(rm) > 4*xf:
+            w = np.sqrt(np.linspace(0, 1, xf)); loop = rm[:-xf].copy(); loop[:xf] = loop[:xf]*w+rm[-xf:]*w[::-1]; rm = np.tile(loop, N//len(loop)+1)[:N]      # joined to itself without a seam
+            e = envelope(rm); rm *= 10**(a.room_level/20)/np.median(e); fi = int(.4*SR); rm[:fi] *= np.linspace(0, 1, fi); rm[-fi:] *= np.linspace(1, 0, fi)
+            _, y = wavfile.read(a.out); y = y.astype(np.float64)/32768; n = min(len(y), N); y[:n] += rm[:n, None]; wavfile.write(a.out, SR, (np.clip(y, -1, 1)*32767).astype(np.int16))
+        else: print('  CHECK the room recording is shorter than 2 s: not used')
     print(f'{a.out}  palette={a.palette} bpm={bpm:.0f} drop={drop:.2f}s cues={len(cues)} voice={"yes" if a.voice else "no"}')
     n = {j: sum(k in ks for k, *_ in placed) for j, ks in JOBS.items()}
     if lifted: print(f'  {lifted} of {len(placed)} effects lifted over the bed (use --no-fit for fixed levels)')
     print('  jobs: '+', '.join(f'{j} {v}' for j, v in n.items())+(f'   effects-only file: {os.path.join(a.stems, "sfx.wav")}' if a.stems else ''))
+    if kit:
+        u = sorted(set(kit.used)); print(f'  kit: {len(kit.used)} of {len(cues)} cues play {len(u)} recordings')
+        if no_file: print(f'  CHECK no recording for: '+', '.join(f'{x} ({y})' for x, y in no_file.items())+(' (quiet)' if a.kit_only else ' (built-in effect used)'))
+        miss = [x for x in u if x not in kit.credit and x.replace(os.sep, '/') not in kit.credit]
+        if miss: print(f'  CHECK {len(miss)} recordings have no line in credits.csv: '+', '.join(miss[:6])+(' ...' if len(miss) > 6 else ''))
     lands = [t for k, _, _, t in placed if k in JOBS['matters']]+[q0 for q0, _ in quiet]
     for k, _, e, _ in placed:
         if k in JOBS['waits'] and not any(-.12 <= t-e <= .25 for t in lands): print(f'  CHECK {k} ends at {e:.2f}s with nothing to land on: add an impact, a hit or a silence there, or remove it')
