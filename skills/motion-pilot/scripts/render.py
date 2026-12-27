@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic HTML -> MP4 renderer. Resumable, single-instance (flock), optional motion blur + time map.
+"""Deterministic HTML -> MP4 renderer. Resumable, single-instance (file lock), optional motion blur + time map.
   render.py PROJECT --w 1920 --h 1080 --fps 30 --dur 10 --theme dark --out out.mp4 [--timemap map.json] [--sub 2] [--audio mix.wav]
   render.py PROJECT ... --sheet 0.5,2,4 --sheet-out sheet.jpg        quick contact sheet (no video)
-Parts are cached in PROJECT/.parts/<tag>; re-running resumes. Run long renders DETACHED (setsid nohup) and poll."""
-import argparse, asyncio, fcntl, glob, io, json, os, subprocess, sys, time
+Parts are cached in PROJECT/.parts/<tag>; re-running resumes. Run long renders DETACHED (setsid nohup; on Windows, Start-Process) and poll."""
+import argparse, asyncio, glob, io, json, os, pathlib, subprocess, sys, time
 import numpy as np
 from PIL import Image
 from playwright.async_api import async_playwright
+try: import fcntl                             # Linux and macOS
+except ImportError: import msvcrt; fcntl = None   # Windows
 
 def chrome():
     """Chromium for Playwright: $CHROME_PATH, else a Playwright-managed build, else None (Playwright's own default)."""
@@ -18,6 +20,10 @@ def chrome():
             hits = sorted(glob.glob(os.path.join(r,'chromium-*',t)))
             if hits: return hits[-1]
     return None
+def lock_file(f):
+    """Take the project lock without waiting. Raises OSError when another render holds it; the system frees it when the process ends."""
+    if fcntl: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    else: msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
 class TimeMap:
     def __init__(s,path=None):
         s.out = None
@@ -34,7 +40,7 @@ async def open_page(p,a):
     b = await p.chromium.launch(executable_path=chrome())
     pg = await b.new_page(viewport={'width':a.w,'height':a.h})
     pg.on('pageerror',lambda e: print('PAGE ERROR:',e,file=sys.stderr))
-    await pg.goto(f'file://{os.path.abspath(a.project)}/index.html?w={a.w}&h={a.h}&theme={a.theme}')
+    await pg.goto(f'{pathlib.Path(a.project,"index.html").resolve().as_uri()}?w={a.w}&h={a.h}&theme={a.theme}')
     await pg.evaluate('M.ready()')
     json.dump(await pg.evaluate('M.exportCues()'),open(os.path.join(a.project,'cues.json'),'w'),indent=1)   # source-time sound cues
     return b,pg
@@ -52,8 +58,8 @@ async def sheet(a):
     sh.save(a.sheet_out,quality=88); print('sheet ->',a.sheet_out)
 async def render(a):
     proj = os.path.abspath(a.project); lock = open(proj+'/.render.lock','w')
-    try: fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    except BlockingIOError: sys.exit('Another render holds this project lock. Never run two pipelines on one project (they corrupt shared outputs).')
+    try: lock_file(lock)
+    except OSError: sys.exit('Another render holds this project lock. Never run two pipelines on one project (they corrupt shared outputs).')
     tm = TimeMap(a.timemap); fps = a.fps; total = int(round(a.dur*fps)); sub = a.sub
     tag = f'{a.w}x{a.h}_{a.theme}_{fps}_{sub}'; pdir = f'{proj}/.parts/{tag}'; os.makedirs(pdir,exist_ok=True)
     chunks = [(s,min(s+a.chunk,total)) for s in range(0,total,a.chunk)]
@@ -74,7 +80,7 @@ async def render(a):
                 if f%30==0: print(f'frame {f}/{total}  {time.time()-t0:.0f}s',flush=True)
             ff.stdin.close(); ff.wait(); os.replace(part+'.tmp.mp4',part)
         await b.close()
-    lst = f'{pdir}/list.txt'; open(lst,'w').write(''.join(f"file '{x}'\n" for x in sorted(glob.glob(pdir+'/p_*.mp4') if False else [f'{pdir}/p_{s:06d}_{e:06d}.mp4' for s,e in chunks])))
+    lst = f'{pdir}/list.txt'; open(lst,'w',encoding='utf-8').write(''.join(f"file '{x}'\n" for x in sorted(glob.glob(pdir+'/p_*.mp4') if False else [f'{pdir}/p_{s:06d}_{e:06d}.mp4' for s,e in chunks])))
     cmd = ['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',lst]
     if a.audio: cmd += ['-i',a.audio,'-map','0:v','-map','1:a','-c:a','aac','-b:a','256k','-shortest']
     cmd += ['-c:v','libx264','-crf',str(a.final_crf),'-preset','medium','-pix_fmt','yuv420p','-r',str(fps),'-movflags','+faststart',a.out]

@@ -23,10 +23,12 @@ It replies with what it understood and up to five short questions, each with opt
 Planning, storylines, the spec and written storyboards need nothing. Rendering needs:
 
 ```bash
-pip install -r requirements.txt
+pip install "playwright>=1.40" "numpy>=1.24" "pillow>=10.0" "scipy>=1.10"
 python -m playwright install chromium
 # and ffmpeg: brew install ffmpeg | sudo apt install ffmpeg | winget install ffmpeg
 ```
+
+The skills CLI copies only the skill's folder, so `requirements.txt` is not in your project. In a clone of this repository, `pip install -r requirements.txt` installs the same packages.
 
 Optional:
 
@@ -49,6 +51,12 @@ python scripts/review.py film.mp4 --out review/
 ```
 
 Long renders run detached and resume from cached parts if stopped.
+
+The scaffold and render scripts run on Linux, macOS and Windows. The `\` at the end of a line works in bash; in PowerShell, write the command on one line. To run a long render detached in PowerShell:
+
+```powershell
+Start-Process python -ArgumentList "scripts/render.py my-film --w 1920 --h 1080 --dur 12 --out film.mp4" -WindowStyle Hidden -RedirectStandardOutput render.log -RedirectStandardError render.err
+```
 
 ## 5. Study a reference
 
