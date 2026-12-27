@@ -10,6 +10,11 @@ All notable changes to Motion Pilot are documented here. The project follows Sem
 - The pipeline: an order for long renders, and a frame check for films over about 30 s
 - Two lessons from the tall version of a finished film, and one rule for a drawn person who becomes a real one
 
+### Fixed
+
+- `render.py` and `new_project.py` run on Windows without WSL
+- The install step in the getting started guide works for a skill install
+
 ## [1.3.0] - Unreleased
 
 ### Added
