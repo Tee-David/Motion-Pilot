@@ -2,6 +2,14 @@
 
 All notable changes to Motion Pilot are documented here. The project follows Semantic Versioning.
 
+## [1.3.1] - Unreleased
+
+### Added
+
+- One film in two shapes: how to direct each scene again for the tall frame, where captions go, and when to make the tall stills
+- The pipeline: an order for long renders, and a frame check for films over about 30 s
+- Two lessons from the tall version of a finished film, and one rule for a drawn person who becomes a real one
+
 ## [1.3.0] - Unreleased
 
 ### Added

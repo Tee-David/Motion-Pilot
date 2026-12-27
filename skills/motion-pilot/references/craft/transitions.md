@@ -79,7 +79,7 @@ Scenes are easy to imagine and easy to join badly. Write the seams first. For ev
 
 **Speed ramp** (at 24 to 30 fps). Cut the shots first, then the ramps, then the moves, then the effects. Give every shot the same curve: fast at both ends and slow in the middle, about 5× in, 0.2× on the thing worth seeing, 5× out, over 17 frames or so (`cubic-bezier(.12,.70,.79,.04)` on the clip's time). Join on the fastest frames, with 3 to 5 frames of overlap in speed, and be sharp again within 2 to 3. Blur and any extra push rise for about 6 frames up to the cut and fall for about 9 after it. Mirror the picture past its edges so that no gap shows. Exit right means enter left.
 
-**A change of form** (a drawing to a photo, an old thing to a new one). Order: recognise, hold, change, hold. The viewer must know who it is before it changes. Fit the two pictures line by line first (eyes, shoulders, edges), then change **one thing at a time around that anchor**: the face, then the clothes, then the room. A change that has to be understood takes 1 s or more.
+**A change of form** (a drawing to a photo, an old thing to a new one). Order: recognise, hold, change, hold. The viewer must know who it is before it changes. When a drawn person becomes a real one, choose the real person first and draw from them, so that the face is the same in every form. Fit the two pictures line by line first (eyes, shoulders, edges), then change **one thing at a time around that anchor**: the face, then the clothes, then the room. A change that has to be understood takes 1 s or more.
 
 **A still that starts to move.** Use a frame of the clip as the still. Start the clip at almost zero speed and ease up to full, so that movement has begun before anyone sees that it can.
 

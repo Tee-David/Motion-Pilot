@@ -4,7 +4,7 @@ description: 'A complete motion design studio for any brand. Use it whenever som
 license: Apache-2.0
 metadata:
   author: Taiwo David Dayomola
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Motion Pilot
@@ -115,7 +115,7 @@ Read what the piece needs, not everything. Paths are under `references/`, except
 | Numbers and charts; word-led films | `genres/data-story.md`; `genres/kinetic-type.md` |
 | Curves, durations, holds, pace over the whole film | `craft/timing-and-easing.md` |
 | Joins, match cuts, speed ramps, flashes, changes of form | `craft/transitions.md` |
-| Framing, colour, texture, depth, camera | `craft/composition.md` |
+| Framing, one film in two shapes, colour, texture, depth, camera | `craft/composition.md` |
 | Type, words on screen, script | `craft/typography.md`, `craft/copywriting.md` |
 | Sound, music, voice | `craft/sound.md`, `craft/voice.md` |
 | It is correct and still lifeless | `craft/principles.md` |

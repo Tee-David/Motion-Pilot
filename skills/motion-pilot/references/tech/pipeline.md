@@ -10,6 +10,15 @@
 
 **Render slow parts once** (3D, drawn scenes, cut-outs) and reuse them. Write to a temporary name and rename when done, so that a half file never counts as finished. **When seconds are added late**, keep a map from old time to new time, move the finished frames and render only the new ones.
 
+## Long renders
+
+1. **List every rendered part first**: drawn scenes, single inserts, device bodies, mouth shapes, backgrounds, in each shape. One missing part stops the last render.
+2. **Render one frame of each scene in each shape.** It finds missing parts and wrong sizes in minutes.
+3. **Keep the order**: parts that are rendered once, then frames, then sound, then the file. Start a step only when a check shows that the step before is complete. A finished marker is not proof: count the frames.
+4. **One queue uses the whole processor.** Two heavy renders side by side gain nothing. Log each frame, and watch the count rather than the running program.
+5. **After a stop or a fix**, keep the finished frames and delete only those that the fix touches. Copy code and finished parts off the machine after each step, with a line on what is done and what is next.
+6. **On simple 3D parts**, try fewer samples with a denoiser. In one film, 16 samples in place of 28 took about a quarter off each part.
+
 ## Formats
 - Always re-layout per aspect ratio (`M.V` flag, `u=Math.min(W,H)/1080`); never crop 16:9 into 9:16.
 - A filmed look: `--fps 24 --sub 4 --shutter 0.5`. A hand-made look: step the pictures with `M.poster`, keep words and interface smooth.
@@ -44,6 +53,15 @@
 | Words missing only in the tall version | One module kept its own frame size. Set the size in one place, and check the tall version from the first still |
 | Halo round a cut-out person | Check hair, ears and glasses on white and on dark before use |
 | A drawn mouth that does not speak | Drive a few mouth shapes from the loudness of the voice in 10 ms steps, smoothed. Never on a real face |
+
+## The frame check (a film over about 30 s, in each shape)
+
+1. Count the frames and look for gaps.
+2. Make sheets of stills about 2 s apart over the whole film.
+3. At each join, look at the frame before, on and after it.
+4. In each change of form, look at every eighth frame.
+5. Look at one full-size frame of the busiest scene, and at the same frame in the small copy.
+6. Measure the finished file, as below.
 
 ## QC (every file, before saying done)
 `python scripts/qc.py out.mp4 --expect-frames N --expect-dur S --audio [--loop] --sheet 1,3,5,... --black --freeze`

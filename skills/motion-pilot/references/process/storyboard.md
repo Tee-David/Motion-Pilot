@@ -30,7 +30,7 @@ When a shot changes from one state to another (broken to mended, crowded to clea
 - Each reference principle has a frame you can point to (`process/references.md` §4). Beside the reference, the board looks like a different film.
 - The end card is composed as its own poster: the mark, one line, one action, room around them, the accent on one thing and never spread across the words.
 - The accent appears once per frame at most.
-- The tall and wide boards are recomposed, not cropped: stacked vertically on 9:16, side by side on 16:9. Board the tall one in full before timing it: words clear of device frames and dark edges, objects whole rather than zoomed until they crop.
+- The tall and wide boards are recomposed, not cropped: stacked vertically on 9:16, side by side on 16:9. Make each tall still as soon as its wide still is approved (`craft/composition.md`, "One film, two shapes"), and board the tall one in full before timing it: words clear of device frames and dark edges, objects whole rather than zoomed until they crop.
 - Covering the words, the pictures still tell the story. Covering the pictures, the words still make the pitch.
 
 ## Logo constructions and preloaders

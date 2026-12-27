@@ -79,7 +79,7 @@ Each genre file ends with a few signs of its own. Read those too.
 | A title over a dimmed screenshot | Neither can be read | Text over a picture at half strength | One of them, then the other |
 | Everything inside a phone or a browser | The container became the set | More than half the beats in one container | Take the action out: follow the parcel, sit at the desk |
 | The logo in a corner all film long | Fear that nobody will know | Any still | Remove it. Let the end earn it |
-| A tall version cut from the wide one | It was cropped, not composed | Tall stills beside wide stills, same framing | Recompose each shot, from the first still |
+| A tall version cut from the wide one | It was cropped, not composed | Tall stills beside wide stills: same framing, a thin strip, or a face cut at the side | Direct each shot again: closer, stacked, following the action (`craft/composition.md`) |
 
 ### Movement and timing
 
