@@ -1,9 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
-    <img src="assets/logo/logo-light.svg" alt="Motion Pilot" width="420">
-  </picture>
-</p>
+![Motion Pilot](assets/social-preview.png)
 
 [![Check](https://github.com/Tee-David/Motion-Pilot/actions/workflows/check.yml/badge.svg)](https://github.com/Tee-David/Motion-Pilot/actions/workflows/check.yml)
 [![skills.sh](https://skills.sh/b/Tee-David/Motion-Pilot)](https://skills.sh/Tee-David/Motion-Pilot)
@@ -16,13 +11,9 @@ It is for founders, marketers, designers and developers who want motion that bel
 
 The current version is **1.3**. [See what is new](#what-is-new-in-13).
 
-<p align="center">
-  <a href="assets/intro/motion-pilot-intro-dark.mp4">
-    <img src="assets/intro/motion-pilot-intro.gif" alt="The Motion Pilot intro: a paper plane glides in, loops once laying a dotted trail, lands and becomes the logo, then the install command types out" width="720">
-  </a>
-  <br>
-  <sub>Made with Motion Pilot 1.0. Watch with sound: <a href="assets/intro/motion-pilot-intro-dark.mp4">navy</a> · <a href="assets/intro/motion-pilot-intro-light.mp4">paper</a></sub>
-</p>
+[![The Motion Pilot intro: a paper plane glides in, loops once laying a dotted trail, lands and becomes the logo, then the install command types out](assets/intro/motion-pilot-intro.gif)](assets/intro/motion-pilot-intro-dark.mp4)
+
+*Made with Motion Pilot 1.0. Watch with sound: [navy](assets/intro/motion-pilot-intro-dark.mp4) · [paper](assets/intro/motion-pilot-intro-light.mp4)*
 
 ## Install
 
@@ -47,7 +38,7 @@ python -m playwright install chromium
 
 You also need Python 3, and `ffmpeg` on your PATH. In a clone of this repository, `pip install -r requirements.txt` installs the same Python packages.
 
-**On Windows, render inside WSL.** The render script uses a file lock that exists only on Linux and macOS.
+**On Windows,** version 1.3.1 and later render without WSL. Version 1.3.0 needs WSL, because its file lock exists only on Linux and macOS.
 
 | Optional | For |
 | --- | --- |
