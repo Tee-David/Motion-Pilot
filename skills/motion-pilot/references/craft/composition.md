@@ -12,6 +12,16 @@
 
 Recompose for each format; never crop 16:9 into 9:16. On 16:9 a feature beat often reads left-aligned text with the object on the right; on 9:16 the same beat stacks, text above the object.
 
+## One film, two shapes
+
+Story, sound and timing stay the same. Camera, size, place and text size are directed again for each shape.
+
+- **Side by side becomes above and below.** Rebuild the group around the main person or object, and keep the order in which the eye reads it.
+- **Go closer and follow the action.** A wide layout made to fit a tall frame becomes a thin strip with empty height above and below. It needs about twice the zoom, and a camera that follows the point of action. Show less, larger, or let rows fill the height.
+- **Keep the face in.** A move planned for one width can push half a face out of the other. Follow the face in each shape, and check the first, middle and last frame of each move.
+- **Captions make way.** When the picture already holds words (a sign, a tag, a screen), the caption moves away from them. Give each caption a place for each shape, and test it with those words on screen.
+- **Find the faults early.** When a wide still is approved, make its tall still the same day. A tall version treated as the last export shows its faults last.
+
 ## The frame
 
 - **The hero fills at least 40%** of the frame's width or height. Push in, crop, or give a small object a world.

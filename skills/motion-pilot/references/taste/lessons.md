@@ -86,6 +86,10 @@ Format: **What happened** · **Why** (the wrong assumption or root cause) · **R
 
 **The turning mark swept across the name.** The name began rising while the mark was still turning into place, and the mark passed over the first letters. · The name was timed to the start of the settle, not its end. · **The name waits until the mark has all but stopped moving.**
 
+**A row that had no room.** People, signs and screens left a tall frame at the sides, and a wide screen became a thin strip. · The tall version was cut from the wide one near the end. · **Direct each scene again for the tall shape,** and make its still when the wide one is approved.
+
+**A caption on top of a tag.** The caption and the words in the picture met in one corner. · Each was placed alone. · **Words in the picture stay; the caption moves.** Check both at phone size.
+
 **A curtain read as a blob on phones.** A rising sheet's bowed leading edge was a dome a third of the screen's width tall on a phone. · The curve was sized to the viewport height alone. · **Size curves against the shorter side** (`min(20vh, 32vw)`) and check them at 390 px.
 
 **Two motions crossing read as a corner.** On a phone, the menu slid away sideways while the curtain rose from the bottom, and the pair read as something arriving from a corner. · Each motion was right alone. · **One motion at a time on a phone:** the menu holds still under the curtain, and the curtain drops from the top and lifts back the way it came, like a blind.
