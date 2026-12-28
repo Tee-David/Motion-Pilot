@@ -28,7 +28,7 @@ A recording of the true thing beats a synthesised one. `sound.py --kit DIR` play
 - **Placed by arrival.** A recording has a quiet lead-in. The tool finds where the sound arrives and puts *that* on the time of the cue.
 - **Takes, not copies.** One family for one thing, and never the same take twice running. A hand that types eight keys needs several.
 - **Match the touch.** What moves, and what does it touch? Paper is paper, plastic is a small click, a bag is a soft thump. When no true sound exists, a neighbour with the right texture can stand in; if it is wrong, leave the moment quiet.
-- **Where to find them.** Openverse and Freesound for recordings (take CC0 first, and read each licence), Earshot to make a sound from words, a phone held near the real object. File names lie: check the length and the brightness, and cut the cleanest single hit.
+- **Where to find them.** Openverse and Freesound for recordings (take CC0 first, and read each licence), the free Sonniss GameAudioGDC bundles for professional ones (`tech/connect-more.md`), Earshot to make a sound from words, a phone held near the real object. File names lie: check the length and the brightness, and cut the cleanest single hit.
 - **`credits.csv`** in the kit: file, source, licence. The report names any sound without a line there. The person must be able to use every one of them for this job.
 - **`--room FILE`** lays a very quiet real room under a film without music (about -54 dBFS). Total digital silence sounds broken.
 
