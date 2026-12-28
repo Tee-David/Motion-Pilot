@@ -73,6 +73,17 @@ The more you give, the more the piece is yours. All of this is optional:
 - **Your idea of the flow:** "starts with the problem, ends on the logo", or a rough list of scenes.
 - **Voice and music:** your own files, a generated voice, a built-in music bed, or silence.
 
+## Go further
+
+Motion Pilot works alone. It can also use what you connect to your agent, and how far it goes depends on you:
+
+- **3D:** Blender for a modelled product or a real camera move.
+- **Recorded sound:** a sound library, or recordings from your phone.
+- **Pictures and voice:** your own photos, a stock library, a generated or a real voice.
+- **More power:** a second computer or a server for long renders.
+
+All of it is optional. The [guide to connecting more tools](skills/motion-pilot/references/tech/connect-more.md) says what each one gives a film, how to test it, and how to keep your keys and your setup private.
+
 ## From brief to finished film
 
 1. **Brief.** The agent studies your site, files and references. Then it asks at most five questions in one message.

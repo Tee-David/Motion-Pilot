@@ -8,6 +8,7 @@ All notable changes to Motion Pilot are documented here. The project follows Sem
 
 - One film in two shapes: how to direct each scene again for the tall frame, where captions go, and when to make the tall stills
 - The pipeline: an order for long renders, and a frame check for films over about 30 s
+- `references/tech/connect-more.md`: optional tools to connect (3D shots from Blender, recorded sound libraries, stock photos, a second computer for renders), what each gives back, and the rules for keys, licences and private setup notes
 - Two lessons from the tall version of a finished film, and one rule for a drawn person who becomes a real one
 
 ### Fixed

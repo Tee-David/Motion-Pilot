@@ -38,6 +38,8 @@ Optional:
 | `pip install kokoro-onnx soundfile` and its model files | A free local voice for drafts |
 | `ELEVENLABS_API_KEY` in your environment | Generating the voice with ElevenLabs |
 
+To add 3D, recorded sounds or a second computer for renders, see [connect more tools](../skills/motion-pilot/references/tech/connect-more.md).
+
 ## 4. The commands your agent will run (from the skill folder)
 
 ```bash

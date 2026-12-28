@@ -120,6 +120,7 @@ Read what the piece needs, not everything. Paths are under `references/`, except
 | Sound, music, voice | `craft/sound.md`, `craft/voice.md` |
 | It is correct and still lifeless | `craft/principles.md` |
 | Choosing a look; why a rule exists | `taste/style-library.md`; `taste/lessons.md` |
+| 3D shots, recorded sounds, a second computer, other connected tools | `tech/connect-more.md` |
 | A brand with a profile, or a new one | `motion-notes/brands/<brand>.md`; `brands/README.md` |
 | A worked example | `reference-implementations/`, beside this file |
 
